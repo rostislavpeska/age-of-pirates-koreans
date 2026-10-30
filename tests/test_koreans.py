@@ -57,7 +57,10 @@ def test_techs_activate_japan_and_the_visual_marker():
                                                   'zpExaltedKoreanHongyipao',
                                                   # consulate Japanese Allies (593d3f7, 2026-10-15)
                                                   'zpBigConsulateJapaneseAllies', 'zpBigSequesterJapaneseAllies',
-                                                  'zpKoreanConsulateAllies', 'zpConsulateOsakaRonin']
+                                                  'zpKoreanConsulateAllies', 'zpConsulateOsakaRonin',
+                                                  # consulate United States and China Allies (2026-10-30)
+                                                  'zpBigConsulateAmericans', 'zpBigSequesterAmericans',
+                                                  'zpBigConsulateSPCChina', 'zpBigSequesterSPCChina']
     active = [e.text for e in techs[1].iter('effect') if e.get('type') == 'TechStatus' and e.get('status') == 'active']
     assert active == ['YPAge0Japanese', 'zpKoreanVisuals', 'zpKoreanBuildings', 'zpKoreanUnits', 'zpKoreanEconomy', 'zpKoreanConsulateAllies']
     assert all(60000 <= int(t.findtext('dbid')) < 61000 for t in techs)
@@ -65,7 +68,8 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(138)]         # 600136-600137: Industrial TC intact-only preview
+    assert ids == [str(600000 + i) for i in range(142)]         # 600138-600141: consulate United States, China Allies
+                                                                # 600136-600137: Industrial TC intact-only preview
                                                                 # 600126-600131: consulate Japanese Allies, Osaka Ronin
                                                                 # 600120-600125: Hongyipao
                                                                 # 600095-600119: Geomsabok, Gungdo Cavalry, Pyeongon Cavalry

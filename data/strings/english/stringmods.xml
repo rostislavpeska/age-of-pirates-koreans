@@ -142,6 +142,10 @@
       <string _locid="600135">Joseon silk lanterns, red above and blue below for yang and yin, lit for weddings and festive nights.</string>
       <string _locid="600136">zzTEST Korean Industrial TC (intact preview)</string>
       <string _locid="600137">zzTEST Korean Industrial TC (intact preview)</string>
+      <string _locid="600138">United States Allies</string>
+      <string _locid="600139">Bonus: +10% Hitpoints and Damage\n\nTrains: Regulars, US Cavalry, Volley Guns\n\nShipments: Regulars, US Cavalry, Volley Guns, Dispatch Vessel</string>
+      <string _locid="600140">Chinese Allies</string>
+      <string _locid="600141">Bonus: +5% Gather Rate\n\nTrains: Chu Ko Nu, Iron Flails, Flamethrowers\n\nShipments: Rice Paddies, Castles, Flying Crows, Terraced Paddies</string>
     </language>
   </stringtable>
 </stringmods>
