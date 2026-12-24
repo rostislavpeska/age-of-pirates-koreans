@@ -134,6 +134,23 @@ def test_age_of_pirates_adds_no_effect_to_the_monitor_upgrades():
     assert not aop & {'ShipHowitzers', 'ImperialMonitors', 'ypImperialMonitors'}
 
 
+def test_turtle_ship_speaks_korean():
+    """Owner 2026-12-24: "we don't have ship voice lines": the copied vanilla file listed no Koreans, so it was silent."""
+    import wave
+    sets = {s.get('name'): [f.get('filename') for f in s.iter('sound')]
+            for s in ET.parse(K / 'sound/soundsetsde.mods.xml').getroot().iter('soundset')}
+    root = ET.parse(K / 'sound/zpkoreanturtleship_snds.xml').getroot()
+    by_type = {t.get('name'): [s.get('name') for s in t.iter('soundset')] for t in root.iter('soundtype')}
+    assert by_type['Select'] == ['Korean_Soldier_Select'] and by_type['Exists'] == ['AmbienceShip']
+    assert by_type['Acknowledge'] == ['zpKoreanShip_Acknowledge', 'zpKoreanShip_Attack']
+    for name in by_type['Acknowledge']:
+        assert len(sets[name]) == 3
+        for f in sets[name]:
+            with wave.open(str(K / 'sound' / f.replace(chr(92), '/'))) as w:
+                assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, 44100)
+                assert 1.0 < w.getnframes() / 44100 < 2.0
+
+
 def test_turtle_ship_portrait_and_icon():
     from PIL import Image
     for tag, size in (('icon', 128), ('portraiticon', 512)):

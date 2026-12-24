@@ -182,4 +182,22 @@
     <sound filename="korean\Koreans_Monk_Revived_3.wav" volume="1.0000">
     </sound>
   </soundset>
+  <!-- Turtle Ship (zpKoreanTurtleShip): the soldier's order lines with the ship sound behind them, made by AoP's
+       aoe3de-soundsets/scripts/mix_ship_voice.py (owner approved the sample 2026-12-24). Select stays Korean_Soldier_Select. -->
+  <soundset name="zpKoreanShip_Acknowledge" volume="1.0000" maxnum="4" distance="1.0000">
+    <sound filename="korean\Koreans_Ship_Move_1.wav" volume="1.0000">
+    </sound>
+    <sound filename="korean\Koreans_Ship_Move_2.wav" volume="1.0000">
+    </sound>
+    <sound filename="korean\Koreans_Ship_Move_3.wav" volume="1.0000">
+    </sound>
+  </soundset>
+  <soundset name="zpKoreanShip_Attack" volume="1.0000" maxnum="4" distance="1.0000">
+    <sound filename="korean\Koreans_Ship_Attack_1.wav" volume="1.0000">
+    </sound>
+    <sound filename="korean\Koreans_Ship_Attack_2.wav" volume="1.0000">
+    </sound>
+    <sound filename="korean\Koreans_Ship_Attack_3.wav" volume="1.0000">
+    </sound>
+  </soundset>
 </soundsetdefmods>
