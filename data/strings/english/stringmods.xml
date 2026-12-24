@@ -142,8 +142,14 @@
       <string _locid="600135">Joseon silk lanterns, red above and blue below for yang and yin, lit for weddings and festive nights.</string>
       <string _locid="600136">Turtle Ship</string>
       <string _locid="600137">ZP Korean Turtle Ship</string>
-      <string _locid="600138">Armored Korean warship under a spiked, scaled roof. Cannons fire along both sides.</string>
-      <string _locid="600139">Armored Korean warship with cannons on both sides.</string>
+      <string _locid="600138">Turtle Ship. Armored Korean mortar ship, good at bombarding buildings at great range. Fires from both sides.</string>
+      <string _locid="600139">Turtle Ship. Armored mortar ship</string>
+      <string _locid="600140">Heavy Turtle Ships</string>
+      <string _locid="600141">Heavy Turtle Ship</string>
+      <string _locid="600142">Turtle Ship attack and hitpoints increased.</string>
+      <string _locid="600143">Imperial Turtle Ships</string>
+      <string _locid="600144">Imperial Turtle Ship</string>
+      <string _locid="600145">Imperial upgrade for Turtle Ships.</string>
     </language>
   </stringtable>
 </stringmods>

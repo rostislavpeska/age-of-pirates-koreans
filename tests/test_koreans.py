@@ -57,7 +57,11 @@ def test_techs_activate_japan_and_the_visual_marker():
                                                   'zpExaltedKoreanHongyipao',
                                                   # consulate Japanese Allies (593d3f7, 2026-10-15)
                                                   'zpBigConsulateJapaneseAllies', 'zpBigSequesterJapaneseAllies',
-                                                  'zpKoreanConsulateAllies', 'zpConsulateOsakaRonin']
+                                                  'zpKoreanConsulateAllies', 'zpConsulateOsakaRonin',
+                                                  # Turtle Ship (2026-12-24, tools/turtle_ship/records.py)
+                                                  'zpHeavyKoreanTurtleShip', 'zpImperialKoreanTurtleShip',
+                                                  'zpKoreanTurtleShipPostIndustrial', 'zpKoreanTurtleShipPostImperial',
+                                                  'zpKoreanTurtleShipForbidStandard', 'zpKoreanTurtleShipForbidBig']
     active = [e.text for e in techs[1].iter('effect') if e.get('type') == 'TechStatus' and e.get('status') == 'active']
     assert active == ['YPAge0Japanese', 'zpKoreanVisuals', 'zpKoreanBuildings', 'zpKoreanUnits', 'zpKoreanEconomy', 'zpKoreanConsulateAllies']
     assert all(60000 <= int(t.findtext('dbid')) < 61000 for t in techs)
@@ -65,7 +69,7 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(140)]         # 600136-600139: Turtle Ship
+    assert ids == [str(600000 + i) for i in range(146)]         # 600136-600145: Turtle Ship and its two upgrades
                                                                 # 600132-600135: HC lantern cosmetics (Building Lanterns, Cheongsachorong)
                                                                 # 600126-600131: consulate Japanese Allies, Osaka Ronin
                                                                 # 600120-600125: Hongyipao
@@ -434,6 +438,8 @@ def test_every_tactics_animation_exists_and_moves():
         anim, tac = u.findtext('animfile'), u.findtext('tactics')
         if not anim or not tac:
             continue
+        if u.findtext('movementtype') == 'water':
+            continue                                   # a hull idles while its guns fire, as every vanilla ship: test_korean_turtle_ship.py
         anim_path, tac_path = K / 'art' / anim.replace(BS, '/'), K / 'data/tactics' / tac
         if not (anim_path.is_file() and tac_path.is_file()):
             continue                                   # vanilla animfile or vanilla tactics: the game's own business
@@ -476,7 +482,7 @@ def test_korean_monastery_replaces_the_japanese_monk_techs():
     armed = [(e.text or '').strip() for e in eff if e.get('status') == 'obtainable'
              and not (e.text or '').strip().startswith('zpSeungbyeong')      # the age-up techs: their own test
              and not any(u in (e.text or '') for u in ('Jochong', 'Jangchang', 'Gakgung',
-                                                            'KoreanLancer', 'KoreanHorseArcher', 'IronFlail', 'Hongyipao'))]
+                                                            'KoreanLancer', 'KoreanHorseArcher', 'IronFlail', 'Hongyipao', 'TurtleShip'))]
     assert armed == [s[0] for s in slots]
     for name, _ in slots:
         t = techs[name]

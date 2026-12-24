@@ -1,4 +1,4 @@
-"""The turtle ship: the Ironclad's record on its own Korean model (owner 2026-12-24)."""
+"""The turtle ship: a slightly weaker Monitor with one more allowed, on its own Korean model (owner 2026-12-24)."""
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -13,14 +13,89 @@ def _ours():
     return next(u for u in ET.parse(K / 'data/protomods.xml').getroot().iter('unit') if u.get('name') == NAME)
 
 
-def test_turtle_ship_is_the_ironclad_record():
-    """Field for field, except AoP's own Ironclad change: artillery loads without the slow delay."""
-    van = next(u for u in ET.fromstring(_vanilla('data/protoy.xml.xmb')).findall('unit') if u.get('name') == 'xpIronclad')
-    a = [_canon(c) for c in _ours() if c.tag not in OWN_FIELDS]
-    b = [_canon(c) for c in van if c.tag not in OWN_FIELDS]
+def _vanilla_monitor():
+    return next(u for u in ET.fromstring(_vanilla('data/protoy.xml.xmb')).findall('unit') if u.get('name') == 'Monitor')
+
+
+def _techs():
+    return {t.get('name'): t for t in ET.parse(K / 'data/techtreemods.xml').getroot().iter('tech')}
+
+
+def _attacks(u):
+    return {a.findtext('name'): a for a in u.findall('protoaction')}
+
+
+def test_turtle_ship_is_a_slightly_weaker_monitor():
+    """Owner: "similar stats as monitor (slightly weaker but +1 build limit) and buildable from Age 3"."""
+    ours, van = _ours(), _vanilla_monitor()
+    own = OWN_FIELDS | {'tactics', 'protoaction', 'initialhitpoints', 'maxhitpoints', 'buildlimit', 'allowedage'}
+    a = [_canon(c) for c in ours if c.tag not in own]
+    b = [_canon(c) for c in van if c.tag not in own]
     assert [c for c in a if c not in b] == []
-    dropped = [c for c in b if c not in a]
+    dropped = [c for c in b if c not in a]                      # AoP takes the slow artillery loading off every warship
     assert len(dropped) == 1 and 'artillery' in str(dropped[0]).lower(), dropped
+    assert float(ours.findtext('maxhitpoints')) == .8 * float(van.findtext('maxhitpoints')) == 960
+    assert int(ours.findtext('buildlimit')) == int(van.findtext('buildlimit')) + 1 == 3
+    assert ours.findtext('allowedage') == '2'                   # 0 = Exploration, 2 = Fortress (Age 3)
+    assert set(_attacks(ours)) == set(_attacks(van)) == {'MortarAttack', 'MortarAttackContained', 'LongRangeAttack'}
+    for name, x in _attacks(ours).items():
+        y = _attacks(van)[name]
+        for p, q in zip(x, y, strict=True):
+            scale = .8 if p.tag in ('damage', 'damagecap') else 1
+            assert p.tag == q.tag and p.attrib == q.attrib
+            assert p.text == q.text or float(p.text) == scale * float(q.text), (name, p.tag)
+
+
+def test_turtle_ship_fires_the_monitor_shells_from_its_side_cannons():
+    acts = {a.findtext('name'): a for a in ET.parse(K / 'data/tactics/zpkoreanturtleship.tactics').getroot().findall('action')}
+    anims = {(a.text or '').strip() for a in ET.parse(ART / 'korean_turtle_ship.xml').getroot().findall('anim')}
+    for name in _attacks(_ours()):
+        assert acts[name].findtext('type') == 'BroadsideAttack' and acts[name].findtext('projectile') == 'MortarShell'
+        assert acts[name].findtext('anim') in anims
+    bones = [b.text for b in ET.parse(ART / 'korean_turtle_ship.xml').getroot().findall('definebone') if 'muzzle' in b.text]
+    assert len(bones) == 12
+
+
+def test_long_range_shot_unlocks_in_the_industrial_age():
+    a = ET.parse(K / 'data/abilities/abilitymods.xml').getroot().find(NAME.lower())
+    assert [(x.text.strip(), x.findtext('tech')) for x in a.findall('ability')] == [('PowerLongRange', 'Industrialize')]
+
+
+def test_turtle_ship_upgrades_mirror_the_monitor():
+    """Industrial: up to the plain Monitor. Imperial: the Imperial Monitors step."""
+    techs, van = _techs(), {t.get('name'): t for t in ET.fromstring(_vanilla('data/techtreey.xml.xmb')).findall('tech')}
+
+    def steps(t, target):
+        return sorted((e.get('subtype'), float(e.get('amount'))) for e in t.iter('effect')
+                      if e.get('type') == 'Data' and e.findtext('target') == target)
+    for own, model, prereqs in (('zpHeavyKoreanTurtleShip', 'ShipHowitzers', ['Industrialize']),
+                                ('zpImperialKoreanTurtleShip', 'ypImperialMonitors', ['zpHeavyKoreanTurtleShip', 'Imperialize'])):
+        assert steps(techs[own], NAME) == steps(van[model], 'Monitor')
+        assert [c.text for c in techs[own].findall('cost')] == [c.text for c in van[model].findall('cost')]
+        assert [p.text for p in techs[own].iter('techstatus')] == prereqs
+    assert abs(960 * 1.25 - float(_vanilla_monitor().findtext('maxhitpoints'))) < 1e-6
+
+
+def test_turtle_ship_is_trained_at_the_korean_dock():
+    techs = _techs()
+    eff = list(techs['zpKoreanUnits'].iter('effect'))
+    dock = {e.get('proto') or e.get('tech'): (e.get('page'), e.get('column')) for e in eff
+            if e.get('type') == 'CommandAdd' and e.findtext('target') == 'YPDockAsian'}
+    assert dock == {NAME: ('0', '9'), 'zpHeavyKoreanTurtleShip': ('1', '6'), 'zpImperialKoreanTurtleShip': ('1', '6')}
+    assert [e.get('amount') for e in eff if e.get('subtype') == 'Enable' and e.findtext('target') == NAME] == ['1.00']
+    got = {e.text for e in eff if e.get('type') == 'TechStatus' and e.get('status') == 'obtainable'}
+    for suffix, prereq in (('PostIndustrial', 'ypPostIndustrialJapanese'), ('PostImperial', 'ypPostImperialJapanese'),
+                           ('ForbidStandard', 'zpForbidStandardWarshipdShadow'), ('ForbidBig', 'zpForbidBigWarshipdShadow')):
+        assert NAME + suffix in got and [p.text for p in techs[NAME + suffix].iter('techstatus')] == [prereq]
+
+
+def test_turtle_ship_portrait_and_icon():
+    from PIL import Image
+    for tag, size in (('icon', 128), ('portraiticon', 512)):
+        im = Image.open(K / 'data/wpfg' / _ours().findtext(tag).replace(chr(92), '/'))
+        assert im.size == (size, size) and im.mode == 'RGBA'
+        clear = [p for p in im.get_flattened_data() if p[3] < 60]
+        assert clear and sorted(sum(p[:3]) for p in clear)[len(clear) // 2] > 3 * 130       # grey under the player colour
 
 
 def test_turtle_ship_files_resolve_and_carry_the_player_colour():

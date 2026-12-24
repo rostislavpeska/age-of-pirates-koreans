@@ -13,7 +13,7 @@ Run from the Age of Pirates checkout next to this one (it owns the GR2 and DDT w
 `van/iron`, `tex`, `out`, `dds` and a copy of these scripts:
 `ao_bake.py` (Cycles AO) -> `wood.py` (wood, AO, relief) -> textures with `scripts/havok/ddt_dxt1.py`
 (green channel of the normal maps flipped: the game reads DirectX normals) -> `build.py S` (intact, damaged, idle, walk)
--> `verify.py S` -> `update.py S` (from this repo; art only, records are in `data/`) -> `dump.py` + `gshot.py` (render of the installed files).
+-> `verify.py S` -> `update.py S` (from this repo; art only; records: `records.py`) -> `dump.py` + `gshot.py` (render of the installed files).
 
 Set `TURTLE_SOURCE` to the folder with `model-55f2.glb`. This is a record, not a general tool.
 The owner tested the first version in the game on 2026-12-24 ("Looks really nice!"). Pages `matA` and `matB` are 2048.
@@ -30,3 +30,11 @@ blade x1.3; ports x1.35; clips, rest pose and bind matrices follow; `chk.py` che
 Texture scripts run without `TURTLE_GLB`: the page layout comes from the source model. Run them from the work folder.
 Player colour: `Details.R` on page B only, in `matb` and the debris material `matz`, checked with `aoe3de-player-colour`.
 The sails are painted by code after looking at the vanilla Fuchuan; no vanilla pixels are in them. Second pass not yet game-observed.
+
+## Records, portrait and icon (owner, 2026-12-24)
+
+"same abilities and similar stats as monitor rather than ironclad (slightly weaker but +1 build limit) and buildable from Age 3 but
+the long range ability unlocks in Age 4"; "two level - one Industrial age - making the Turtle ship equal to Monitor ... and one
+imperial miroring the imperial monitor". `records.py` writes the unit, tactics, ability, upgrades, Dock buttons and strings from the
+vanilla Monitor and can run again. It replaces the first Ironclad values. AoP maps that forbid warships forbid this ship too.
+Portrait and icon: AoP skill `icon-forge`, "Ship portraits" (record: `tools/provenance/portraits_2026-12-24/`).

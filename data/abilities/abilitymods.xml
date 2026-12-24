@@ -19,9 +19,10 @@
     <ability>ypUnitScareAura<tech>YPHCJapaneseMonkRangeAura</tech><alwaysdisabledingrid>true</alwaysdisabledingrid></ability>
     <ability>deUnitHealthRegen<alwaysdisabledingrid>true</alwaysdisabledingrid><forceshowrollover>true</forceshowrollover></ability>
   </zpmonkkorean2>
-  <!-- zpKoreanTurtleShip: the vanilla xpIronclad abilities that apply here -->
+  <!-- zpKoreanTurtleShip: the Monitor's long-range shot, from the Industrial Age on -->
   <zpkoreanturtleship>
-    <ability>PowerLongRange<rof>60</rof></ability>
-    <ability>dePowerBlock<tech>DEHCHulks</tech><rof>60</rof><alwaysdisabledingrid>true</alwaysdisabledingrid><forceshowrollover>true</forceshowrollover></ability>
+    <ability>PowerLongRange<tech>Industrialize</tech>
+      <rof>90</rof>
+    </ability>
   </zpkoreanturtleship>
 </abilitymods>
