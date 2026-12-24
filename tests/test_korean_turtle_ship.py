@@ -95,17 +95,43 @@ def test_turtle_ship_upgrades_mirror_the_monitor():
     assert abs(960 * 1.25 - float(_vanilla_monitor().findtext('maxhitpoints'))) < 1e-6
 
 
-def test_turtle_ship_is_trained_at_the_korean_dock():
+def test_turtle_ship_replaces_the_monitor_in_every_dock():
+    """Owner 2026-12-24: "Disable Monitor for Koreans - and also the monitor related techs ... same class civ specific
+    replacement rather than additional ship": same buttons, read from the game's own Monitor buttons."""
     techs = _techs()
     eff = list(techs['zpKoreanUnits'].iter('effect'))
-    dock = {e.get('proto') or e.get('tech'): (e.get('page'), e.get('column')) for e in eff
-            if e.get('type') == 'CommandAdd' and e.findtext('target') == 'YPDockAsian'}
-    assert dock == {NAME: ('0', '9'), 'zpHeavyKoreanTurtleShip': ('1', '6'), 'zpImperialKoreanTurtleShip': ('1', '6')}
-    assert [e.get('amount') for e in eff if e.get('subtype') == 'Enable' and e.findtext('target') == NAME] == ['1.00']
-    got = {e.text for e in eff if e.get('type') == 'TechStatus' and e.get('status') == 'obtainable'}
+
+    def cmds(kind):
+        return {(e.findtext('target'), e.get('proto') or e.get('tech')): (e.get('page'), e.get('column'))
+                for e in eff if e.get('type') == kind}
+    added, removed = cmds('CommandAdd'), cmds('CommandRemove')
+    own = {'Monitor': NAME, 'ShipHowitzers': 'zpHeavyKoreanTurtleShip', 'ImperialMonitors': 'zpImperialKoreanTurtleShip',
+           'ypImperialMonitors': 'zpImperialKoreanTurtleShip'}
+    units = ET.fromstring(_vanilla('data/protoy.xml.xmb')).findall('unit') + ET.parse(
+        K.parent / 'age-of-pirates/data/protomods.xml').getroot().findall('unit')
+    seen = set()
+    for u in units:
+        for c in u:
+            if c.tag in ('train', 'tech') and c.text in own and not u.get('name').startswith('deSPC'):
+                dock = u.get('name')
+                seen.add(dock)
+                assert (dock, c.text) in removed and added[dock, own[c.text]] == (c.get('page'), c.get('column')), (dock, c.text)
+    assert seen == {'YPDockAsian', 'dePort', 'Dock', 'zpDrydock'}
+    on = {e.findtext('target'): e.get('amount') for e in eff if e.get('subtype') == 'Enable'}
+    assert on['Monitor'] == '0.00' and on[NAME] == '1.00'
+    status = {e.text: e.get('status') for e in eff if e.get('type') == 'TechStatus'}
+    assert {status[t] for t in ('ShipHowitzers', 'ImperialMonitors', 'ypImperialMonitors', 'DEImperialMonitors')} == {'unobtainable'}
     for suffix, prereq in (('PostIndustrial', 'ypPostIndustrialJapanese'), ('PostImperial', 'ypPostImperialJapanese'),
-                           ('ForbidStandard', 'zpForbidStandardWarshipdShadow'), ('ForbidBig', 'zpForbidBigWarshipdShadow')):
-        assert NAME + suffix in got and [p.text for p in techs[NAME + suffix].iter('techstatus')] == [prereq]
+                           ('ForbidStandard', 'zpForbidStandardWarshipdShadow'), ('ForbidBig', 'zpForbidBigWarshipdShadow'),
+                           ('CivilWar', 'zpCivilWarIronclads')):
+        assert status[NAME + suffix] == 'obtainable' and [p.text for p in techs[NAME + suffix].iter('techstatus')] == [prereq]
+
+
+def test_age_of_pirates_adds_no_effect_to_the_monitor_upgrades():
+    """Owner: "the monitor techs I think also have some additional effects in Age of Pirates - check it". They have none
+    today; if AoP ever changes them, this fails and the Turtle Ship upgrades must follow."""
+    aop = {t.get('name') for t in ET.parse(K.parent / 'age-of-pirates/data/techtreemods.xml').getroot().iter('tech')}
+    assert not aop & {'ShipHowitzers', 'ImperialMonitors', 'ypImperialMonitors'}
 
 
 def test_turtle_ship_portrait_and_icon():

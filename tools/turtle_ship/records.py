@@ -20,6 +20,14 @@ import bartool  # noqa: E402
 NAME, UID, WEAKER, STEP, BUILD_LIMIT = 'zpKoreanTurtleShip', '22030', 0.80, 1.25, 3
 HEAVY, IMPERIAL = 'zpHeavyKoreanTurtleShip', 'zpImperialKoreanTurtleShip'
 FORBID = ('zpForbidStandardWarshipdShadow', 'zpForbidBigWarshipdShadow')      # AoP maps without (big) warships
+MONITOR_TECHS = ('ShipHowitzers', 'ImperialMonitors', 'ypImperialMonitors', 'DEImperialMonitors')
+# dock: the Monitor's own slots (page, column) - ship, upgrade buttons present there, Ship's Howitzers, Imperial Monitors
+DOCKS = {
+    'YPDockAsian': ((0, 4), MONITOR_TECHS[:3], (1, 5), (1, 4)),
+    'dePort': ((0, 4), MONITOR_TECHS[:2], (1, 6), (1, 4)),
+    'Dock': ((0, 4), MONITOR_TECHS, (1, 4), (1, 4)),
+    'zpDrydock': ((1, 4), (), None, None),                                    # AoP map dock, ships only
+}
 BS = chr(92)
 INDEX = bartool.build_index(bartool.find_game_dir())
 STRINGS = {
@@ -101,27 +109,47 @@ def shadow(name, dbid, prereq, effect):
             % (name, dbid, prereq, effect))
 
 
+def add(kind, name, slot, dock):
+    return ('      <effect type="CommandAdd" %s="%s" page="%d" column="%d">\n        <target type="ProtoUnit">%s</target>\n'
+            '      </effect>\n' % (kind, name, slot[0], slot[1], dock))
+
+
+def remove(kind, name, dock):
+    return ('      <effect type="CommandRemove" %s="%s">\n        <target type="ProtoUnit">%s</target>\n      </effect>\n'
+            % (kind, name, dock))
+
+
 def techs():
     act = '      <effect type="TechStatus" status="active">%s</effect>\n'
     off = ('      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">\n'
            '        <target type="ProtoUnit">%s</target>\n      </effect>\n' % NAME)
+    off += ''.join('      <effect type="TechStatus" status="unobtainable">%s</effect>\n' % x for x in (HEAVY, IMPERIAL))
+    # AoP's Civil War upgrade puts its Ironclad on the Monitor's button (page 0, column 4): the ship moves to the free column 9
+    move = ''.join(remove('proto', NAME, d) + add('proto', NAME, (0, 9), d) for d in ('YPDockAsian', 'dePort'))
     return (upgrade(HEAVY, 60046, 600140, 600141, 600142, ['ship_howitzers', 'ship_howitzers.png'], 400, STEP, ['Industrialize'])
             + upgrade(IMPERIAL, 60047, 600143, 600144, 600145, ['imperial_navy', 'imperial_navy.png'], 1500, 1.5,
                       [HEAVY, 'Imperialize'])
             + shadow(NAME + 'PostIndustrial', 60048, 'ypPostIndustrialJapanese', act % HEAVY)
             + shadow(NAME + 'PostImperial', 60049, 'ypPostImperialJapanese', act % IMPERIAL)
-            + shadow(NAME + 'ForbidStandard', 60050, FORBID[0], off) + shadow(NAME + 'ForbidBig', 60051, FORBID[1], off))
+            + shadow(NAME + 'ForbidStandard', 60050, FORBID[0], off) + shadow(NAME + 'ForbidBig', 60051, FORBID[1], off)
+            + shadow(NAME + 'CivilWar', 60052, 'zpCivilWarIronclads', move))
 
 
 def unlock():
-    """Effects of zpKoreanUnits: enable the ship, its Dock button (column 9 is free in vanilla and AoP) and its techs."""
-    add = '      <effect type="CommandAdd" %s="%s" page="%d" column="%d">\n        <target type="ProtoUnit">YPDockAsian</target>\n      </effect>\n'
+    """Effects of zpKoreanUnits. Owner 2026-12-24: "Disable Monitor for Koreans - and also the monitor related techs ...
+    same class civ specific replacement rather than additional ship": the ship and its two upgrades take the Monitor's own
+    buttons in every dock; the Monitor is off, its upgrades unobtainable and all their buttons removed (the removal holds
+    even when a start tech enables them again). Home city cards stay as they are (owner)."""
     got = '      <effect type="TechStatus" status="obtainable">%s</effect>\n'
-    return ('      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">\n'
-            '        <target type="ProtoUnit">%s</target>\n      </effect>\n' % NAME
-            + add % ('proto', NAME, 0, 9)
-            + got % HEAVY + add % ('tech', HEAVY, 1, 6) + got % IMPERIAL + add % ('tech', IMPERIAL, 1, 6)
-            + ''.join(got % (NAME + s) for s in ('PostIndustrial', 'PostImperial', 'ForbidStandard', 'ForbidBig')))
+    enable = ('      <effect type="Data" amount="%s" subtype="Enable" relativity="Absolute">\n'
+              '        <target type="ProtoUnit">%s</target>\n      </effect>\n')
+    out = enable % ('0.00', 'Monitor') + enable % ('1.00', NAME)
+    out += ''.join('      <effect type="TechStatus" status="unobtainable">%s</effect>\n' % t for t in MONITOR_TECHS)
+    out += got % HEAVY + got % IMPERIAL
+    for dock, (ship, gone, heavy, imperial) in DOCKS.items():
+        out += remove('proto', 'Monitor', dock) + ''.join(remove('tech', t, dock) for t in gone) + add('proto', NAME, ship, dock)
+        out += (add('tech', HEAVY, heavy, dock) if heavy else '') + (add('tech', IMPERIAL, imperial, dock) if imperial else '')
+    return out + ''.join(got % (NAME + s) for s in ('PostIndustrial', 'PostImperial', 'ForbidStandard', 'ForbidBig', 'CivilWar'))
 
 
 def main():

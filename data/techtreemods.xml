@@ -425,24 +425,92 @@
         <target type="ProtoUnit">ypCastle</target>
       </effect>
       <!-- BEGIN turtle ship -->
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">Monitor</target>
+      </effect>
       <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
         <target type="ProtoUnit">zpKoreanTurtleShip</target>
       </effect>
-      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="9">
-        <target type="ProtoUnit">YPDockAsian</target>
-      </effect>
+      <effect type="TechStatus" status="unobtainable">ShipHowitzers</effect>
+      <effect type="TechStatus" status="unobtainable">ImperialMonitors</effect>
+      <effect type="TechStatus" status="unobtainable">ypImperialMonitors</effect>
+      <effect type="TechStatus" status="unobtainable">DEImperialMonitors</effect>
       <effect type="TechStatus" status="obtainable">zpHeavyKoreanTurtleShip</effect>
-      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="6">
+      <effect type="TechStatus" status="obtainable">zpImperialKoreanTurtleShip</effect>
+      <effect type="CommandRemove" proto="Monitor">
         <target type="ProtoUnit">YPDockAsian</target>
       </effect>
-      <effect type="TechStatus" status="obtainable">zpImperialKoreanTurtleShip</effect>
-      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="6">
+      <effect type="CommandRemove" tech="ShipHowitzers">
         <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" tech="ImperialMonitors">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" tech="ypImperialMonitors">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="4">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="5">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandRemove" tech="ShipHowitzers">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandRemove" tech="ImperialMonitors">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="4">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="6">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="ShipHowitzers">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="ImperialMonitors">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="ypImperialMonitors">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="DEImperialMonitors">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="4">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">zpDrydock</target>
       </effect>
       <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipPostIndustrial</effect>
       <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipPostImperial</effect>
       <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipForbidStandard</effect>
       <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipForbidBig</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipCivilWar</effect>
       <!-- END turtle ship -->
     </effects>
   </tech>
@@ -1530,6 +1598,8 @@
       <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
         <target type="ProtoUnit">zpKoreanTurtleShip</target>
       </effect>
+      <effect type="TechStatus" status="unobtainable">zpHeavyKoreanTurtleShip</effect>
+      <effect type="TechStatus" status="unobtainable">zpImperialKoreanTurtleShip</effect>
     </effects>
   </tech>
   <tech name="zpKoreanTurtleShipForbidBig" type="Normal">
@@ -1543,6 +1613,31 @@
     <effects>
       <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
         <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpHeavyKoreanTurtleShip</effect>
+      <effect type="TechStatus" status="unobtainable">zpImperialKoreanTurtleShip</effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanTurtleShipCivilWar" type="Normal">
+    <dbid>60052</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">zpCivilWarIronclads</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="CommandRemove" proto="zpKoreanTurtleShip">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="9">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="zpKoreanTurtleShip">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="9">
+        <target type="ProtoUnit">dePort</target>
       </effect>
     </effects>
   </tech>

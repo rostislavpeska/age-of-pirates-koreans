@@ -61,7 +61,8 @@ def test_techs_activate_japan_and_the_visual_marker():
                                                   # Turtle Ship (2026-12-24, tools/turtle_ship/records.py)
                                                   'zpHeavyKoreanTurtleShip', 'zpImperialKoreanTurtleShip',
                                                   'zpKoreanTurtleShipPostIndustrial', 'zpKoreanTurtleShipPostImperial',
-                                                  'zpKoreanTurtleShipForbidStandard', 'zpKoreanTurtleShipForbidBig']
+                                                  'zpKoreanTurtleShipForbidStandard', 'zpKoreanTurtleShipForbidBig',
+                                                  'zpKoreanTurtleShipCivilWar']
     active = [e.text for e in techs[1].iter('effect') if e.get('type') == 'TechStatus' and e.get('status') == 'active']
     assert active == ['YPAge0Japanese', 'zpKoreanVisuals', 'zpKoreanBuildings', 'zpKoreanUnits', 'zpKoreanEconomy', 'zpKoreanConsulateAllies']
     assert all(60000 <= int(t.findtext('dbid')) < 61000 for t in techs)
@@ -472,7 +473,8 @@ def test_korean_monastery_replaces_the_japanese_monk_techs():
     techs = {t.get('name'): t for t in xml(K / 'data/techtreemods.xml').findall('tech')}
     eff = list(techs['zpKoreanUnits'].iter('effect'))
     removed = [(e.text or '').strip() for e in eff if e.get('status') == 'unobtainable'
-               and not any(u in (e.text or '') for u in ('Ashigaru', 'Yumi', 'Samurai', 'Naginata', 'Yabusame'))]
+               and not any(u in (e.text or '') for u in ('Ashigaru', 'Yumi', 'Samurai', 'Naginata', 'Yabusame',
+                                                               'Monitors', 'ShipHowitzers'))]    # Monitor: test_korean_turtle_ship.py
     assert removed == ['ypMonasteryJapaneseHealing', 'ypMonasteryJapaneseCombat', 'ypMonasteryKillingBlowUpgrade',
                        'ypMonasteryRangedSplash']
     slots = [(e.get('tech'), e.get('column')) for e in eff

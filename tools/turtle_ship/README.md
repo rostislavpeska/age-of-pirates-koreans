@@ -39,6 +39,8 @@ The sails are painted by code after looking at the vanilla Fuchuan; no vanilla p
 - Turn: front 8, rear 12 degrees (`SAILYAW`), port end towards the bow. 28 degrees was "too much". The turn is in the mesh, not in a bone.
 - "7% smaller": `KS=.93` in `build.py`, about the waterline.
 - Names: 16 random Korean ship names (`SHIP_NAMES` in `records.py`), shown as every vanilla warship shows its own.
+- Replaces the Monitor (owner: "same class civ specific replacement rather than additional ship"): same Dock buttons, Monitor and
+  its upgrades off for Koreans (`DOCKS` in `records.py`). Home city cards untouched, owner refactors them later.
 - The owner approved it in Blender (`turtle-ship-v4.blend`) before the install. Not yet seen in the game.
 
 ## Records, portrait and icon (owner, 2026-12-24)
