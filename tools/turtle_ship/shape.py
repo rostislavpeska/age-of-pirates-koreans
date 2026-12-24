@@ -9,6 +9,10 @@ def warp(P,N=None):
     a=w(P[:,2]); Q=P.copy(); Q[:,0]*=a
     if N is None: return Q
     M=N.copy(); M[:,0]=N[:,0]/a; M[:,2]=N[:,2]-dw(P[:,2])*P[:,0]/a*N[:,0]; return Q,M/np.linalg.norm(M,axis=1,keepdims=True)
+# sails, owner 24 Dec 2026: turned "very very little", a little different on each mast (port end towards the bow; 28 degrees was "too much"),
+# and closing by the cloth shrinking in height while the bars keep their size (vanilla Fuchuan), but "on the bottom of the mast as it was",
+# not up at the top yard as the Fuchuan does. LOW: height of the bottom bar when closed.
+SAILYAW,FURL,LOW={40:-8.,59:-12.},.25,9.02; SAILS={o:(r,az) for r,ids,az in((40,[*range(25,41)],5.36),(59,[*range(41,60)],-4.63)) for o in ids}; CLOTH={*range(30,40),*range(47,59)}
 MAST=((5.36,18.2,21.6),(-4.63,20.5,24.6))      # axis z, old tip, new tip
 def masts(P,ob):
     P=P.copy()
@@ -69,6 +73,19 @@ if __name__=='__main__':
             if o in RT and o<=12 and c['target']['path']=='rotation':
                 from scipy.spatial.transform import Rotation as Ro
                 s=a['samplers'][c['sampler']]; v=acc(s['output']); assert s.get('interpolation','LINEAR')!='CUBICSPLINE'; s['output']=put((Ro.from_matrix(RT[o][0])*Ro.from_quat(v)).as_quat().astype(np.float32),5126,'VEC4')
+    SY={r:Ry(np.radians(a)) for r,a in SAILYAW.items()}; REST={o:np.array(g['nodes'][nd[o]].get('translation',[0,0,0]),float) for o in SAILS}; SW={}
+    for o,(r,az) in SAILS.items():
+        c=np.array([0,0,az]); q=SY[r]@(REST[o]-c)+c if o==r else SY[r]@REST[o]; G['nodes'][nd[o]]['translation']=q.tolist(); SW[o]=q
+    for a in G['animations']:
+        a['channels']=[c for c in a['channels'] if num(c['target']['node']) not in SAILS]; T=next(a['samplers'][c['sampler']]['input'] for c in a['channels']); ti=put(np.array([[acc(T).min()],[acc(T).max()]],np.float32),5126,'SCALAR',True)
+        for o,(r,az) in SAILS.items():
+            t=SW[o].copy(); sc_=np.ones(3)
+            if a['name']=='idle':
+                if o==r: t[1]=LOW
+                else: t[1]*=FURL
+                if o in CLOTH: sc_[1]=FURL
+            for path,v in(('translation',t),('rotation',[0,0,0,1]),('scale',sc_)):
+                a['samplers'].append(dict(input=ti,output=put(np.array([v,v],np.float32),5126,'VEC4' if path=='rotation' else 'VEC3'),interpolation='LINEAR')); a['channels'].append(dict(sampler=len(a['samplers'])-1,target=dict(node=nd[o],path=path)))
     OARS={}
     for n in G['nodes']:
         if 'mesh' in n and 70<=num(G['nodes'].index(n))<=81:
@@ -84,6 +101,7 @@ if __name__=='__main__':
             if 70<=ob<=81: P=OARS[ob](P)
             if ob==82: P=port(P,np.array(sorted({float(RT[o][1][2]) for o in range(13,25)})))
             if ob!=66 and st.any(): Q,M=warp(P[st],N[st]); P[st]=masts(Q,ob); N[st]=M
+            for o in set(j)&set(SAILS): s=j==o; c=np.array([0,0,SAILS[o][1]]); Y=SY[SAILS[o][0]].T; P[s]=(P[s]-c)@Y+c; N[s]=N[s]@Y
             for o in set(j)&set(RT): yaw,t,t2=RT[o]; s=j==o; P[s]=(P[s]-t)@yaw.T+t2; N[s]=N[s]@yaw.T
             ct={'JOINTS_0':p['attributes']['JOINTS_0'],'WEIGHTS_0':p['attributes']['WEIGHTS_0']}
             p['attributes']={'POSITION':put(P.astype(np.float32),5126,'VEC3',True),'NORMAL':put(N.astype(np.float32),5126,'VEC3'),'TEXCOORD_0':put(A['TEXCOORD_0'].astype(np.float32),5126,'VEC2'),**{k:put(A[k],g['accessors'][v]['componentType'],'VEC4') for k,v in ct.items()}}
@@ -93,6 +111,7 @@ if __name__=='__main__':
         m=acc(s['inverseBindMatrices']).copy()
         for i,j in enumerate(s['joints']):
             o=num(j)
+            if o in SAILS: x=np.eye(4); r,az=SAILS[o]; x[:3,3]=-(SW[o] if o==r else SW[o]+SW[r]); m[i]=x.T.reshape(-1)
             if o in FL: x=np.eye(4); x[:3,3]=np.array(g['nodes'][nd[o]]['translation'],float)-FL[o]; m[i]=(m[i].reshape(4,4).T@x).T.reshape(-1)
             if o in RT: x=np.eye(4); x[:3,:3]=RT[o][0].T; x[:3,3]=RT[o][1]-RT[o][0].T@RT[o][2]; m[i]=(m[i].reshape(4,4).T@x).T.reshape(-1)
         s['inverseBindMatrices']=put(m.astype(np.float32),5126,'MAT4')

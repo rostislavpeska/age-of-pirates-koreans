@@ -31,6 +31,16 @@ Texture scripts run without `TURTLE_GLB`: the page layout comes from the source 
 Player colour: `Details.R` on page B only, in `matb` and the debris material `matz`, checked with `aoe3de-player-colour`.
 The sails are painted by code after looking at the vanilla Fuchuan; no vanilla pixels are in them. Second pass not yet game-observed.
 
+## Third pass (owner, 2026-12-24): sails, size
+
+- Closing: "look at Fuchuan animation, it doesn't fold the pieces, it simply shrinks ... the bars stay consistent and move, the cloth
+  scales", "on the bottom of the mast as it was". Bars slide down at full size, cloth to 25% height (`FURL`, `LOW` in `shape.py`).
+  Each cloth panel has one bone with a pure vertical scale and its mesh on a `_cloth` child bone. Folding panels were rejected.
+- Turn: front 8, rear 12 degrees (`SAILYAW`), port end towards the bow. 28 degrees was "too much". The turn is in the mesh, not in a bone.
+- "7% smaller": `KS=.93` in `build.py`, about the waterline.
+- Names: 16 random Korean ship names (`SHIP_NAMES` in `records.py`), shown as every vanilla warship shows its own.
+- The owner approved it in Blender (`turtle-ship-v4.blend`) before the install. Not yet seen in the game.
+
 ## Records, portrait and icon (owner, 2026-12-24)
 
 "same abilities and similar stats as monitor rather than ironclad (slightly weaker but +1 build limit) and buildable from Age 3 but

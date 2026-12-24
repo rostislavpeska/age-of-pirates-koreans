@@ -30,6 +30,12 @@ STRINGS = {
     600143: 'Imperial Turtle Ships', 600144: 'Imperial Turtle Ship',
     600145: 'Imperial upgrade for Turtle Ships.',
 }
+# Random ship names (owner 2026-12-24: "add some Korean random ship names"): the three turtle ships of Yi Sun-sin's
+# 1592 fleet (headquarters, Bangdap, Suncheon), his battles and title, then dragons and the Black Tortoise.
+SHIP_NAMES = ('Yeong Gwiseon', 'Bangdap Gwiseon', 'Suncheon Gwiseon', 'Sacheon', 'Dangpo', 'Okpo', 'Hansan', 'Angolpo',
+              'Myeongnyang', 'Noryang', 'Chungmu', 'Cheongnyong', 'Hwangnyong', 'Haeryong', 'Hyeonmu', 'Geobukseon')
+NAME_IDS = range(600146, 600146 + len(SHIP_NAMES))
+STRINGS.update(zip(NAME_IDS, SHIP_NAMES))
 
 
 def vanilla(path):
@@ -144,6 +150,9 @@ def main():
             '    </ability>\n  </%s>' % (tag, rof, tag), a)
     write('data/abilities/abilitymods.xml', a.replace('the vanilla xpIronclad abilities that apply here',
                                                       "the Monitor's long-range shot, from the Industrial Age on"))
+    r = read('data/randomnamemods.xml')
+    write('data/randomnamemods.xml', one(r'(?<=<protounit>%s<civ>Default).*?(?=</civ>)' % NAME,
+                                         ''.join('<title>%d</title>' % i for i in NAME_IDS), r))
     s = read('data/strings/english/stringmods.xml')
     for i, text in STRINGS.items():
         line = '<string _locid="%d">%s</string>' % (i, text)

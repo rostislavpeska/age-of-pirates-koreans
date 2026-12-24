@@ -8,12 +8,12 @@ from gr2_read import Gr2; from gr2_dump import refs
 from gr2_lint import read_raw
 from glb import g as G,acc
 import multimaterial_gr2 as MM
-SC,DY=.55,-1.4; NAME='korean_turtle_ship'
+KS=.93; SC,DY=.55*KS,-1.4*KS; NAME='korean_turtle_ship'
 D=np.diag([-1.,1,1]); num=lambda i:int(G['nodes'][i]['name'].split()[1])
 E=lambda p:(np.asarray(p,float)*SC)*[-1,1,1]+[0,DY,0]
 node={num(i):i for i in range(len(G['nodes']))}; par={c:i for i,n in enumerate(G['nodes']) for c in n.get('children',[])}
 def qR(q): x,y,z,w=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
-def local(o,ch={}): n=G['nodes'][node[o]]; return qR(ch.get('rotation',n.get('rotation',[0,0,0,1]))),np.array(ch.get('translation',n.get('translation',[0,0,0])),float)
+def local(o,ch={}): n=G['nodes'][node[o]]; return qR(ch.get('rotation',n.get('rotation',[0,0,0,1])))@np.diag(ch.get('scale',[1,1,1])),np.array(ch.get('translation',n.get('translation',[0,0,0])),float)
 def world(o):
     R,t=local(o); p=par.get(node[o])
     if p is not None and num(p)<64: PR,pt=world(num(p)); return PR@R,pt+PR@t
@@ -23,6 +23,9 @@ nm={}
 for i in range(6): nm[1+i]=f'bone_muzzlel0{i+1}'; nm[7+i]=f'bone_muzzler0{i+1}'; nm[13+i]=f'bone_oarl0{i+1}'; nm[19+i]=f'bone_oarr0{i+1}'
 nm[40]='bone_sail_front'; nm.update({25+i:f'bone_sail_front_{i+1:02d}' for i in range(15)}); nm[59]='bone_sail_rear'; nm.update({41+i:f'bone_sail_rear_{i+1:02d}' for i in range(18)})
 OAR=list(range(13,25)); SF=[40]+list(range(25,40)); SR=[59]+list(range(41,59))
+# the clips scale the sail cloth in height (shape.py): a pure vertical scale on a bone at rest without rotation, the mesh on its child bone
+# (AoP skill ship-sails)
+CLOTH=list(range(30,40))+list(range(47,59)); mb=lambda o:nm[o]+'_cloth' if o in CLOTH else nm[o]
 wE={o:(D@world(o)[0]@D,E(world(o)[1])) for o in nm}
 Mm=np.array([[-1,0,0],[0,0,1],[0,-1,0]],float)     # gxo -> engine
 def bline(name,p,R,t): Rg=Mm.T@R@Mm; tg=Mm.T@t; return f'b "{name}" {p} '+' '.join(f'{v:.9g}' for v in [*Rg.T.reshape(-1),*tg])
@@ -38,14 +41,16 @@ def table(damaged):
         for k,(a,piece) in {'f':('animtrans01','flagpole_metal_solid_0'),'r':('animtrans02','roof_metal_solid_03_0')}.items(): rows.append((a,1,np.eye(3),np.zeros(3))); at[k]=len(rows)
         for k,(a,piece) in {'a':('animtrans03','hulla_wood_solid_03'),'b':('animtrans04','hullb_wood_solid_02'),'c':('animtrans05','hullc_wood_solid_01')}.items():
             rows.append((piece,1,np.eye(3),np.zeros(3))); rows.append((a,len(rows),np.eye(3),np.zeros(3))); at[k]=len(rows)
-    for o in OAR: z=wE[o][1][2]; add(nm[o],at['a' if z>2.2 else 'b' if z>-2 else 'c'],*wE[o])
+    for o in OAR: z=wE[o][1][2]/KS; add(nm[o],at['a' if z>2.2 else 'b' if z>-2 else 'c'],*wE[o])
     for grp,k in ((SF,'f'),(SR,'r')):
         add(nm[grp[0]],at[k],*wE[grp[0]])
         for o in grp[1:]: add(nm[o],idx[nm[grp[0]]],*wE[o])
+        for o in grp[1:]:
+            if o in CLOTH: add(mb(o),idx[nm[o]],*wE[o])
     p=f'{S}/out/bones_{int(damaged)}.gxo'; open(p,'w').write('\n'.join(bline(*r) for r in rows)+'\n'); return p
 MOVE={**{f'bone_muzzlel0{i}':(OUT(-1,i),wE[i][1]) for i in range(1,6)},**{f'bone_muzzler0{i}':(OUT(1,6+i),wE[6+i][1]) for i in range(1,6)},
  'bone_flag_civ':(None,E(world(61)[1])),'bone_garrisonflag':(None,E(world(60)[1])),'bone_hitpointbar':(None,E(world(63)[1])),
- 'bone_front_wake':(None,np.array([0,0,10.2])),'bone_front_foam':(None,np.array([0,0,11.4])),'bone_smoke_01':(None,E([0,7.2,20.6])),'bone_smoke_02':(None,E([0,7.2,20.6]))}
+ 'bone_front_wake':(None,np.array([0,0,10.2])*KS),'bone_front_foam':(None,np.array([0,0,11.4])*KS),'bone_smoke_01':(None,E([0,7.2,20.6])),'bone_smoke_02':(None,E([0,7.2,20.6]))}
 def qof(R):
     from scipy.spatial.transform import Rotation as Ro; return Ro.from_matrix(R).as_quat()
 def move(path):
@@ -86,9 +91,9 @@ def build(dam):
         pts=np.concatenate([p for p,_ in V]); own=np.concatenate([[b]*len(p) for p,b in V]); tree=cKDTree(pts)
         cz={b:p.mean(0) for m in read_raw(don)['render'] for k,b in enumerate(m['bone_names']) if b.startswith('cannon') for p in [m['pos'][m['bone']==k]]}
         # the turtle is boxier than the Ironclad: compare in each ship's own box
-        lo,hi=pts.min(0),pts.max(0); lo2,hi2=np.array([-3.35,DY,-11.5]),np.array([3.35,3.7,11.5]); hi[1]=3.2; norm=lambda q:(np.clip(q,lo2,hi2)-lo2)/(hi2-lo2)*(hi-lo)+lo
+        lo,hi=pts.min(0),pts.max(0); lo2,hi2=np.array([-3.35,-1.4,-11.5])*KS,np.array([3.35,3.7,11.5])*KS; hi[1]=3.2; norm=lambda q:(np.clip(q,lo2,hi2)-lo2)/(hi2-lo2)*(hi-lo)+lo
     for ob,mat,P,N,uv,J,F in prims():
-        bone=np.array([nm.get(o,'ironclad_main' if not dam else '') for o in J],dtype=object)
+        bone=np.array([mb(o) if o in nm else ('ironclad_main' if not dam else '') for o in J],dtype=object)
         if dam:
             st=J==64; fs=st[F[:,0]]
             if fs.any():
@@ -96,8 +101,8 @@ def build(dam):
                 for l in np.unique(lab[fs]):
                     s=lab==l; ctr=c[s].mean(0); ext=np.ptp(P[F[s]].reshape(-1,3),axis=0)
                     if ob==66: b='walla_metal_solid_09'                                      # dragon head: one piece with the bow wall
-                    elif ob==69 or (ob==84): b='flagpole_metal_solid_0' if ctr[2]>.8 else 'roof_metal_solid_03_0'   # masts and ropes with their sail
-                    elif ext.max()<2.6: b=None; q=own[tree.query(norm(ctr[None]))[1][0]]; fb[s]=q; continue
+                    elif ob==69 or (ob==84): b='flagpole_metal_solid_0' if ctr[2]>.8*KS else 'roof_metal_solid_03_0'   # masts and ropes with their sail
+                    elif ext.max()<2.6*KS: b=None; q=own[tree.query(norm(ctr[None]))[1][0]]; fb[s]=q; continue
                     else: fb[s]=own[tree.query(norm(c[s]),k=1)[1]]; continue
                     fb[s]=b
                 # one bone per vertex: duplicate per piece

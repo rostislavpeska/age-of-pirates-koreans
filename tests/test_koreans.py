@@ -69,7 +69,7 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(146)]         # 600136-600145: Turtle Ship and its two upgrades
+    assert ids == [str(600000 + i) for i in range(162)]         # 600136-600161: Turtle Ship, its two upgrades, 16 ship names
                                                                 # 600132-600135: HC lantern cosmetics (Building Lanterns, Cheongsachorong)
                                                                 # 600126-600131: consulate Japanese Allies, Osaka Ronin
                                                                 # 600120-600125: Hongyipao

@@ -1,4 +1,5 @@
 """The turtle ship: a slightly weaker Monitor with one more allowed, on its own Korean model (owner 2026-12-24)."""
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -54,6 +55,24 @@ def test_turtle_ship_fires_the_monitor_shells_from_its_side_cannons():
         assert acts[name].findtext('anim') in anims
     bones = [b.text for b in ET.parse(ART / 'korean_turtle_ship.xml').getroot().findall('definebone') if 'muzzle' in b.text]
     assert len(bones) == 12
+
+
+def test_sail_cloth_has_its_own_child_bones_in_both_models():
+    """Owner: the cloth shrinks, the bars keep their size; the scale key needs the mesh on a child bone."""
+    cloth = [set(re.findall(rb'bone_sail_\w+_cloth', (ART / f).read_bytes()))
+             for f in ('korean_turtle_ship.gr2', 'korean_turtle_ship_damaged.gr2')]
+    assert cloth[0] == cloth[1] and len(cloth[0]) == 22
+
+
+def test_turtle_ship_gets_a_random_korean_name():
+    """Owner 2026-12-24: "add some Korean random ship names"; flags as every vanilla warship with a name."""
+    strings = dict(re.findall(r'_locid="(\d+)">([^<]*)<', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8')))
+    unit = next(u for u in ET.parse(K / 'data/protomods.xml').getroot().iter('unit') if u.get('name') == 'zpKoreanTurtleShip')
+    assert {'HeroName1', 'HideBaseName'} <= {f.text for f in unit.findall('flag')}
+    ids = next([t.text for t in p.iter('title')] for p in ET.parse(K / 'data/randomnamemods.xml').getroot().iter('protounit')
+               if p.text.strip() == 'zpKoreanTurtleShip')
+    names = [strings[i] for i in ids]
+    assert len(names) == len(set(names)) == 16 and all(names) and 'Turtle Ship' not in names
 
 
 def test_long_range_shot_unlocks_in_the_industrial_age():

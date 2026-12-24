@@ -150,6 +150,22 @@
       <string _locid="600143">Imperial Turtle Ships</string>
       <string _locid="600144">Imperial Turtle Ship</string>
       <string _locid="600145">Imperial upgrade for Turtle Ships.</string>
+      <string _locid="600146">Yeong Gwiseon</string>
+      <string _locid="600147">Bangdap Gwiseon</string>
+      <string _locid="600148">Suncheon Gwiseon</string>
+      <string _locid="600149">Sacheon</string>
+      <string _locid="600150">Dangpo</string>
+      <string _locid="600151">Okpo</string>
+      <string _locid="600152">Hansan</string>
+      <string _locid="600153">Angolpo</string>
+      <string _locid="600154">Myeongnyang</string>
+      <string _locid="600155">Noryang</string>
+      <string _locid="600156">Chungmu</string>
+      <string _locid="600157">Cheongnyong</string>
+      <string _locid="600158">Hwangnyong</string>
+      <string _locid="600159">Haeryong</string>
+      <string _locid="600160">Hyeonmu</string>
+      <string _locid="600161">Geobukseon</string>
     </language>
   </stringtable>
 </stringmods>
