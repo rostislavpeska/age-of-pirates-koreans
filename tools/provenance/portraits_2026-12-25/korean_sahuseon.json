@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-25",
+ "route": "render of our own model, no generated image, no paid call",
+ "model_file": "sahuseon-v3.blend",
+ "model_sha256": "29a03a3b799b6c1646e38d76fccb18fa79d87398b308e5d1e02b88decc61650e",
+ "commands": [
+  "icon-forge ship_render.py --bow=-y --action walk",
+  "ship_portrait.py guide",
+  "ship_portrait.py finish (the guide stands in for the painting)"
+ ],
+ "icon_crop": "82,62,430",
+ "installed": {
+  "portrait": "93b55163620477a13db5b3d238963a06e15c3d852c9299246f25e124d14efd9d",
+  "icon": "d67068e71982826380d1288428eaa9b5ba73f13a2c67a4f1518c204113e14862"
+ }
+}

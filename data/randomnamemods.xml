@@ -5,4 +5,8 @@
   <protounit>zpMonkKorean<civ>Default<title>600028</title><title>600029</title><title>600030</title><title>600031</title><title>600032</title><title>600033</title><title>600034</title><title>600035</title><title>600036</title><title>600037</title></civ></protounit>
   <protounit>zpMonkKorean2<civ>Default<title>600028</title><title>600029</title><title>600030</title><title>600031</title><title>600032</title><title>600033</title><title>600034</title><title>600035</title><title>600036</title><title>600037</title></civ></protounit>
   <protounit>zpKoreanTurtleShip<civ>Default<title>600146</title><title>600147</title><title>600148</title><title>600149</title><title>600150</title><title>600151</title><title>600152</title><title>600153</title><title>600154</title><title>600155</title><title>600156</title><title>600157</title><title>600158</title><title>600159</title><title>600160</title><title>600161</title></civ></protounit>
+  <!-- BEGIN korean navy -->
+  <protounit>zpKoreanPanokseon<civ>Default<title>600173</title><title>600174</title><title>600175</title><title>600176</title><title>600177</title><title>600178</title><title>600179</title><title>600180</title><title>600181</title><title>600182</title><title>600183</title><title>600184</title><title>600185</title><title>600186</title></civ></protounit>
+  <protounit>zpKoreanSahuseon<civ>Default<title>600187</title><title>600188</title><title>600189</title><title>600190</title><title>600191</title><title>600192</title><title>600193</title><title>600194</title><title>600195</title><title>600196</title><title>600197</title><title>600198</title><title>600199</title><title>600200</title></civ></protounit>
+  <!-- END korean navy -->
 </randomnamemods>

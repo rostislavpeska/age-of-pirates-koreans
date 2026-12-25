@@ -62,7 +62,10 @@ def test_techs_activate_japan_and_the_visual_marker():
                                                   'zpHeavyKoreanTurtleShip', 'zpImperialKoreanTurtleShip',
                                                   'zpKoreanTurtleShipPostIndustrial', 'zpKoreanTurtleShipPostImperial',
                                                   'zpKoreanTurtleShipForbidStandard', 'zpKoreanTurtleShipForbidBig',
-                                                  'zpKoreanTurtleShipCivilWar']
+                                                  'zpKoreanTurtleShipCivilWar',
+                                                  # Panokseon and Sahuseon (2026-12-25, tools/korean_navy/records.py)
+                                                  'zpExaltedKoreanPanokseon', 'zpKoreanPanokseonPostImperial',
+                                                  'zpKoreanNavyForbidStandard', 'zpKoreanNavyForbidBig']
     active = [e.text for e in techs[1].iter('effect') if e.get('type') == 'TechStatus' and e.get('status') == 'active']
     assert active == ['YPAge0Japanese', 'zpKoreanVisuals', 'zpKoreanBuildings', 'zpKoreanUnits', 'zpKoreanEconomy', 'zpKoreanConsulateAllies']
     assert all(60000 <= int(t.findtext('dbid')) < 61000 for t in techs)
@@ -70,7 +73,8 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(162)]         # 600136-600161: Turtle Ship, its two upgrades, 16 ship names
+    assert ids == [str(600000 + i) for i in range(201)]         # 600162-600200: Panokseon, Sahuseon, the upgrade, 28 ship names
+                                                                # 600136-600161: Turtle Ship, its two upgrades, 16 ship names
                                                                 # 600132-600135: HC lantern cosmetics (Building Lanterns, Cheongsachorong)
                                                                 # 600126-600131: consulate Japanese Allies, Osaka Ronin
                                                                 # 600120-600125: Hongyipao
@@ -225,7 +229,8 @@ def test_korean_monks_replace_the_japanese_monks():
     assert {n for n in units if not n.startswith('zzTEST')} == {'zpHouseKorean', 'zpMonkKorean', 'zpMonkKorean2', 'zpSeungbyeong',
                                                                'zpJochong', 'zpJangchang', 'zpGakgung',
                                                                'zpKoreanLancer', 'zpKoreanHorseArcher', 'zpKoreanIronFlail',
-                                                               'zpKoreanHongyipao', 'zpKoreanTurtleShip'}
+                                                               'zpKoreanHongyipao', 'zpKoreanTurtleShip',
+                                                               'zpKoreanPanokseon', 'zpKoreanSahuseon'}
     civ = xml(K / 'data/civmods.xml').find('civ')
     assert [u.text for u in civ.findall('startingunit')][:2] == ['zpMonkKorean', 'zpMonkKorean2']
     assert 'ypMonkJapanese' not in (K / 'data/civmods.xml').read_text(encoding='utf-8')
@@ -474,7 +479,7 @@ def test_korean_monastery_replaces_the_japanese_monk_techs():
     eff = list(techs['zpKoreanUnits'].iter('effect'))
     removed = [(e.text or '').strip() for e in eff if e.get('status') == 'unobtainable'
                and not any(u in (e.text or '') for u in ('Ashigaru', 'Yumi', 'Samurai', 'Naginata', 'Yabusame',
-                                                               'Monitors', 'ShipHowitzers'))]    # Monitor: test_korean_turtle_ship.py
+                                                               'Monitors', 'ShipHowitzers', 'Tekkousen'))]    # ships: test_korean_turtle_ship.py, test_korean_navy.py
     assert removed == ['ypMonasteryJapaneseHealing', 'ypMonasteryJapaneseCombat', 'ypMonasteryKillingBlowUpgrade',
                        'ypMonasteryRangedSplash']
     slots = [(e.get('tech'), e.get('column')) for e in eff
@@ -484,7 +489,7 @@ def test_korean_monastery_replaces_the_japanese_monk_techs():
     armed = [(e.text or '').strip() for e in eff if e.get('status') == 'obtainable'
              and not (e.text or '').strip().startswith('zpSeungbyeong')      # the age-up techs: their own test
              and not any(u in (e.text or '') for u in ('Jochong', 'Jangchang', 'Gakgung',
-                                                            'KoreanLancer', 'KoreanHorseArcher', 'IronFlail', 'Hongyipao', 'TurtleShip'))]
+                                                            'KoreanLancer', 'KoreanHorseArcher', 'IronFlail', 'Hongyipao', 'TurtleShip', 'Panokseon', 'KoreanNavy'))]
     assert armed == [s[0] for s in slots]
     for name, _ in slots:
         t = techs[name]
