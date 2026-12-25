@@ -71,6 +71,9 @@ def test_dock_buttons_change_hands():
     on = {e.findtext('target'): e.get('amount') for e in EFFECTS if e.get('subtype') == 'Enable'}
     assert (on['ypFune'], on['ypTekkousen'], on[BIG], on[SMALL]) == ('0.00', '0.00', '1.00', '1.00')
     status = {e.text: e.get('status') for e in EFFECTS if e.get('type') == 'TechStatus'}
+    trains = {d.get('name') for d in docks for c in d if c.tag == 'train' and c.text == 'ypAtakabune'}
+    assert trains == {'YPDockAsian', 'zpDrydock'} and on['ypAtakabune'] == '0.00'
+    assert {d for d, u in removed if u == 'ypAtakabune'} == trains
     assert status['YPExaltedTekkousen'] == 'unobtainable' and status['zpExaltedKoreanPanokseon'] == 'obtainable'
 
 

@@ -1,5 +1,5 @@
 {
-  "name": "korean_sahuseon", "scale": 0.88, "lift": -0.77,
+  "name": "korean_sahuseon", "scale": 0.968, "lift": -0.847,
   "materials": {"mata": "mata", "matb": "matb", "matc": "matc"},
   "textures": "C:/Users/rosti/Documents/Sahuseon/textures-v2/sahuseon_{page}_{map}.png", "normals": "opengl",
   "pages": {
@@ -10,19 +10,19 @@
   "two_sided": ["sail_1_cloth", "sail_2_cloth"],
   "donor": {"intact": "donor/war_junk.gr2", "damaged": "donor/war_junk_damge.gr2", "hkt": "donor/war_junk_damge.hkt", "hull_bone": "war_junk"},
   "place": {"bone_garrisonflag": "bone_garrisonflag", "bone_hitpointbar": "bone_hitpointbar", "bone_f_rear_left": "bone_banner_a1", "bone_f_rear_right": "bone_banner_a2",
-            "bone_front_wake": [0, 0, 2.0], "bone_front_foam": [0, 0, 4.6]},
+            "bone_front_wake": [0, 0, 2.2], "bone_front_foam": [0, 0, 5.06]},
   "damaged": {
     "attach": [["sail_1", -99, "animtrans010"], ["rigging", 2, "animtrans09"], ["rigging", -99, "animtrans010"], ["sail_2", -99, "animtrans09"]],
     "reparent": {"bone_garrisonflag": "animtrans010"},
     "not_hull": ["mast", "prop", "chunkd", "hullc_wood_solid_01", "hullc_wood_solid_02", "hullc_wood_solid_03", "hullc_wood_solid_04"], "donor_hull_top": 3.2,
-    "hull_box": [[-2.28, -7, 0], [2.28, 5.9, 4]], "inside": ["hull", "deck"], "small": 0.9,
+    "hull_box": [[-2.28, -7, 0], [2.28, 5.9, 4]], "inside": ["hull", "deck"], "small": 0.99,
     "pieces": [
       {"object": "stern_poles", "x_min": 0, "piece": "hullc_wood_solid_01"}, {"object": "stern_poles", "piece": "chunke_wood_solid_3"},
       {"object": "foremast", "piece": "masta_wood_solid_01"}, {"object": "mast", "piece": "mastb_wood_solid_01"},
       {"object": "cabin", "piece": "hullc_wood_solid_05"}, {"object": "gun_ports", "piece": "hullc_wood_solid_05"}, {"object": "rudder", "piece": "hullc_wood_solid_05"}, {"object": "bow_caps", "piece": "hulla_wood_solid_01"},
       {"object": "props_bow", "piece": "hulla_wood_solid_01"}, {"object": "props_", "piece": "hullb_wood_solid_01"}]
   },
-  "animfile": {"muzzles": 3, "fishing": true, "selection": [7.7, 13.2], "splash": 11,
+  "animfile": {"muzzles": 3, "fishing": true, "selection": [8.5, 14.5], "splash": 12,
     "flags": [{"bone": "bone_f_rear_left", "texture": "buildings\\flags\\pendent01", "size": [2, 1]}, {"bone": "bone_f_rear_right", "texture": "buildings\\flags\\pendent01", "size": [2, 1]}],
     "foam_idle": "water_effects\\idle_waterFoam_medium.pkfx", "foam_move": "water_effects\\move_waterFoam_medium.pkfx", "foam_death": "water_effects\\death_waterFoam_medium.pkfx",
     "death": "units\\spc\\fire_ship\\asian_Exp_fire_ship.pkfx", "debris": "projectiles\\ship_debris_wood.pkfx"}

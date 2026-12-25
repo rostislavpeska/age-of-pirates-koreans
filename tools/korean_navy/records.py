@@ -21,6 +21,7 @@ SHIPS = {
     BIG: ('ypFuchuan', '22031', 'korean_panokseon', 600162, 'ypTekkousen', {'YPDockAsian': (0, 3), 'zpDrydock': (1, 3)}),
     SMALL: ('ypWarJunk', '22032', 'korean_sahuseon', 600166, 'ypFune', {'YPDockAsian': (0, 1), 'zpDrydock': (1, 1)}),
 }
+OFF = ('ypAtakabune', ('YPDockAsian', 'zpDrydock'))              # "remove Atakebune from Korean Dock", nothing in its place
 UPGRADE_SLOT = (1, 3)                                             # the Exalted Tekkousen's button in the Asian dock
 # the Korean land units on the Atakabune's buttons (the Fuchuan trains the Chinese banner armies)
 TRAINS = ((0, 'zpGakgung'), (1, 'zpJangchang'), (2, 'zpJochong'), (4, 'zpKoreanLancer'), (5, 'zpKoreanHorseArcher'))
@@ -87,12 +88,13 @@ def techs():
 
 def unlock():
     """Effects of zpKoreanUnits: Tekkousen and Fune off with their buttons and upgrade, our two ships on those buttons.
-    The Atakabune and every home city card stay."""
+    The Atakabune goes without a replacement. Every home city card stays."""
     out = ''
     for name, (_, _, _, _, gone, docks) in SHIPS.items():
         out += data('Enable', '0.00', gone) + data('Enable', '1.00', name)
         for dock, slot in docks.items():
             out += r.remove('proto', gone, dock) + r.add('proto', name, slot, dock)
+    out += data('Enable', '0.00', OFF[0]) + ''.join(r.remove('proto', OFF[0], dock) for dock in OFF[1])
     out += status('unobtainable', 'YPExaltedTekkousen') + r.remove('tech', 'YPExaltedTekkousen', 'YPDockAsian')
     out += status('obtainable', EXALTED) + r.add('tech', EXALTED, UPGRADE_SLOT, 'YPDockAsian')
     return out + ''.join(status('obtainable', t) for t in (BIG + 'PostImperial', 'zpKoreanNavyForbidStandard', 'zpKoreanNavyForbidBig'))

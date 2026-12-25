@@ -95,15 +95,15 @@
     <decal>
       <effecttype>default</effecttype>
       <selectedtexture>shadows_selections\selection_oval_64x128</selectedtexture>
-      <width>7.70</width>
-      <height>13.20</height>
+      <width>8.50</width>
+      <height>14.50</height>
       <xoffset>0.00</xoffset>
       <zoffset>0.00</zoffset>
     </decal>
     <watersplash>
       <texture>units\naval\colony_ship\colony_ship_hullmask</texture>
-      <width>11.00</width>
-      <height>11.00</height>
+      <width>12.00</width>
+      <height>12.00</height>
     </watersplash>
   </component>
   <component>DEAD
@@ -113,15 +113,15 @@
     <decal>
       <effecttype>default</effecttype>
       <selectedtexture>shadows_selections\selection_oval_64x128</selectedtexture>
-      <width>7.70</width>
-      <height>13.20</height>
+      <width>8.50</width>
+      <height>14.50</height>
       <xoffset>0.00</xoffset>
       <zoffset>0.00</zoffset>
     </decal>
     <watersplash>
       <texture>units\naval\colony_ship\colony_ship_hullmask</texture>
-      <width>11.00</width>
-      <height>11.00</height>
+      <width>12.00</width>
+      <height>12.00</height>
     </watersplash>
   </component>
   <anim>Idle<assetreference type="GrannyAnim">

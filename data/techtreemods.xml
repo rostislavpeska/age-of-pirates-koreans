@@ -549,6 +549,15 @@
       <effect type="CommandAdd" proto="zpKoreanSahuseon" page="1" column="1">
         <target type="ProtoUnit">zpDrydock</target>
       </effect>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">ypAtakabune</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypAtakabune">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypAtakabune">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
       <effect type="TechStatus" status="unobtainable">YPExaltedTekkousen</effect>
       <effect type="CommandRemove" tech="YPExaltedTekkousen">
         <target type="ProtoUnit">YPDockAsian</target>
