@@ -50,3 +50,10 @@ the long range ability unlocks in Age 4"; "two level - one Industrial age - maki
 imperial miroring the imperial monitor". `records.py` writes the unit, tactics, ability, upgrades, Dock buttons and strings from the
 vanilla Monitor and can run again. It replaces the first Ironclad values. AoP maps that forbid warships forbid this ship too.
 Portrait and icon: AoP skill `icon-forge`, "Ship portraits" (record: `tools/provenance/portraits_2026-12-24/`).
+
+## Sail bars like the mast (owner, 2026-12-25)
+
+"edit the texture only and re export texture into game without exporting the whole model". The bar strip on page A (x 1036, y 238,
+995 x 54) was a third lighter than the mast. Its colour is multiplied by .74 .76 .78 (median of the mast) and patched into the
+installed `matA_BaseColor.ddt` with AoP `ddt_patch.py`, only the blocks of that strip. No model was exported. `finish.py` does not
+hold this step: after a new run of it, patch again. Not yet seen in the game.
