@@ -823,7 +823,7 @@
   {
    "id": "industrial_tc_r51_m02",
    "status": "current",
-   "record": "Industrial TC R52 intact preview; native R51 exact and prior R46 source encodings. Game observation pending. R55 (23 Oct 2026, INC-608 owner game test): west lower-eave upper slope re-phased 8 px to the lip, ledge strip refilled, roof normals x2.29 to the Castle median tilt. R56: the same normal factor on every roof-object texel (R55 slope selection had skipped curved parts). + 2026-10-25 tc-final-scale m02 textures (scaled x1.0463 states + m02 r4e eaves + item 2 posts + windows v7; uncommitted) + 2026-10-25 tc-owner-export m02 BaseColor + paper-1 (tower middle office N/S windows, v7 paper recipe; uncommitted)",
+   "record": "Industrial TC R52 intact preview; native R51 exact and prior R46 source encodings. Game observation pending. R55 (23 Oct 2026, INC-608 owner game test): west lower-eave upper slope re-phased 8 px to the lip, ledge strip refilled, roof normals x2.29 to the Castle median tilt. R56: the same normal factor on every roof-object texel (R55 slope selection had skipped curved parts). + 2026-10-25 tc-final-scale m02 textures (scaled x1.0463 states + m02 r4e eaves + item 2 posts + windows v7; uncommitted) + 2026-10-25 tc-owner-export m02 BaseColor + paper-1 (tower middle office N/S windows, v7 paper recipe; uncommitted) + 26 December 2026: no longer bound, the Industrial Town Center uses the r88 pages; the files stay.",
    "page": [
     2048,
     2048
@@ -850,7 +850,7 @@
   {
    "id": "industrial_tc_r51_m03",
    "status": "current",
-   "record": "Industrial TC R52 intact preview; native R51 exact and prior R46 source encodings. Game observation pending.",
+   "record": "Industrial TC R52 intact preview; native R51 exact and prior R46 source encodings. Game observation pending. + 26 December 2026: no longer bound, the Industrial Town Center uses the r88 pages; the files stay.",
    "page": [
     1024,
     1024
@@ -877,7 +877,7 @@
   {
    "id": "industrial_tc_r51_m05",
    "status": "current",
-   "record": "Industrial TC R52 intact preview; native R51 exact and prior R46 source encodings. Game observation pending.",
+   "record": "Industrial TC R52 intact preview; native R51 exact and prior R46 source encodings. Game observation pending. + 26 December 2026: no longer bound, the Industrial Town Center uses the r88 pages; the files stay.",
    "page": [
     512,
     512
@@ -902,9 +902,63 @@
    }
   },
   {
+   "id": "industrial_tc_r88_a",
+   "status": "current",
+   "record": "Industrial Town Center, look of 26 December 2026: its own opaque page (2048). Every other surface is on the shared Korean pages. Game observation pending.",
+   "page": [
+    2048,
+    2048
+   ],
+   "channels": {
+    "BaseColor": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_a_BaseColor",
+     "sha256": "58a6283f05da2a3e188cad584736c344a220c2c3e73273dda6cd0c3f457c781e"
+    },
+    "Normals": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_a_Normals",
+     "sha256": "eea6174e80de92a0ee4703a127304044a38a2e44f53088532ed9061c2faca9d5"
+    },
+    "Masks": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_a_Masks",
+     "sha256": "e13b7f1cbb8748d8cbb84aa36564fffd6d19dafc39bb929b340cdfe621311fa5"
+    },
+    "Details": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_a_Details",
+     "sha256": "26eed2d69583d95e7dd8b96d3e5101484a7a1358eb39bba7112d4c0ecbe164ea"
+    }
+   }
+  },
+  {
+   "id": "industrial_tc_r88_b",
+   "status": "current",
+   "record": "Industrial Town Center, look of 26 December 2026: its own cutout page (1024). Every other surface is on the shared Korean pages. Game observation pending.",
+   "page": [
+    1024,
+    1024
+   ],
+   "channels": {
+    "BaseColor": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_b_BaseColor",
+     "sha256": "bd62cee7de0ad06f7adf4b3e9200da64247e9ee14bd576f4d246e379e55f628b"
+    },
+    "Normals": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_b_Normals",
+     "sha256": "cad5198c70c30d9b2c27566f377c86b0fa5b51cac99b626da1b3f0f38f60dde0"
+    },
+    "Masks": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_b_Masks",
+     "sha256": "6c3ca0153f9fcd1c1189436c6b0f941593e047e2a7ad1e40b3df28b0b1a72828"
+    },
+    "Details": {
+     "path": "buildings/korean_tc_industrial_preview/textures/korean_tc_industrial_preview_r88_b_Details",
+     "sha256": "2a5d1f6b80c1a5c781563dfdcaea2e38aa18658600b0fc1bae4d504d1755a9e9"
+    }
+   }
+  },
+  {
    "id": "civic_industrial_mata",
    "status": "current",
-   "record": "Industrial Consulate, Market, Barracks, Stable and Monastery: the one main page they share (walls, windows, painted eaves, stone, timber). Installed 26 December 2026. Game observation pending.",
+   "record": "Industrial Consulate, Market, Barracks, Stable, Monastery and Town Center: the one main page they share (walls, windows, painted eaves, stone, timber). Installed 26 December 2026. Game observation pending.",
    "page": [
     2048,
     2048

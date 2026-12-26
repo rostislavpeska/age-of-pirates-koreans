@@ -1,0 +1,96 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean town center industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "matf": {
+    "corners": 6108,
+    "position_f32_sha256": "2208c5244c396e0de1212e6ce62c4efe8327c2981161db8487ba408154fa5190",
+    "raw_uv_f16_sha256": "aa170a0013b78513e33f8855ec3e98d60ea44d681e334f59bb06d051009aa7d4"
+   },
+   "matj": {
+    "corners": 384,
+    "position_f32_sha256": "8add30c8f6444a29823ec77951f6f9c3697ddf7e9bbd883341ad9e4311cb4794",
+    "raw_uv_f16_sha256": "37195e11dbda18a004e10d248dab7f76393bf89743e338c4ff324acbccbbbd0b"
+   },
+   "matk": {
+    "corners": 2448,
+    "position_f32_sha256": "7907bcf5efc5839e8c1b84837d704ba30865276d79d24afc4c66611762da4401",
+    "raw_uv_f16_sha256": "70c294713f9e554f3b3bd986b2016bf1cb1d7362dee1f26c5799d8ed187e491f"
+   },
+   "mata": {
+    "corners": 11268,
+    "position_f32_sha256": "a1a7ac8131efdab1ad469152c6c5921c2c099ee6df81285d2603795b2d185abc",
+    "raw_uv_f16_sha256": "df523ba4685d1d757efa1d80cd0a7f5f78c4156a44865eea9a8ee1b120c85e8e"
+   },
+   "matc": {
+    "corners": 18096,
+    "position_f32_sha256": "22e67948c4475abadd0a55052c73632bb98c7aeaeaffa6a188a9005fecc41725",
+    "raw_uv_f16_sha256": "a5b173005e596c3b69de226014d330178d7ee61903506f1653953dcb7e237448"
+   },
+   "matd": {
+    "corners": 15354,
+    "position_f32_sha256": "6adc9d159d14ad2f9652966feb533dddd73f64870c0be64d59655641f9f86c29",
+    "raw_uv_f16_sha256": "cb62be1a2fa7e7dd25cf2c3603b44974fdbda99550f5c3c5248f1a58e3cca08f"
+   },
+   "math": {
+    "corners": 354,
+    "position_f32_sha256": "828c40cefb820ee5a6a04253d6c4d09b32eb275e980eed1e7614d800f98a964d",
+    "raw_uv_f16_sha256": "2fe5d50b780bddd3d21cc2f0913ac2e451c8d8f26ec25f0ed64390b4b1ade312"
+   },
+   "mati": {
+    "corners": 168,
+    "position_f32_sha256": "624b4bfd369a0abbb735bbce5b570c328095d35b30281c7e8d08a71f05a5c59e",
+    "raw_uv_f16_sha256": "5693da321e11f1b6e9c792a8451faed32bb7a8651a8d5c8c0a74c075598c36f9"
+   }
+  },
+  "damaged": {
+   "mata": {
+    "corners": 23670,
+    "position_f32_sha256": "d67f89a6b015a259acd1f3cb958dc722cbbdf2e4c595094499943b190a896b4c",
+    "raw_uv_f16_sha256": "17750b0b18ad29914457b70398fc46b6b5e83816bc468a390cc9c01575103b4b"
+   },
+   "mati": {
+    "corners": 1662,
+    "position_f32_sha256": "eda813623805245d5a5f2b575c7b59a61467a267879896a437703129e4cfa2cd",
+    "raw_uv_f16_sha256": "3b417841728a350715e8396d4443b9e40c2aed7f62b0303df3070d222a6139d0"
+   },
+   "matz": {
+    "corners": 56268,
+    "position_f32_sha256": "8645a25d2b545598bd96dd099392d421a570fc4bda86e363ae2b828514c89a92",
+    "raw_uv_f16_sha256": "a18c5091a66dd53ea884081e9f1422073ee2e778b9f8d90ba978088232c81d35"
+   },
+   "matc": {
+    "corners": 22638,
+    "position_f32_sha256": "85f540246f9b00b26537ea899f49379c55ed443bc6232c4228181f80b530f200",
+    "raw_uv_f16_sha256": "fcb4cafa534d18aec127d772d9561b5f01dd9944e77d24f2d965a5fd208782ab"
+   },
+   "matd": {
+    "corners": 18426,
+    "position_f32_sha256": "9798596ffb47fa7fae8f6e12e4f6d13e59084edca55b6ee5c5e08d00616ab0b6",
+    "raw_uv_f16_sha256": "6a30eb6ec3c79f01310ce620130520bbefd7499b21b5965a4017b5cdaed2996c"
+   },
+   "math": {
+    "corners": 1212,
+    "position_f32_sha256": "3bbc574e3dac8ce333a810e7f5e1b8d3571a29e3177d56279342d24cc179f492",
+    "raw_uv_f16_sha256": "487b83befa569ae92be81486f8613d904da10dbbd9ae74c06ff286249aed2dfc"
+   },
+   "matf": {
+    "corners": 6108,
+    "position_f32_sha256": "e33b06066bd01afdf72b68397e72ecbe62e6916ae61e03c52c72c524319b65d5",
+    "raw_uv_f16_sha256": "113785a97a4549c44f19efd6a6ca914b41b3ac46eaaabe3c8708f0cbc9192420"
+   },
+   "matj": {
+    "corners": 384,
+    "position_f32_sha256": "6a2d6fd4fecf879ce5911942598783434784d791b23e93bca83cab9a147f453a",
+    "raw_uv_f16_sha256": "15a11567843b48de5738fdb5f1747ed88aced40b1a56dcac96ff267b20cb852c"
+   },
+   "matk": {
+    "corners": 2448,
+    "position_f32_sha256": "7907bcf5efc5839e8c1b84837d704ba30865276d79d24afc4c66611762da4401",
+    "raw_uv_f16_sha256": "70c294713f9e554f3b3bd986b2016bf1cb1d7362dee1f26c5799d8ed187e491f"
+   }
+  }
+ }
+}

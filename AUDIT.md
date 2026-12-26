@@ -18,6 +18,12 @@ is the floor. Checked on the exported files, not yet in the game. Open points: `
 Colonial height but stands in the corner of the yard. Checked on the exported files, not yet in the game. Open points:
 `docs/model-briefs/korean_stable_industrial.md`.
 
+**Industrial Town Center, new look, 26 December 2026:** the finished, damaged (Havok) and construction models are replaced
+under the same names: ridges and roofs like the Industrial castle, sharper walls on the shared pages, two own pages (r88) instead of
+three; mast and flags are lower. Unit, ground decal (12 x 12 m) and age switch are unchanged. The bench now shows the building
+site too, and the site lies on the same decal as the finished building. The former pages m02, m03 and m05 stay in the folder,
+unbound. Checked on the exported files, not yet in the game.
+
 **Industrial Monastery, 26 December 2026:** evolves with the Industrial Age and has its own bench (22039), with intact, damaged
 (Havok) and construction models. The ground decal is the Colonial one at 10 x 10 instead of 8 x 8 m. Flag and hit point bar moved up
 with the taller building. Checked on the exported files, not yet in the game. Open points:

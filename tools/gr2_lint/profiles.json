@@ -3559,43 +3559,6 @@
     "shared_mod_dependencies": [
      {
       "source_names": [
-       "Colonial TC sign"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/industrial_tc_shared_0_owner.json",
-       "sha256": "9b983c5715dd79826105409f97ec1318800d339c78e71b09c24622e133e71f27",
-       "owner_quote": "so dragons and masonry, then the red beams fix and possibly tripplecheck iif we can add motre effects. Report  properly. start an overnight session. By the morning I want a final model + a castkle with the new dragons and lions\n\nBoth ready to export into game and safely saved as latest Blender versions of both buildings"
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "853ae63d2a4b3b5b2d3b48e0c09ccc082a3725bd01d9c48b5078eaf58375ec97",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "799f015dd7d1bcf93200413eb1bd38310d2e0ee2f7844deff9d9a4ff7c71c993",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "bfc37f731c65d273feb0baf384aff1fa6f14822b3c6962d86575ca7fed6c3884",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Details.ddt",
-        "sha256": "fe7959082d185615ed15c011f0b6db00734bb77e836d9aafbee716a65e282c93",
-        "width": 2048,
-        "height": 2048
-       }
-      ]
-     },
-     {
-      "source_names": [
        "Jade guardians shared with Industrial Castle"
       ],
       "authorization": {
@@ -3686,8 +3649,102 @@
        "sha256": "c4744a91e953deb2aa9e2a101126752d324d269566bf8d946700bd93c2a33369",
        "owner_quote": "Yes, implementat it as is to game"
       }
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
      }
-    ]
+    ],
+    "_doc": "own pages of the look of 26 December 2026: r88_a 2048 + r88_b 1024; every other page is an installed Korean page, pinned. Open: the owner has not named the civic page and the Industrial castle pages for this building."
    },
    "limits": {
     "max_vertices": 65535,
@@ -3712,7 +3769,8 @@
     "hitpointbar_tol_m": 0.01,
     "_doc": "vanilla China TC convention (the donor): civ flag on the mast axis (vanilla 1.2 cm off), 1.3788 m below the tip, garrison flag 1.106 m below it; hitpoint bar at the fixed vanilla point (China and Japan identical). The pilot flag hung 15.5 cm beside its pole. 23 Oct 2026, owner: \"we should probably also add the HP bar bone, because now it displays pretty randomly\": the donor point floated 6 m above the main wing; the bar now sits on the mast axis 0.6 m above the mast tip.",
     "_scale_doc": "25 Oct 2026, owner: \"Let's work with the new scale for both mnodels. All bones must match the new dimensions\" -> every part x1.0463 about the origin; the HP bar keeps its offset above the scaled mast tip (was [-2.250999927520752, 14.817, -2.2880020141601562]); the flag bones keep the vanilla drops below the tip (flag_below_tip_m, garrison_below_flag_m unchanged). Thresholds unchanged.",
-    "_move_doc": "25 Oct 2026, owner: \"Or simply resize the buildin g and add 2% more size\" / \"these need to be covered by the building\": every state x1.02 about the origin, then moved raw (0.10, 0, 0.25) = 0.10 m left, 0.25 m forward, so the building covers the decal's wooden foundation; HP bar moved with it (was [-2.35522, 15.47519, -2.39394])."
+    "_move_doc": "25 Oct 2026, owner: \"Or simply resize the buildin g and add 2% more size\" / \"these need to be covered by the building\": every state x1.02 about the origin, then moved raw (0.10, 0, 0.25) = 0.10 m left, 0.25 m forward, so the building covers the decal's wooden foundation; HP bar moved with it (was [-2.35522, 15.47519, -2.39394]).",
+    "_look_doc": "26 December 2026: new look, same donor graph and scale; mast tip 14.675 m, flag and garrison flag moved down with it, hit point bar unchanged."
    },
    "intact_bones": [
     "BONE_MAIN",
@@ -3751,6 +3809,10 @@
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_tc_industrial_preview_r1.json",
+    "sha256": "131d1507a2645a6d04c0b1c9c4451f9e7b791aae8b066dc57e5a85f171817edb"
    }
   },
   "korean_tc_industrial_preview_con": {
@@ -3779,43 +3841,6 @@
      "owner_quote": "Use the extra 512² page"
     },
     "shared_mod_dependencies": [
-     {
-      "source_names": [
-       "Colonial TC sign"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/industrial_tc_shared_0_owner.json",
-       "sha256": "9b983c5715dd79826105409f97ec1318800d339c78e71b09c24622e133e71f27",
-       "owner_quote": "so dragons and masonry, then the red beams fix and possibly tripplecheck iif we can add motre effects. Report  properly. start an overnight session. By the morning I want a final model + a castkle with the new dragons and lions\n\nBoth ready to export into game and safely saved as latest Blender versions of both buildings"
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "853ae63d2a4b3b5b2d3b48e0c09ccc082a3725bd01d9c48b5078eaf58375ec97",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "799f015dd7d1bcf93200413eb1bd38310d2e0ee2f7844deff9d9a4ff7c71c993",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "bfc37f731c65d273feb0baf384aff1fa6f14822b3c6962d86575ca7fed6c3884",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Details.ddt",
-        "sha256": "fe7959082d185615ed15c011f0b6db00734bb77e836d9aafbee716a65e282c93",
-        "width": 2048,
-        "height": 2048
-       }
-      ]
-     },
      {
       "source_names": [
        "Jade guardians shared with Industrial Castle"
@@ -3908,8 +3933,102 @@
        "sha256": "c4744a91e953deb2aa9e2a101126752d324d269566bf8d946700bd93c2a33369",
        "owner_quote": "Yes, implementat it as is to game"
       }
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
      }
-    ]
+    ],
+    "_doc": "own pages of the look of 26 December 2026: r88_a 2048 + r88_b 1024; every other page is an installed Korean page, pinned. Open: the owner has not named the civic page and the Industrial castle pages for this building."
    },
    "waivers": [],
    "limits": {
@@ -3926,8 +4045,8 @@
     "japan_bansho_age2_MT1"
    ],
    "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_tc_industrial_preview_con_r3.json",
-    "sha256": "49b59416e95a0f6dca688a2b394178a771a09afee6634f3da115c5989fb7f95f"
+    "path": "tools/gr2_lint/uv_contracts/korean_tc_industrial_preview_con_r4.json",
+    "sha256": "cab19b88ec8a4ea7071f62db028d6d1c6a8ca6ad02d595198090db7815cb953a"
    },
    "handedness": {
     "expect_sign": 1,

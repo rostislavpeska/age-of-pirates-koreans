@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean town center industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "matg": {
+    "corners": 32487,
+    "position_f32_sha256": "09690ac4ad5abba170f16cbbeb9d09daf0a190be6662168b8e5c67546feb2b4a",
+    "raw_uv_f16_sha256": "bd2d2ddf0b45cb5ccd6e0fb397961730668236dd7d0fea560fd33b104c0cdfdb"
+   },
+   "mata": {
+    "corners": 486,
+    "position_f32_sha256": "5505cbc6c020afdc766871f9d25f241885edc0b46aeef8d86ed2aa2639d206e1",
+    "raw_uv_f16_sha256": "0a78b2b12ae30595527737a7598908852e44a5d5d5c222844e14b29b6362c62d"
+   },
+   "mati": {
+    "corners": 462,
+    "position_f32_sha256": "08adb5feb6e8cd4be341d1ae3e2bfe7797cdbd63a90a1bd88dda089a16e124d0",
+    "raw_uv_f16_sha256": "ba5e67bd77f4f1f5865d4f2be092d22e56cdd68ec26623b2f3f5d140031c689c"
+   }
+  },
+  "damaged": {}
+ }
+}
