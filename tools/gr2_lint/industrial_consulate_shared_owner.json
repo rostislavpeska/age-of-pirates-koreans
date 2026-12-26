@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "authority": "owner",
+  "kind": "recorded_owner_chat",
+  "purpose": "shared_mod_dependencies",
+  "source_citation": "Owner message typed in the Claude Code coordinator chat, 2026-12-26T01:25:31Z (owner ledger line 1226-012531-10e).",
+  "owner_quote": "Y s, texture limits ok",
+  "question": "I suggest the same limits as their Colonial versions: Consulate, small: one big texture page of its own. Market, medium: one big page, plus at most one page half that size. Both also reuse pages that are already in the game: the castle's roof tiles, the jade beasts, the Korean props and the shared wood page. The approved look should stay the same [...] if you agree with those limits, type: consulate small, market medium, reuse the shared pages",
+  "models": [
+    "korean_consulate_industrial",
+    "korean_consulate_industrial_damaged",
+    "korean_consulate_industrial_con"
+  ],
+  "source_names": [
+    "Industrial castle stone and roof page",
+    "Industrial castle second page",
+    "Jade guardians r43",
+    "Korean shared props r6",
+    "Korean shared matc r65"
+  ],
+  "basis": "The question named the pages, the answer accepted them: the castle's roof tiles = the two Industrial castle pages (used here only for tiles, ridges and hips); the jade beasts = Jade guardians r43; the Korean props = the shared props page; the shared wood page = shared matc r65."
+}

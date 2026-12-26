@@ -1542,6 +1542,8 @@
       <effect type="TechStatus" status="unobtainable">ypBigConsulateJapanese</effect>
       <effect type="TechStatus" status="obtainable">ypBigConsulateRussians</effect>
       <effect type="TechStatus" status="obtainable">zpBigConsulateJapaneseAllies</effect>
+      <effect type="TechStatus" status="obtainable">zpBigConsulateAmericans</effect>
+      <effect type="TechStatus" status="obtainable">zpBigConsulateSPCChina</effect>
     </effects>
   </tech>
   <tech name="zpConsulateOsakaRonin" type="Normal">
@@ -1774,4 +1776,287 @@
     </effects>
   </tech>
   <!-- END korean navy techs -->
+  <!-- Korea's standard United States and China consulate allies (owner 2026-10-30): the AoP-map rewrites are AoP's zpBigConsulateAmericansClone and zpBigConsulateSPCChinaClone; AoP's zpIsPirateMap turns these off -->
+<tech name="zpBigConsulateAmericans" type="Normal">
+    <dbid>60057</dbid>
+    <displaynameid>600203</displaynameid>
+    <cost resourcetype="Trade">100.0000</cost>
+    <researchpoints>1.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\eso\flag_americans_icon.png</icon>
+    <rollovertextid>600204</rollovertextid>
+    <sequestertech>zpBigSequesterAmericans</sequestertech>
+    <flag>YPInfiniteTech</flag>
+    <flag>YPSequesterTech</flag>
+    <flag>CountsTowardEconomicScore</flag>
+    <flag>NativeDance</flag>
+    <flag>YPConsulateTech</flag>
+    <flag>DoNotQueue</flag>
+    <effects>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConRegular</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConUSCavalry</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConGatlingGun</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConRegularProxy</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConUSCavalryProxy</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConGatlingGunProxy</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpNatConRegularProxy" page="19" column="0">
+        <target type="ProtoUnit">ypConsulate</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpNatConUSCavalryProxy" page="19" column="1">
+        <target type="ProtoUnit">ypConsulate</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpNatConGatlingGunProxy" page="19" column="2">
+        <target type="ProtoUnit">ypConsulate</target>
+      </effect>
+      <effect type="TechStatus" status="active">ypBigSequesterRemove</effect>
+      <effect type="Data" amount="1.10" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConRegular</target>
+      </effect>
+      <effect type="Data" amount="1.10" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConRegular</target>
+      </effect>
+      <effect type="Data" amount="1.10" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConUSCavalry</target>
+      </effect>
+      <effect type="Data" amount="1.10" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConUSCavalry</target>
+      </effect>
+      <effect type="Data" amount="1.10" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConGatlingGun</target>
+      </effect>
+      <effect type="Data" amount="1.10" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConGatlingGun</target>
+      </effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateAmericanCompany</effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateAmericanForce</effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateAmericanArmy</effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateAmericanFleet</effect>
+      <effect type="TechStatus" status="obtainable">zpBigSequesterAmericans</effect>
+      <effect type="TechStatus" status="active">ypBigTradeTaxEnable</effect>
+      <effect civ="DEAmericans" type="Data" amount="0.00" subtype="SetCivRelation" relativity="Absolute">
+        <target type="Player">
+        </target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpPickConsulateTechAvailable</effect>
+    </effects>
+  </tech>
+<tech name="zpBigSequesterAmericans" type="Normal">
+    <dbid>60058</dbid>
+    <displaynameid>65613</displaynameid>
+    <researchpoints>45.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\ingame\politicians\consulate_endrelations.png</icon>
+    <icontexturecoords>.001953125 .001953125 .7890625 .6015625</icontexturecoords>
+    <rollovertextid>65612</rollovertextid>
+    <flag>NativeDance</flag>
+    <flag>YPInfiniteTech</flag>
+    <flag>YPSequesterTech</flag>
+    <effects>
+      <effect type="TechStatus" status="active">ypBigSequesterInitial</effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConRegular</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConUSCavalry</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConGatlingGun</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConRegularProxy</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConUSCavalryProxy</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpNatConGatlingGunProxy</target>
+      </effect>
+      <effect type="CommandRemove" proto="zpNatConRegularProxy">
+        <target type="ProtoUnit">ypConsulate</target>
+      </effect>
+      <effect type="CommandRemove" proto="zpNatConUSCavalryProxy">
+        <target type="ProtoUnit">ypConsulate</target>
+      </effect>
+      <effect type="CommandRemove" proto="zpNatConGatlingGunProxy">
+        <target type="ProtoUnit">ypConsulate</target>
+      </effect>
+      <effect type="Data" amount="0.9091" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConRegular</target>
+      </effect>
+      <effect type="Data" amount="0.9091" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConRegular</target>
+      </effect>
+      <effect type="Data" amount="0.9091" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConUSCavalry</target>
+      </effect>
+      <effect type="Data" amount="0.9091" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConUSCavalry</target>
+      </effect>
+      <effect type="Data" amount="0.9091" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConGatlingGun</target>
+      </effect>
+      <effect type="Data" amount="0.9091" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpNatConGatlingGun</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateAmericanCompany</effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateAmericanForce</effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateAmericanArmy</effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateAmericanFleet</effect>
+      <effect type="TechStatus" status="obtainable">ypPickConsulateTech</effect>
+      <effect type="TechStatus" status="active">ypBigTradeTaxRemove</effect>
+      <effect civ="none" type="Data" amount="0.00" subtype="SetCivRelation" relativity="Absolute">
+        <target type="Player">
+        </target>
+      </effect>
+      <effect type="TechStatus" status="active">zpPickConsulateTechAvailable</effect>
+    </effects>
+  </tech>
+<tech name="zpBigConsulateSPCChina" type="Normal">
+    <dbid>60059</dbid>
+    <displaynameid>600205</displaynameid>
+    <cost resourcetype="Trade">100.0000</cost>
+    <researchpoints>1.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\eso\chinese_SPC_flag_icon_64.png</icon>
+    <rollovertextid>600206</rollovertextid>
+    <sequestertech>zpBigSequesterSPCChina</sequestertech>
+    <flag>CountsTowardEconomicScore</flag>
+    <flag>NativeDance</flag>
+    <flag>YPConsulateTech</flag>
+    <flag>YPInfiniteTech</flag>
+    <flag>YPSequesterTech</flag>
+    <flag>DoNotQueue</flag>
+    <effects>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpConsulateArmyChinese3</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpConsulateArmyChinese1</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="ypBerryBuilding" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="ypGroveBuilding" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpConsulateArmyChinese2</target>
+      </effect>
+      <effect type="Data2" action="Gather" amount="1.05" subtype="WorkRateSpecific" resource="Food" unittype="ypRicePaddy" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data2" action="Gather" amount="1.05" subtype="WorkRateSpecific" resource="Food" unittype="deHacienda" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="AutoGatherFood" amount="1.05" subtype="WorkRate" unittype="Food" relativity="BasePercent">
+        <target type="ProtoUnit">deHacienda</target>
+      </effect>
+      <effect type="Data" action="AutoGatherCoin" amount="1.05" subtype="WorkRate" unittype="Gold" relativity="BasePercent">
+        <target type="ProtoUnit">deHacienda</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="AbstractBerryBush" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data2" action="Gather" amount="1.05" subtype="WorkRateSpecific" resource="Gold" unittype="ypRicePaddy" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data2" action="Gather" amount="1.05" subtype="WorkRateSpecific" resource="Gold" unittype="deHacienda" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="Plantation" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="Farm" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="Mill" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractWagon</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="Herdable" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="Huntable" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="Tree" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="AbstractMine" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="AbstractWhale" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractFishingBoat</target>
+      </effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="AbstractFish" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractFishingBoat</target>
+      </effect>
+      <effect type="TechStatus" status="obtainable">zpBigSequesterSPCChina</effect>
+      <effect type="TechStatus" status="active">ypBigSequesterRemove</effect>
+      <effect type="TechStatus" status="active">ypBigTradeTaxEnable</effect>
+      <effect civ="Chinese" type="Data" amount="0.00" subtype="SetCivRelation" relativity="Absolute">
+        <target type="Player">
+        </target>
+      </effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateChineseRicePaddy</effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateChineseCastle</effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateChineseFlyingCrow</effect>
+      <effect type="TechStatus" status="obtainable">zpConsulateChineseTerracedPaddies</effect>
+      <effect type="Data" action="Gather" amount="1.05" subtype="WorkRate" unittype="deTorpBush2" relativity="BasePercent">
+        <target type="ProtoUnit">AbstractVillager</target>
+      </effect>
+      <effect type="Data" amount="0.00" subtype="UpdateVisual" unittype="ypConsulate" relativity="Absolute">
+        <target type="Player">
+        </target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpPickConsulateTechAvailable</effect>
+    </effects>
+  </tech>
+<tech name="zpBigSequesterSPCChina" type="Normal">
+    <dbid>60060</dbid>
+    <displaynameid>68633</displaynameid>
+    <researchpoints>45.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\ingame\politicians\consulate_endrelations.png</icon>
+    <icontexturecoords>.001953125 .001953125 .7890625 .6015625</icontexturecoords>
+    <rollovertextid>68632</rollovertextid>
+    <flag>NativeDance</flag>
+    <flag>YPInfiniteTech</flag>
+    <flag>YPSequesterTech</flag>
+    <effects>
+      <effect type="TechStatus" status="active">ypBigSequesterInitial</effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpConsulateArmyChinese1</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpConsulateArmyChinese2</target>
+      </effect>
+      <effect type="Data" amount="-1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpConsulateArmyChinese3</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateChineseRicePaddy</effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateChineseCastle</effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateChineseFlyingCrow</effect>
+      <effect type="TechStatus" status="unobtainable">zpConsulateChineseTerracedPaddies</effect>
+      <effect type="TechStatus" status="active">ypBigSequesterInitialFrench</effect>
+      <effect type="TechStatus" status="obtainable">ypPickConsulateTech</effect>
+      <effect type="TechStatus" status="active">ypBigTradeTaxRemove</effect>
+      <effect civ="none" type="Data" amount="0.00" subtype="SetCivRelation" relativity="Absolute">
+        <target type="Player">
+        </target>
+      </effect>
+      <effect type="TechStatus" status="active">zpPickConsulateTechAvailable</effect>
+    </effects>
+  </tech>
 </techtreemods>

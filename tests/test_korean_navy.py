@@ -129,4 +129,4 @@ def test_portrait_and_icon(name):
     for tag, size in (('icon', 128), ('portraiticon', 512)):
         im = Image.open(K / 'data/wpfg' / OURS[name].findtext(tag).replace('\\', '/'))
         assert im.size == (size, size) and im.mode == 'RGBA'
-        assert [p for p in im.get_flattened_data() if p[3] < 60], 'no player colour'
+        assert [p for p in zip(*[iter(im.tobytes())] * 4) if p[3] < 60], 'no player colour'

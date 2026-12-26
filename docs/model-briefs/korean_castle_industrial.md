@@ -113,5 +113,5 @@ only the owner changes them.
       a strip body before the refit).
     - Add-on pytest: 87 passed, 2 xfailed.
   - Rollback: `rollback-before-green/korean_castle_industrial_damaged.hkt` (7d74127530ef), or git HEAD.
-- The add-on's zzTESTKoreanCastleIndustrial shares id/dbid 22023 with zpKoreanLancer in git HEAD; a fix (bench to 22034
-  + duplicate-id test) waits uncommitted on branch `claude/practical-nobel-6a8fac`.
+- 2026-12-26: zzTESTKoreanCastleIndustrial moved from id/dbid 22023, which zpKoreanLancer also had, to 22034.
+  `tests/test_protomods_ids.py` fails when two units share an id, a dbid or a name.

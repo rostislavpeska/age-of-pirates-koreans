@@ -65,7 +65,10 @@ def test_techs_activate_japan_and_the_visual_marker():
                                                   'zpKoreanTurtleShipCivilWar',
                                                   # Panokseon and Sahuseon (2026-12-25, tools/korean_navy/records.py)
                                                   'zpExaltedKoreanPanokseon', 'zpKoreanPanokseonPostImperial',
-                                                  'zpKoreanNavyForbidStandard', 'zpKoreanNavyForbidBig']
+                                                  'zpKoreanNavyForbidStandard', 'zpKoreanNavyForbidBig',
+                                                  # consulate United States and China Allies (2026-10-30)
+                                                  'zpBigConsulateAmericans', 'zpBigSequesterAmericans',
+                                                  'zpBigConsulateSPCChina', 'zpBigSequesterSPCChina']
     active = [e.text for e in techs[1].iter('effect') if e.get('type') == 'TechStatus' and e.get('status') == 'active']
     assert active == ['YPAge0Japanese', 'zpKoreanVisuals', 'zpKoreanBuildings', 'zpKoreanUnits', 'zpKoreanEconomy', 'zpKoreanConsulateAllies']
     assert all(60000 <= int(t.findtext('dbid')) < 61000 for t in techs)
@@ -73,7 +76,11 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in (*range(201), 260, 261)]   # 600260-600261: zzTEST Pyeongon Rider
+    assert ids == [str(600000 + i) for i in (*range(213), 260, 261)]   # 600260-600261: zzTEST Pyeongon Rider
+                                                                # 600211-600212: Industrial Barracks bench
+                                                                # 600207-600210: Industrial Consulate and Market benches
+                                                                # 600203-600206: consulate United States, China Allies
+                                                                # 600201-600202: Industrial TC bench
                                                                 # 600162-600200: Panokseon, Sahuseon, the upgrade, 28 ship names
                                                                 # 600136-600161: Turtle Ship, its two upgrades, 16 ship names
                                                                 # 600132-600135: HC lantern cosmetics (Building Lanterns, Cheongsachorong)
@@ -525,6 +532,19 @@ def test_korean_house_carries_every_action_aop_adds_to_houses():
 
 
 @needs_aop
+def test_construction_models_carry_no_flag_bones():
+    # Owner 2026-10-25, game test of the Industrial TC construction: "constructiojn model should have no civ flag bone".
+    # A flag bone copied from an intact donor hangs the civ flag in the air above the unbuilt building.
+    sys.path.insert(0, str(AOP / 'scripts' / 'havok'))
+    from gr2_lint import read_raw
+    cons = sorted((K / 'art' / 'buildings').rglob('*_con.gr2'))
+    assert cons
+    for path in cons:
+        bones = {b['name'].lower() for b in read_raw(str(path))['bones']}
+        assert not bones & {'bone_flag_civ', 'bone_garrisonflag'}, path.relative_to(K)
+
+
+@needs_aop
 def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade():
     import build
     try:
@@ -532,12 +552,29 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
     except Exception as e:   # no installed game / archive index on this machine
         pytest.skip('build needs the installed game: %s' % e)
     assert build.stale(files) == [], 'run python tools/build.py'
+    import korean_visuals
     for path in ('art/buildings/town_center/town_center.xml', 'art/buildings/asian_civs/bansho/bansho.xml',
                  'art/buildings/asian_civs/stable/stable.xml'):
         root = ET.fromstring(files[path].decode('utf-8'))
         tech = root.find('component/logic/japanese/logic')
         branch = tech.find('zpkoreanvisuals/logic')
-        assert [c.tag for c in tech][-1] == 'zpkoreanvisuals' and [c.tag for c in branch][-1] == 'colonialize'
+        # the Korean model from the first upgrade on; a later tier (the Town Center's Industrial look from
+        # Industrialize, owner 2026-10-23) comes last, so it wins once its age is reached
+        tiers = [c.tag for c in branch]
+        last = ([t for t, _, _ in korean_visuals.UPGRADES.get(path, [])] or ['colonialize'])[-1]
+        assert [c.tag for c in tech][-1] == 'zpkoreanvisuals' and 'colonialize' in tiers and tiers[-1] == last
+    tc = ET.fromstring(files['art/buildings/town_center/town_center.xml'].decode('utf-8'))
+    korean = tc.find('component/logic/japanese/logic/zpkoreanvisuals/logic')
+    assert [c.tag for c in korean] == ['none', 'colonialize', 'industrialize']
+    # the Industrial tier's last construction step is the own construction model (owner 2026-10-23, #58), inside a
+    # copy of the vanilla p66 submodel (scaffold kept); the vanilla p0/p33 stages stay
+    stages = {p.tag: p.find('submodelref').get('ref') for p in korean.find('industrialize/logic')}
+    assert stages['p0'].startswith('japanese_sub_construction') and stages['p33'].startswith('japanese_sub_construction')
+    p66 = next(s for s in tc.findall('submodel') if (s.text or '').strip() == stages['p66'])
+    con = korean_visuals.LAST_STAGE['buildings\\korean_tc_industrial_preview\\korean_tc_industrial_preview']
+    assert [f.text for f in p66.iter('file')] == ['buildings\\asian_civs\\construction\\asi_4x4_stage2', con]
+    for ext in ('.gr2', '.material'):
+        assert (K / 'art' / (con.replace('\\', '/') + ext)).is_file(), con + ext
     # the castle switches on its OWN first upgrade (owner 2026-10-10: "as castle 1st upgrade Korean variant"): vanilla
     # Japanese castle before ypFrontierCastle, the Korean castle from it on. AoP hosts that animfile (owner 2026-10-10:
     # "OR AoP can directly have Korean civ in that file", "So only castle.xml edit"): AoP's copy carries the branch,
@@ -552,7 +589,7 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
         assert path not in files and not (K / path).exists(), path
     assert build.hosted_problems() == [], 'run python tools/korean_visuals.py --write-aop'
     hosted = korean_visuals.aop_hosted()
-    for path, last, prefix in ((castle, 'ypfortifiedcastle', 'korean_castle_industrial'), (consulate, 'none', 'korean_consulate')):
+    for path, last, prefix in ((castle, 'ypfortifiedcastle', 'korean_castle_industrial'), (consulate, 'industrialize', 'korean_consulate_industrial')):
         want, have, _ = hosted[path]
         assert want == have, path
         root = ET.fromstring(have.decode('utf-8'))
@@ -560,7 +597,7 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
         branch = tech.find('zpkoreanvisuals/logic')
         assert [c.tag for c in tech][-1] == 'zpkoreanvisuals', path
         kids = [c.tag for c in branch]
-        assert kids == (['none', 'ypfrontiercastle', 'ypfortifiedcastle'] if path == castle else ['none']), (path, kids)
+        assert kids == (['none', 'ypfrontiercastle', 'ypfortifiedcastle'] if path == castle else ['none', 'industrialize']), (path, kids)
         refs = [r.get('ref') for r in branch.find(last).iter('submodelref')]
         assert refs and refs[-1] == prefix + '_built' and all(r.startswith(prefix) for r in refs), (path, refs)
     langs = [d for d in os.listdir(K / 'data/strings') if (K / 'data/strings' / d).is_dir()]
@@ -912,8 +949,42 @@ def test_materials_keep_their_source_materialdef():
     spec.loader.exec_module(ms)
     data = ms.load_index()
     mats = sorted((K / 'art').rglob('*.material'))
-    found = [m for p in mats for part in ms.check_file(str(p), str(K), data) for m in part]
+    # Original sculpted jade guardian profiles deliberately ignore their front card's shared alpha.
+    # They are authored art, not vanilla retextures; require the exact paired semantics.
+    castle_guardians = [('matf', 'matg'), ('math', 'mati')]
+    guardian_pairs = {
+        'art/buildings/korean_tc_industrial_preview/korean_tc_industrial_preview.material': [('matj', 'matk')],
+        'art/buildings/korean_tc_industrial_preview/korean_tc_industrial_preview_damaged.material': [('matj', 'matk')],
+        'art/buildings/korean_castle_industrial/korean_castle_industrial.material': castle_guardians,
+        'art/buildings/korean_castle_industrial/korean_castle_industrial_damaged.material': castle_guardians,
+    }
+    found = []
+    for p in mats:
+        errors, warnings = ms.check_file(str(p), str(K), data)
+        for front_name, profile_name in guardian_pairs.get(p.relative_to(K).as_posix(), []):
+            root = ET.parse(p).getroot()
+            front = root.find("submaterial[@name='%s']" % front_name)
+            profile = root.find("submaterial[@name='%s']" % profile_name)
+            # the front card cuts its alpha, the profile ignores it; double-sided keeps that (owner 2026-10-25: Industrial
+            # TC intact/construction/damaged materials double-sided)
+            assert front.find('materialdef').get('name') in ('default_cutout', 'default_doublesided_cutout')
+            assert profile.find('materialdef').get('name') in ('default', 'default_doublesided')
+            assert front.find("parameters/texture[@name='BaseColor']").attrib == profile.find("parameters/texture[@name='BaseColor']").attrib
+            known = str(p) + ' [%s]: the BaseColor cuts out ' % profile_name
+            warnings = [w for w in warnings if not (w.startswith(known) and (
+                w.endswith('but default ignores the alpha (cards draw solid); no vanilla source found')
+                or w.endswith('but default_doublesided ignores the alpha (cards draw solid); no vanilla source found')))]
+        found.extend(errors + warnings)
     assert len(mats) > 20 and found == []
+
+
+def test_submaterial_names_use_the_engine_mat_convention():
+    """INC-607, owner's game test 2026-10-23: Castle guardian slots named r40_guardian_m00.. drew magenta although lint,
+    xmlcheck and the textures were fine. Every vanilla (16267) and AoP (1692) submaterial name starts with 'mat';
+    gr2_lint's materials check keeps the GR2 binding names equal to these."""
+    bad = [(p.relative_to(K).as_posix(), s.get('name')) for p in sorted((K / 'art').rglob('*.material'))
+           for s in ET.parse(p).getroot().findall('submaterial') if not (s.get('name') or '').startswith('mat')]
+    assert bad == []
 
 
 # Geomsabok and Gungdo Cavalry replace the Japanese cavalry. Pyeongon Cavalry is an extra Stable unit:

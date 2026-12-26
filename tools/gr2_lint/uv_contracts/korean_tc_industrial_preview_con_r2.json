@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "Industrial TC construction R45 r11 (Astra), frozen payload 75f46a69841376ffa4413f28c286c949af1fb468c17367e068f0d9ee21998f37; uniform scale 1.0463 about the model origin (owner 2026-10-25: \"Let's work with the new scale for both mnodels\"; factor of his reference object CAND r4c intact RT r58_m02_1)",
+ "expected": {
+  "intact": {
+   "matc": {
+    "corners": 10458,
+    "position_f32_sha256": "f3210d3c773128c9a900223ba79e5dfa0aacd5f3b11d49df28e983875c6f0d9d",
+    "raw_uv_f16_sha256": "321a03b14e11b1d2d9e227ce858fc66b94fe2738691b929727a5a9a8788f2d81"
+   },
+   "matg": {
+    "corners": 2715,
+    "position_f32_sha256": "77bc31b5a8e121795349931cc2ceec0a6252047a3946df9f44f043efe37b1079",
+    "raw_uv_f16_sha256": "f478e40be50eaff9b96e4035b4bfa3d16a665b69811af33339aa93889e4c4434"
+   },
+   "math": {
+    "corners": 48,
+    "position_f32_sha256": "6814ce7e6e15fc9237fc3056f50ea573244d0fc80e074f526de0e9e34f81b40d",
+    "raw_uv_f16_sha256": "a274e5a24c6bb240496f952ca05961c92ae272319da7b6200a87e59569f2f372"
+   }
+  },
+  "damaged": {}
+ }
+}

@@ -1,0 +1,28 @@
+<material>
+  <submaterial name="matc">
+    <materialdef name="default_doublesided" />
+    <parameters>
+      <texture name="BaseColor" override="buildings\korean_shared\textures\korean_shared_matc_r65_BaseColor" />
+      <texture name="Normals" override="buildings\korean_shared\textures\korean_shared_matc_r65_Normals" />
+      <texture name="Masks" override="buildings\korean_shared\textures\korean_shared_matc_r65_Masks" />
+    </parameters>
+  </submaterial>
+  <submaterial name="matg">
+    <materialdef name="default_doublesided" />
+    <parameters>
+      <texture name="BaseColor" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m02_BaseColor" />
+      <texture name="Normals" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m02_Normals" />
+      <texture name="Masks" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m02_Masks" />
+      <texture name="Details" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m02_Details" />
+    </parameters>
+  </submaterial>
+  <submaterial name="math">
+    <materialdef name="default_doublesided_cutout" />
+    <parameters>
+      <texture name="BaseColor" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m03_BaseColor" />
+      <texture name="Normals" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m03_Normals" />
+      <texture name="Masks" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m03_Masks" />
+      <texture name="Details" override="buildings\korean_tc_industrial_preview\textures\korean_tc_industrial_preview_m03_Details" />
+    </parameters>
+  </submaterial>
+</material>

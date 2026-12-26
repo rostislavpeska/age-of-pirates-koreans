@@ -8,6 +8,8 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import pytest
+
 K = Path(__file__).resolve().parents[1]
 ART = K / "art"
 MARKET = ART / "buildings" / "korean_market"
@@ -49,12 +51,39 @@ def test_korean_players_get_the_korean_market_from_age_1():
     kids = [c.tag for c in tech]
     assert kids[-1] == "zpkoreanvisuals", kids                      # last child: wins while zpKoreanVisuals is active
     inner = tech.find("zpkoreanvisuals").find("logic")
-    assert [c.tag for c in inner] == ["none"]                       # Korean from the Discovery Age, no vanilla branch
-    refs = [r.get("ref") for r in inner.iter("submodelref")]
-    assert refs == ["korean_market_construction_stage_01", "korean_market_construction_stage_02",
-                    "korean_market_construction_stage_03", "korean_market_built"]
-    assert set(refs) <= names
+    assert [c.tag for c in inner] == ["none", "industrialize"]      # Korean from the Discovery Age, Industrial look later
+    for tier, prefix in (("none", "korean_market"), ("industrialize", "korean_market_industrial")):
+        refs = [r.get("ref") for r in inner.find(tier).iter("submodelref")]
+        assert refs == [prefix + "_construction_stage_01", prefix + "_construction_stage_02",
+                        prefix + "_construction_stage_03", prefix + "_built"], tier
+        assert set(refs) <= names
     vanilla_none = tech.find("none")                                # Japanese players keep the vanilla markets
     assert [r.get("ref") for r in vanilla_none.iter("submodelref")][-1] == "japanese_market_age_01"
     chinese = culture.find("chinese").find("logic")
     assert "zpkoreanvisuals" not in [c.tag for c in chinese]        # the Chinese branch is untouched
+
+
+INDUSTRIAL = {"korean_consulate_industrial": (), "korean_market_industrial": ("matb",)}      # own cut-out pages
+
+
+@pytest.mark.parametrize("name", sorted(INDUSTRIAL))
+def test_the_industrial_pair_is_complete(name):
+    """intact, damaged with Havok and construction; CRLF text files; every model and page they name; player colour"""
+    folder = ART / "buildings" / name
+    for f in [folder / f"{name}.xml", *folder.glob("*.material")]:
+        assert b"\n" not in f.read_bytes().replace(b"\r\n", b""), f"{f.name}: CRLF only"
+    assert {p.name for p in folder.glob("*.material")} == {f"{name}{s}.material" for s in ("", "_con", "_damaged")}
+    assert all((folder / f"{name}{s}").is_file() for s in (".gr2", "_con.gr2", "_damaged.gr2", "_damaged.hkt"))
+    named = set(re.findall(r"buildings\\(korean_\w+)\\(\w+)<", (folder / f"{name}.xml").read_text(encoding="utf-8")))
+    assert named == {(name, name + s) for s in ("", "_con", "_damaged")}
+    for m in folder.glob("*.material"):
+        text = m.read_text(encoding="utf-8")
+        for path in re.findall(r'override="(buildings\\[^"]+)"', text):
+            if "\\textures\\korean_" in path or "\\korean_" in path:
+                assert (ART / (path.replace("\\", "/") + ".ddt")).is_file(), (m.name, path)
+        assert 'override="buildings\\korean_shared\\textures\\korean_shared_civic_industrial_Details"' in text, m.name
+        for mat in INDUSTRIAL[name]:
+            if m.stem.endswith("_con"):                             # stalls and lanterns are props: never on a building site
+                assert f'<submaterial name="{mat}">' not in text, (m.name, mat)
+                continue
+            assert re.search(rf'<submaterial name="{mat}">\s*<materialdef name="default(_doublesided)?_cutout"', text), (m.name, mat)

@@ -156,7 +156,7 @@ def test_turtle_ship_portrait_and_icon():
     for tag, size in (('icon', 128), ('portraiticon', 512)):
         im = Image.open(K / 'data/wpfg' / _ours().findtext(tag).replace(chr(92), '/'))
         assert im.size == (size, size) and im.mode == 'RGBA'
-        clear = [p for p in im.get_flattened_data() if p[3] < 60]
+        clear = [p for p in zip(*[iter(im.tobytes())] * 4) if p[3] < 60]
         assert clear and sorted(sum(p[:3]) for p in clear)[len(clear) // 2] > 3 * 130       # grey under the player colour
 
 

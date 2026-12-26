@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "Industrial TC construction R45 r11 (Astra), frozen payload 75f46a69841376ffa4413f28c286c949af1fb468c17367e068f0d9ee21998f37; uniform scale 1.0463 about the model origin (owner 2026-10-25: \"Let's work with the new scale for both mnodels\"); then x1.02 and a move [0.1, 0.0, 0.25] (raw frame) so the building covers the decal's wooden foundation (owner 2026-10-25: \"Or simply resize the buildin g and add 2% more size\", \"these need to be covered by the building\")",
+ "expected": {
+  "intact": {
+   "matc": {
+    "corners": 10458,
+    "position_f32_sha256": "51bc1486fe0aad0dcf2ac53539c1c41cef9c6543578b392e4fb05683e1d89aa0",
+    "raw_uv_f16_sha256": "321a03b14e11b1d2d9e227ce858fc66b94fe2738691b929727a5a9a8788f2d81"
+   },
+   "matg": {
+    "corners": 2715,
+    "position_f32_sha256": "679a3d7b4189aec51312d50027d60ca03fcf2eadbdf8543a5a1b6a9a5edb57bb",
+    "raw_uv_f16_sha256": "f478e40be50eaff9b96e4035b4bfa3d16a665b69811af33339aa93889e4c4434"
+   },
+   "math": {
+    "corners": 48,
+    "position_f32_sha256": "b7d71b132c09f3ba7402046036e733ab4d666796ea540d0eaaf0bf047ee7275e",
+    "raw_uv_f16_sha256": "a274e5a24c6bb240496f952ca05961c92ae272319da7b6200a87e59569f2f372"
+   }
+  },
+  "damaged": {}
+ }
+}

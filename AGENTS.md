@@ -26,8 +26,17 @@ This repository is the Koreans civilization add-on for Age of Pirates (AoP) and 
    package"). In the same change that installs or changes a building model, add or update its `zzTEST<Name>` bench in
    the marked zzTEST block of `data/protomods.xml`: it loads the building's own Korean animfile directly (no civ/age
    logic), copies the vanilla unit's values (placement, physics, flags), sits on `zzTESTKoreanBuilderWagon`, and has
-   its two strings. `tests/test_korean_test_beds.py` fails when a building in `tools/korean_visuals.py` has no bench,
-   or a bench points at a missing animfile or model.
+   its two strings.
+   - **Every age version comes as a pair, in the same delivery** (owner 2026-12-26):
+     - (a) the **real game building** evolves into it. It stays one unit with one animfile that switches its look by age
+       tech: `BUILDINGS` holds the first Korean look, `UPGRADES` the later ones (`('industrialize', <animfile>, False)`).
+       Market and consulate change with the age techs, the castle with its own upgrades. Earlier ages stay as they are.
+     - (b) its **own separate test bench**, `zzTESTKorean<Name><Age>`, a second unit that shows only this version. Never
+       reuse or re-point the bench of another age.
+   - Each version brings its own intact, damaged and construction models in `art/buildings/korean_<name>_<age>/`, and
+     its brief (rule 8).
+   - `tests/test_korean_test_beds.py` fails when (a) or (b) is missing, when a bench points at a missing animfile or
+     model, and when the game building's file does not show the version it is listed with.
 8. **Read the model's brief first** (owner 2026-10-18: "model must be refreshed from game", "Each model should have
    agent brief informing about decisions and possible false positives during tests"):
    - Briefs are in `docs/model-briefs/<model>.md`.
