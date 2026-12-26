@@ -18,6 +18,11 @@ is the floor. Checked on the exported files, not yet in the game. Open points: `
 Colonial height but stands in the corner of the yard. Checked on the exported files, not yet in the game. Open points:
 `docs/model-briefs/korean_stable_industrial.md`.
 
+**Industrial Monastery, 26 December 2026:** evolves with the Industrial Age and has its own bench (22039), with intact, damaged
+(Havok) and construction models. The ground decal is the Colonial one at 10 x 10 instead of 8 x 8 m. Flag and hit point bar moved up
+with the taller building. Checked on the exported files, not yet in the game. Open points:
+`docs/model-briefs/korean_monastery_industrial.md`.
+
 **Castle checkpoint, 12 October 2026:** the historical castle paragraph below
 describes the first installation. It is superseded by Colonial r15 textures and
 Industrial r16 runtime: the first upgrade is Colonial, the second Industrial.

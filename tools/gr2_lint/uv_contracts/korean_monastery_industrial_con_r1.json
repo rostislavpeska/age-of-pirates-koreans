@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean monastery industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "matg": {
+    "corners": 26376,
+    "position_f32_sha256": "c28b37db7f0cd0708ec8d373cbdb7ce8a386ede9602613e191de7a3c4dd9d1dc",
+    "raw_uv_f16_sha256": "143ae00ddeceaff3992f98b6823a8b7e135602a529b3d4b69b70cd396c568ba1"
+   },
+   "mata": {
+    "corners": 1986,
+    "position_f32_sha256": "4745a001e9ae957fc442f3a9a419b1cabb7b681f7b109b2693e2d89b17c2260f",
+    "raw_uv_f16_sha256": "ae9097aaced4492a53b95ed1ff3c434e590afebb8764b212f0f4e0af4e8fed1d"
+   }
+  },
+  "damaged": {}
+ }
+}

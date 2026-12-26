@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean monastery industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "mata": {
+    "corners": 21060,
+    "position_f32_sha256": "964169239a9e9145b6f1cdc25600207358aa84edc6904bf65678e6c75f8012a8",
+    "raw_uv_f16_sha256": "6b4162a20f743c40d2ad0f70bb756d23c905f773bfb62adb8377e85cb6c1bdda"
+   },
+   "mate": {
+    "corners": 3072,
+    "position_f32_sha256": "2d540d30c23242fd925e10ad1e5a4a67b7be6c69dd2e74ac6296022d6747d5b7",
+    "raw_uv_f16_sha256": "51f0603f649d7d7a2c0d782067450d3d46bb681276b383b4d1073f7271fbf08a"
+   },
+   "matf": {
+    "corners": 10260,
+    "position_f32_sha256": "c9182045ce6e9baf27d497b848b6bef71202186a63d79c5ae82705130b9be39c",
+    "raw_uv_f16_sha256": "5fc44bce47f98e430ab8015d79b8cfc5b30fcd406e4a8299111f09c400cddc56"
+   },
+   "matc": {
+    "corners": 10278,
+    "position_f32_sha256": "24b69f6bb4609f836ed27c2e39d9528d8b25fe4f965986b0df81aaf2f50779fe",
+    "raw_uv_f16_sha256": "1d38a6ac07e5a40c825ea8a07815145c4429df339474eedabf4fb6832af74c52"
+   },
+   "matd": {
+    "corners": 10506,
+    "position_f32_sha256": "eeb5a8ca2975f84cfac5690e383490dcdc419c24cd32684f824b9d8105b4b752",
+    "raw_uv_f16_sha256": "9fe0ff0179db4d223361e0ac82427f1ded42c62553f3f293ba6b3eb730ea40a7"
+   }
+  },
+  "damaged": {
+   "mata": {
+    "corners": 29430,
+    "position_f32_sha256": "f1a375567a0e719e73a4623f52c4c9634bc560781107aaf6194da26c188f66e0",
+    "raw_uv_f16_sha256": "6428a2627b4425ca12e2abbd538a0c2cc542ddd94dfaa917bb41ac979e2bf201"
+   },
+   "matz": {
+    "corners": 33249,
+    "position_f32_sha256": "6767f5bf2d29940251453e9f5b71e8fa76a9819e803f09f5488685434fc71e41",
+    "raw_uv_f16_sha256": "6e30933a8a9d7e560753d1906531bec8526b85d8adb6507ce1cf4da0e0ae7103"
+   },
+   "matf": {
+    "corners": 10260,
+    "position_f32_sha256": "15c7b398ba4c2464813144597886d7b87e2e208c7c87838844a96e47f7c914cb",
+    "raw_uv_f16_sha256": "e852ab8babed6518cd591593dcd955015639c8eef76a9cdfca2f89736ef38997"
+   },
+   "matc": {
+    "corners": 12282,
+    "position_f32_sha256": "ed17050096242753ddbc1a05ad61fb770324643700e1bcde683fe80f60ef859c",
+    "raw_uv_f16_sha256": "67e65e90df2afbf5913bd638d644c0d990a5046b07bbd128893dc8a29fd412a3"
+   },
+   "matd": {
+    "corners": 12246,
+    "position_f32_sha256": "41ec7e0dd555c1fceb968d029f55905e8082f532673d1c58883deac32c1ec54c",
+    "raw_uv_f16_sha256": "e79cab1662a15a632f33158ccfbd08cebecad60931a7a031d40a817b49d2d33d"
+   },
+   "mate": {
+    "corners": 3072,
+    "position_f32_sha256": "ba7e2ab2840d406c51a91b1998df234caeaad71243b0bd637dcabe07c1d2e732",
+    "raw_uv_f16_sha256": "ba964556db6bc80ce8064e8b502cbc9f431fc32269d08ac51e509a03cd87d4dc"
+   }
+  }
+ }
+}

@@ -126,6 +126,11 @@ UPGRADES = {
     'art/buildings/asian_civs/stable/stable.xml': [
         ('industrialize', 'art/buildings/korean_stable_industrial/korean_stable_industrial.xml', False),
     ],
+    # Owner 2026-12-26: the Industrial monastery, the same way. The vanilla Asian monastery changes with the age techs. Its attack
+    # animations are already in the bench animfile, like in the Colonial one, so nothing is added here (False).
+    'art/buildings/asian_civs/monastery/monastery.xml': [
+        ('industrialize', 'art/buildings/korean_monastery_industrial/korean_monastery_industrial.xml', False),
+    ],
 }
 
 
