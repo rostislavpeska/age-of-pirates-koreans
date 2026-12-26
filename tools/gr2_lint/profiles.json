@@ -6102,19 +6102,19 @@
       "files": [
        {
         "path": "art/buildings/korean_dock/textures/korean_dock_matb_BaseColor.ddt",
-        "sha256": "1b0c6ef56875dc28f011a071b6788e26a2ec11df3075f3b7221e434e53c94726",
+        "sha256": "280d7af4edf934065d16f80fc22e2bd0565bdea376f92c515a479870c52b0c9b",
         "width": 2048,
         "height": 2048
        },
        {
         "path": "art/buildings/korean_dock/textures/korean_dock_matb_Normals.ddt",
-        "sha256": "5aff62903a3327ae9022e2c0dbd40902ab71d42f632c8de9fd46917c3e72c06c",
+        "sha256": "5a6d2f8ec3c273958773db093677bd6657bd252340fe4399fdf658df61d45cda",
         "width": 2048,
         "height": 2048
        },
        {
         "path": "art/buildings/korean_dock/textures/korean_dock_matb_Masks.ddt",
-        "sha256": "752d4120c4e52a799b8c39dd0d4e3b14c9f30cff2b5a0b6eabdd4c0971a9d972",
+        "sha256": "1974ac88ac2703ddc30557f39232e0ab5259319d94bcb39e6b3778f59755b41f",
         "width": 2048,
         "height": 2048
        }
@@ -6341,19 +6341,19 @@
       "files": [
        {
         "path": "art/buildings/korean_dock/textures/korean_dock_matb_BaseColor.ddt",
-        "sha256": "1b0c6ef56875dc28f011a071b6788e26a2ec11df3075f3b7221e434e53c94726",
+        "sha256": "280d7af4edf934065d16f80fc22e2bd0565bdea376f92c515a479870c52b0c9b",
         "width": 2048,
         "height": 2048
        },
        {
         "path": "art/buildings/korean_dock/textures/korean_dock_matb_Normals.ddt",
-        "sha256": "5aff62903a3327ae9022e2c0dbd40902ab71d42f632c8de9fd46917c3e72c06c",
+        "sha256": "5a6d2f8ec3c273958773db093677bd6657bd252340fe4399fdf658df61d45cda",
         "width": 2048,
         "height": 2048
        },
        {
         "path": "art/buildings/korean_dock/textures/korean_dock_matb_Masks.ddt",
-        "sha256": "752d4120c4e52a799b8c39dd0d4e3b14c9f30cff2b5a0b6eabdd4c0971a9d972",
+        "sha256": "1974ac88ac2703ddc30557f39232e0ab5259319d94bcb39e6b3778f59755b41f",
         "width": 2048,
         "height": 2048
        }

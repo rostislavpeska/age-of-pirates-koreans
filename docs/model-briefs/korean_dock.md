@@ -10,7 +10,7 @@ Written 18 Oct 2026 by civic-density (claude-opus-5.5). Owner decisions are quot
   - `_damaged.gr2` efa661988e51
   - `_damaged.hkt` 9c22613ad741
   - `textures/korean_dock_mata_{BaseColor,Normals,Masks}.ddt` d060c2461efa / a0867692c877 / b0a5e6e33a98 (14 Oct retained-terminal roof, commit e67f7e6); Details 4ca743d9f946
-  - `textures/korean_dock_matb_{BaseColor,Normals,Masks}.ddt` 1b0c6ef56875 / 5aff62903a33 / 752d4120c4e5
+  - `textures/korean_dock_matb_{BaseColor,Normals,Masks}.ddt` 280d7af4edf9 / 5a6d2f8ec3c2 / 1974ac88ac27 (26 Dec 2026: repainted, same layout, shared with the Industrial Dock)
 - Port: `C:/work/civic-density-r1/korean_dock-port/korean_dock_INSTALLED_port_r1.blend`, sha 03a8a59a, 18 Oct 2026, PASS.
   - 79,507 faces (intact 28,440, damaged 38,647, construction 12,420).
   - Position and UV error 0. Command: `--building korean_dock --origin-x 0`.

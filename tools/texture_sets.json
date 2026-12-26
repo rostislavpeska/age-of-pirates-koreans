@@ -428,7 +428,7 @@
   {
    "id": "korean_dock_matb",
    "status": "current",
-   "record": "C:/work/korean-market-dock export r1 (platform page R2, dock_r5 texture chain 2026-10-11)",
+   "record": "Platform page of the Colonial and the Industrial Dock: pier, piles and planks. Repainted 26 December 2026 over the page of 11 October 2026, same layout: natural pier stone with a wet edge at the water line, no bright green band, nailed planks. Game observation pending.",
    "page": [
     2048,
     2048
@@ -437,15 +437,15 @@
    "channels": {
     "BaseColor": {
      "path": "buildings/korean_dock/textures/korean_dock_matb_BaseColor",
-     "sha256": "1b0c6ef56875dc28f011a071b6788e26a2ec11df3075f3b7221e434e53c94726"
+     "sha256": "280d7af4edf934065d16f80fc22e2bd0565bdea376f92c515a479870c52b0c9b"
     },
     "Normals": {
      "path": "buildings/korean_dock/textures/korean_dock_matb_Normals",
-     "sha256": "5aff62903a3327ae9022e2c0dbd40902ab71d42f632c8de9fd46917c3e72c06c"
+     "sha256": "5a6d2f8ec3c273958773db093677bd6657bd252340fe4399fdf658df61d45cda"
     },
     "Masks": {
      "path": "buildings/korean_dock/textures/korean_dock_matb_Masks",
-     "sha256": "752d4120c4e52a799b8c39dd0d4e3b14c9f30cff2b5a0b6eabdd4c0971a9d972"
+     "sha256": "1974ac88ac2703ddc30557f39232e0ab5259319d94bcb39e6b3778f59755b41f"
     }
    }
   },
