@@ -3491,6 +3491,37 @@
        "sha256": "9b79f1bccc7688ebcda5d171200dc9fc00222bb3dc861f8bb7f55481e97d33c7",
        "owner_quote": "and the jade figures - maybe define some standardized ones on 256 or 512 map so we can use them everywhere - rather 512 amnd possibly more types. I see at leat two here"
       }
+     },
+     {
+      "source_names": [
+       "Jade guardians r43 shared with Industrial TC"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_BaseColor.ddt",
+        "sha256": "89725ada2d4bd30bb406b7672971f910c30bcb921ea01ad51eccc38bc1c2e11b",
+        "width": 512,
+        "height": 512
+       },
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_Normals.ddt",
+        "sha256": "76555988afd6916b271709285ee5dfe883207ea5adb221693c481fda1a85060c",
+        "width": 512,
+        "height": 512
+       },
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_Masks.ddt",
+        "sha256": "ff1cb145842fa2301ec085c431c303084bad0333c1242bcfd56971a61ad52fac",
+        "width": 512,
+        "height": 512
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/industrial_castle_jade_guardians_owner.json",
+       "sha256": "a4197a071717c30388abfc9c2ae008539dc8e829e6a207f10505eef000165ece",
+       "owner_quote": "and use Industrial castle with same textures as we have in Blender"
+      }
      }
     ]
    },
