@@ -568,15 +568,20 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
     tc = ET.fromstring(files['art/buildings/town_center/town_center.xml'].decode('utf-8'))
     korean = tc.find('component/logic/japanese/logic/zpkoreanvisuals/logic')
     assert [c.tag for c in korean] == ['none', 'colonialize', 'industrialize']
-    # the Industrial tier's last construction step is the own construction model (owner 2026-10-23, #58), inside a
-    # copy of the vanilla p66 submodel (scaffold kept); the vanilla p0/p33 stages stay
-    stages = {p.tag: p.find('submodelref').get('ref') for p in korean.find('industrialize/logic')}
-    assert stages['p0'].startswith('japanese_sub_construction') and stages['p33'].startswith('japanese_sub_construction')
-    p66 = next(s for s in tc.findall('submodel') if (s.text or '').strip() == stages['p66'])
-    con = korean_visuals.LAST_STAGE['buildings\\korean_tc_industrial_preview\\korean_tc_industrial_preview']
-    assert [f.text for f in p66.iter('file')] == ['buildings\\asian_civs\\construction\\asi_4x4_stage2', con]
+    # the Industrial tier brings its own construction steps, like every other version: the vanilla scaffold at p0 and p33,
+    # its own site model inside the scaffold at p66, on the ground decal of the finished building
+    own = 'buildings\\korean_tc_industrial_preview\\korean_tc_industrial_preview'
+    subs = {(s.text or '').strip(): s for s in tc.findall('submodel')}
+    stages = {p.tag: subs[p.find('submodelref').get('ref')] for p in korean.find('industrialize/logic')}
+    shown = {k: [f.text for f in s.iter('file')] for k, s in stages.items()}
+    assert shown['p0'] == ['buildings\\asian_civs\\construction\\asi_4x4_stage1']
+    assert shown['p33'] == ['buildings\\asian_civs\\construction\\asi_4x4_frame', 'buildings\\asian_civs\\construction\\asi_4x4_stage2']
+    assert shown['p66'] == ['buildings\\asian_civs\\construction\\asi_4x4_stage2', own + '_con']
+    assert own in shown['p100'] and own + '_damaged' in shown['p100']
+    ground = lambda s: {(d.findtext('texture'), d.findtext('width'), d.findtext('height')) for d in s.iter('decal')}
+    assert ground(stages['p66']) == ground(stages['p100']) and len(ground(stages['p66'])) == 1
     for ext in ('.gr2', '.material'):
-        assert (K / 'art' / (con.replace('\\', '/') + ext)).is_file(), con + ext
+        assert (K / 'art' / (own.replace('\\', '/') + '_con' + ext)).is_file(), own + '_con' + ext
     # the castle switches on its OWN first upgrade (owner 2026-10-10: "as castle 1st upgrade Korean variant"): vanilla
     # Japanese castle before ypFrontierCastle, the Korean castle from it on. AoP hosts that animfile (owner 2026-10-10:
     # "OR AoP can directly have Korean civ in that file", "So only castle.xml edit"): AoP's copy carries the branch,
