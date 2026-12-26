@@ -38,7 +38,8 @@ stands in water. Checked on the exported files, not yet in the game. Open points
 **Bigger Hanok, 26 December 2026:** House A, B and C are new models in three ages: straw (Discovery), grey tiles (Colonial) and jade
 tiles (Industrial, new), each with intact, damaged (Havok) and construction models. Square plan, 5 x 5 m, ground decal 7.5 m, the
 garrison flag on a pole on the ground. Numbers: 12 population, limit 17, 120 wood, 1400 hitpoints; attack and refuge unchanged. New
-benches 22041-22043. Checked on the exported files, not yet in the game. The pages `korean_house_walls`, `korean_house_roofs` and
+benches 22041-22043. Checked on the exported files, not yet in the game. Texture limit (owner, the same day): one page for each house, at most 2048: straw
+`korean_house_age0_roofs` 2048, grey tiles `korean_house_grey` 1024, jade tiles none of their own. The pages `korean_house_walls`, `korean_house_roofs` and
 `korean_house_age0_walls` are no longer used by any model; the files stay until the owner agrees to remove them. The icon still shows
 the smaller House B. Open points: `docs/model-briefs/korean_house.md`.
 

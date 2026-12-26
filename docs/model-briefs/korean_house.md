@@ -35,8 +35,9 @@ Updated 26 December 2026: the bigger Hanok replaces the first one. Only the owne
 ## Pages and intended shares
 
 - `korean_shared_civic_industrial` (mata): walls, timber, windows and stone, shared with the Industrial buildings.
-- Straw: `korean_house_age0_roofs` (matc), solid parts only, so no cut-out material. Grey tiles: `korean_castle_industrial_mata` / `_matb` with the colour pages `korean_house_mata` / `_matb`
-  (variant `hanok_grey` in `tools/texture_sets.json`). Jade tiles: the castle's own two pages.
+- Straw: `korean_house_age0_roofs` (matc), solid parts only, so no cut-out material. Grey tiles: `korean_house_grey` (matc and matd), 1024, the used parts of the
+  castle's two roof pages moved together block by block. Jade tiles: the castle's own two pages.
+- Texture limit: one page for each house, at most 2048 (owner, 26 December 2026). Discovery 2048, Colonial 1024, Industrial none of its own; the shared pages do not count.
 - `korean_shared_props_r6` (matf): jars, straw, lanterns. `korean_shared_matc_r65` (matg): fresh timber of the building sites. `matz`: the vanilla break page, damaged only.
 - `korean_house_walls`, `korean_house_roofs`, `korean_house_age0_walls`: used by no model any more. The files stay until the owner agrees to remove them.
 
@@ -46,6 +47,7 @@ Updated 26 December 2026: the bigger Hanok replaces the first one. Only the owne
 - 26 December 2026: three calm houses on a square plan, a little bigger than the first Hanok, with a flag pole for the garrison flag; the same ground picture, scaled up.
 - 26 December 2026: each age is a different building, not a new skin. House C Industrial keeps the shape of the Colonial one and is richer; its painted ridge is straight.
 - 26 December 2026: these nine houses go into the game.
+- 26 December 2026: one texture page for each house, at most 2048.
 
 ## Known false positives
 

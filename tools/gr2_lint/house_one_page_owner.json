@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "authority": "owner",
+ "kind": "recorded_owner_chat",
+ "purpose": "texture_budget_ceiling",
+ "source_citation": "Owner, in the work chat about the bigger Hanok, 26 December 2026, after the houses were installed.",
+ "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048.",
+ "ceiling": [
+  2048,
+  1024
+ ],
+ "models": [
+  "korean_house_a_age0",
+  "korean_house_a_age0_damaged",
+  "korean_house_a_age0_con",
+  "korean_house_a",
+  "korean_house_a_damaged",
+  "korean_house_a_con",
+  "korean_house_industrial_a",
+  "korean_house_industrial_a_damaged",
+  "korean_house_industrial_a_con",
+  "korean_house_b_age0",
+  "korean_house_b_age0_damaged",
+  "korean_house_b_age0_con",
+  "korean_house_b",
+  "korean_house_b_damaged",
+  "korean_house_b_con",
+  "korean_house_industrial_b",
+  "korean_house_industrial_b_damaged",
+  "korean_house_industrial_b_con",
+  "korean_house_c_age0",
+  "korean_house_c_age0_damaged",
+  "korean_house_c_age0_con",
+  "korean_house_c",
+  "korean_house_c_damaged",
+  "korean_house_c_con",
+  "korean_house_industrial_c",
+  "korean_house_industrial_c_damaged",
+  "korean_house_industrial_c_con"
+ ],
+ "note": "The limit is per house. This check counts everything one animfile leads to, and one animfile holds all ages: so it sees the straw page of the Discovery houses (2048) and the grey tile page of the Colonial houses (1024) together. No house reads both; the Industrial houses have no page of their own."
+}

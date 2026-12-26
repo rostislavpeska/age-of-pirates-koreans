@@ -11,19 +11,19 @@
   <submaterial name="matc">
     <materialdef name="default" />
     <parameters>
-      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_mata_BaseColor" />
-      <texture name="Normals" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_mata_Normals" />
-      <texture name="Masks" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_mata_Masks" />
-      <texture name="Details" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_mata_Details" />
+      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_grey_BaseColor" />
+      <texture name="Normals" override="buildings\korean_house\textures\korean_house_grey_Normals" />
+      <texture name="Masks" override="buildings\korean_house\textures\korean_house_grey_Masks" />
+      <texture name="Details" override="buildings\korean_house\textures\korean_house_grey_Details" />
     </parameters>
   </submaterial>
   <submaterial name="matd">
     <materialdef name="default_cutout" />
     <parameters>
-      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_matb_BaseColor" />
-      <texture name="Normals" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_matb_Normals" />
-      <texture name="Masks" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_matb_Masks" />
-      <texture name="Details" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_matb_Details" />
+      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_grey_BaseColor" />
+      <texture name="Normals" override="buildings\korean_house\textures\korean_house_grey_Normals" />
+      <texture name="Masks" override="buildings\korean_house\textures\korean_house_grey_Masks" />
+      <texture name="Details" override="buildings\korean_house\textures\korean_house_grey_Details" />
     </parameters>
   </submaterial>
   <submaterial name="matf">
