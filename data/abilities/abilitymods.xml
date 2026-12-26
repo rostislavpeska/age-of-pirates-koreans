@@ -19,4 +19,20 @@
     <ability>ypUnitScareAura<tech>YPHCJapaneseMonkRangeAura</tech><alwaysdisabledingrid>true</alwaysdisabledingrid></ability>
     <ability>deUnitHealthRegen<alwaysdisabledingrid>true</alwaysdisabledingrid><forceshowrollover>true</forceshowrollover></ability>
   </zpmonkkorean2>
+  <!-- zpKoreanTurtleShip: the Monitor's long-range shot, from the Industrial Age on -->
+  <zpkoreanturtleship>
+    <ability>PowerLongRange<tech>Industrialize</tech>
+      <rof>90</rof>
+    </ability>
+  </zpkoreanturtleship>
+  <!-- BEGIN korean navy: the vanilla Fuchuan and War Junk abilities -->
+  <zpkoreanpanokseon>
+    <ability>PowerBroadside<rof>60</rof>
+    </ability>
+  </zpkoreanpanokseon>
+  <zpkoreansahuseon>
+    <ability>PowerBroadside<rof>60</rof>
+    </ability>
+  </zpkoreansahuseon>
+  <!-- END korean navy: the vanilla Fuchuan and War Junk abilities -->
 </abilitymods>

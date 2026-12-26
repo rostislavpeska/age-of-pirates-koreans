@@ -424,6 +424,152 @@
       <effect type="CommandAdd" tech="zpExaltedKoreanHongyipao" page="1" column="2">
         <target type="ProtoUnit">ypCastle</target>
       </effect>
+      <!-- BEGIN turtle ship -->
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">Monitor</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">ShipHowitzers</effect>
+      <effect type="TechStatus" status="unobtainable">ImperialMonitors</effect>
+      <effect type="TechStatus" status="unobtainable">ypImperialMonitors</effect>
+      <effect type="TechStatus" status="unobtainable">DEImperialMonitors</effect>
+      <effect type="TechStatus" status="obtainable">zpHeavyKoreanTurtleShip</effect>
+      <effect type="TechStatus" status="obtainable">zpImperialKoreanTurtleShip</effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" tech="ShipHowitzers">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" tech="ImperialMonitors">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" tech="ypImperialMonitors">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="4">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="5">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandRemove" tech="ShipHowitzers">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandRemove" tech="ImperialMonitors">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="4">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="6">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="ShipHowitzers">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="ImperialMonitors">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="ypImperialMonitors">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" tech="DEImperialMonitors">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="4">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpHeavyKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandAdd" tech="zpImperialKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">Dock</target>
+      </effect>
+      <effect type="CommandRemove" proto="Monitor">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="1" column="4">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipPostIndustrial</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipPostImperial</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipForbidStandard</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipForbidBig</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanTurtleShipCivilWar</effect>
+      <!-- END turtle ship -->
+      <!-- BEGIN korean navy -->
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">ypTekkousen</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanPanokseon</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypTekkousen">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanPanokseon" page="0" column="3">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypTekkousen">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanPanokseon" page="1" column="3">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">ypFune</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanSahuseon</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypFune">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanSahuseon" page="0" column="1">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypFune">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanSahuseon" page="1" column="1">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">ypAtakabune</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypAtakabune">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="ypAtakabune">
+        <target type="ProtoUnit">zpDrydock</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">YPExaltedTekkousen</effect>
+      <effect type="CommandRemove" tech="YPExaltedTekkousen">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="TechStatus" status="obtainable">zpExaltedKoreanPanokseon</effect>
+      <effect type="CommandAdd" tech="zpExaltedKoreanPanokseon" page="1" column="3">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanPanokseonPostImperial</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanNavyForbidStandard</effect>
+      <effect type="TechStatus" status="obtainable">zpKoreanNavyForbidBig</effect>
+      <!-- END korean navy -->
     </effects>
   </tech>
   <!-- zpKoreanEconomy: Koreans hunt (Asian villager), so their market offers the hunting pair (Hunting Eagles, Professional Hunters) instead of the Japanese berry pair - same slot (page 1, column 0) and costs; debt B9 -->
@@ -1426,15 +1572,219 @@
       </effect>
     </effects>
   </tech>
+  <!-- BEGIN turtle ship techs -->
+  <tech name="zpHeavyKoreanTurtleShip" type="Normal">
+    <dbid>60046</dbid>
+    <displaynameid>600140</displaynameid>
+    <cost resourcetype="Wood">400.0000</cost>
+    <cost resourcetype="Gold">400.0000</cost>
+    <researchpoints>30.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\techs\ship_howitzers\ship_howitzers.png</icon>
+    <rollovertextid>600142</rollovertextid>
+    <flag>UpgradeTech</flag>
+    <flag>CountsTowardMilitaryScore</flag>
+    <prereqs>
+      <techstatus status="Active">Industrialize</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="Data" amount="1.25" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="SetName" proto="zpKoreanTurtleShip" culture="none" newname="600141" />
+    </effects>
+  </tech>
+  <tech name="zpImperialKoreanTurtleShip" type="Normal">
+    <dbid>60047</dbid>
+    <displaynameid>600143</displaynameid>
+    <cost resourcetype="Wood">1500.0000</cost>
+    <cost resourcetype="Gold">1500.0000</cost>
+    <researchpoints>30.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\techs\imperial_navy\imperial_navy.png</icon>
+    <rollovertextid>600145</rollovertextid>
+    <flag>UpgradeTech</flag>
+    <flag>CountsTowardMilitaryScore</flag>
+    <prereqs>
+      <techstatus status="Active">zpHeavyKoreanTurtleShip</techstatus>
+      <techstatus status="Active">Imperialize</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="1.50" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="Data" amount="1.50" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="SetName" proto="zpKoreanTurtleShip" culture="none" newname="600144" />
+    </effects>
+  </tech>
+  <tech name="zpKoreanTurtleShipPostIndustrial" type="Normal">
+    <dbid>60048</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">ypPostIndustrialJapanese</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="TechStatus" status="active">zpHeavyKoreanTurtleShip</effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanTurtleShipPostImperial" type="Normal">
+    <dbid>60049</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">ypPostImperialJapanese</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="TechStatus" status="active">zpImperialKoreanTurtleShip</effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanTurtleShipForbidStandard" type="Normal">
+    <dbid>60050</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">zpForbidStandardWarshipdShadow</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpHeavyKoreanTurtleShip</effect>
+      <effect type="TechStatus" status="unobtainable">zpImperialKoreanTurtleShip</effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanTurtleShipForbidBig" type="Normal">
+    <dbid>60051</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">zpForbidBigWarshipdShadow</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanTurtleShip</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpHeavyKoreanTurtleShip</effect>
+      <effect type="TechStatus" status="unobtainable">zpImperialKoreanTurtleShip</effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanTurtleShipCivilWar" type="Normal">
+    <dbid>60052</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">zpCivilWarIronclads</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="CommandRemove" proto="zpKoreanTurtleShip">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="9">
+        <target type="ProtoUnit">YPDockAsian</target>
+      </effect>
+      <effect type="CommandRemove" proto="zpKoreanTurtleShip">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+      <effect type="CommandAdd" proto="zpKoreanTurtleShip" page="0" column="9">
+        <target type="ProtoUnit">dePort</target>
+      </effect>
+    </effects>
+  </tech>
+  <!-- END turtle ship techs -->
+  <!-- BEGIN korean navy techs -->
+  <tech name="zpExaltedKoreanPanokseon" type="Normal">
+    <dbid>60053</dbid>
+    <displaynameid>600170</displaynameid>
+    <cost resourcetype="Wood">1000.0000</cost>
+    <cost resourcetype="Gold">1000.0000</cost>
+    <researchpoints>30.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\images\icons\techs\imperial_navy\imperial_navy.png</icon>
+    <rollovertextid>600172</rollovertextid>
+    <flag>UpgradeTech</flag>
+    <flag>CountsTowardMilitaryScore</flag>
+    <prereqs>
+      <techstatus status="Active">Imperialize</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="1.50" subtype="Damage" allactions="1" relativity="BasePercent">
+        <target type="ProtoUnit">zpKoreanPanokseon</target>
+      </effect>
+      <effect type="Data" amount="1.50" subtype="Hitpoints" relativity="BasePercent">
+        <target type="ProtoUnit">zpKoreanPanokseon</target>
+      </effect>
+      <effect type="SetName" proto="zpKoreanPanokseon" culture="none" newname="600171" />
+    </effects>
+  </tech>
+  <tech name="zpKoreanPanokseonPostImperial" type="Normal">
+    <dbid>60054</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">ypPostImperialJapanese</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="TechStatus" status="active">zpExaltedKoreanPanokseon</effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanNavyForbidStandard" type="Normal">
+    <dbid>60055</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">zpForbidStandardWarshipdShadow</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanPanokseon</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpExaltedKoreanPanokseon</effect>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanSahuseon</target>
+      </effect>
+    </effects>
+  </tech>
+  <tech name="zpKoreanNavyForbidBig" type="Normal">
+    <dbid>60056</dbid>
+    <researchpoints>0.0000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <flag>Shadow</flag>
+    <prereqs>
+      <techstatus status="Active">zpForbidBigWarshipdShadow</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="Data" amount="0.00" subtype="Enable" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanPanokseon</target>
+      </effect>
+      <effect type="TechStatus" status="unobtainable">zpExaltedKoreanPanokseon</effect>
+      <effect type="Data" amount="-3.00" subtype="BuildLimit" relativity="Absolute">
+        <target type="ProtoUnit">zpKoreanSahuseon</target>
+      </effect>
+    </effects>
+  </tech>
+  <!-- END korean navy techs -->
   <!-- Korea's standard United States and China consulate allies (owner 2026-10-30): the AoP-map rewrites are AoP's zpBigConsulateAmericansClone and zpBigConsulateSPCChinaClone; AoP's zpIsPirateMap turns these off -->
 <tech name="zpBigConsulateAmericans" type="Normal">
-    <dbid>60046</dbid>
-    <displaynameid>600138</displaynameid>
+    <dbid>60057</dbid>
+    <displaynameid>600203</displaynameid>
     <cost resourcetype="Trade">100.0000</cost>
     <researchpoints>1.0000</researchpoints>
     <status>UNOBTAINABLE</status>
     <icon>resources\images\icons\eso\flag_americans_icon.png</icon>
-    <rollovertextid>600139</rollovertextid>
+    <rollovertextid>600204</rollovertextid>
     <sequestertech>zpBigSequesterAmericans</sequestertech>
     <flag>YPInfiniteTech</flag>
     <flag>YPSequesterTech</flag>
@@ -1503,7 +1853,7 @@
     </effects>
   </tech>
 <tech name="zpBigSequesterAmericans" type="Normal">
-    <dbid>60047</dbid>
+    <dbid>60058</dbid>
     <displaynameid>65613</displaynameid>
     <researchpoints>45.0000</researchpoints>
     <status>UNOBTAINABLE</status>
@@ -1574,13 +1924,13 @@
     </effects>
   </tech>
 <tech name="zpBigConsulateSPCChina" type="Normal">
-    <dbid>60048</dbid>
-    <displaynameid>600140</displaynameid>
+    <dbid>60059</dbid>
+    <displaynameid>600205</displaynameid>
     <cost resourcetype="Trade">100.0000</cost>
     <researchpoints>1.0000</researchpoints>
     <status>UNOBTAINABLE</status>
     <icon>resources\images\icons\eso\chinese_SPC_flag_icon_64.png</icon>
-    <rollovertextid>600141</rollovertextid>
+    <rollovertextid>600206</rollovertextid>
     <sequestertech>zpBigSequesterSPCChina</sequestertech>
     <flag>CountsTowardEconomicScore</flag>
     <flag>NativeDance</flag>
@@ -1674,7 +2024,7 @@
     </effects>
   </tech>
 <tech name="zpBigSequesterSPCChina" type="Normal">
-    <dbid>60049</dbid>
+    <dbid>60060</dbid>
     <displaynameid>68633</displaynameid>
     <researchpoints>45.0000</researchpoints>
     <status>UNOBTAINABLE</status>

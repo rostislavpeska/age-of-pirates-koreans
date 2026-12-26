@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-25",
+ "route": "render of our own model, no generated image, no paid call",
+ "model_file": "panokseon-ship1-v5.blend",
+ "model_sha256": "8eee64dc4d1738f57c9cc9e55296182e9912f9951fb04327492cc507bdf8d4c1",
+ "commands": [
+  "icon-forge ship_render.py --bow=-y --action walk",
+  "ship_portrait.py guide",
+  "ship_portrait.py finish (the guide stands in for the painting)"
+ ],
+ "icon_crop": "115,90,390",
+ "installed": {
+  "portrait": "c95592713128e444b0229735951f0f04255ecb1d11d4779904b1aa6c576db300",
+  "icon": "3477a9e330c7c57f47f66838337a6c4e1fcbeaa36d4da6379d3d26a4b5f12d69"
+ }
+}

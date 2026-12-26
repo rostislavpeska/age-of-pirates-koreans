@@ -1,0 +1,26 @@
+{
+  "name": "korean_panokseon", "scale": 0.48, "lift": -0.75,
+  "materials": {"wood": "mata", "painted": "matb"},
+  "textures": "C:/Users/rosti/Documents/Panokseon/ship-1/textures-v5/fin{page}_{map}.png", "normals": "opengl",
+  "pages": {
+    "mata": {"file": "0", "details": false, "intact": "default", "damaged": "destructible"},
+    "matb": {"file": "1", "cutout": true, "intact": "default_doublesided_cutout", "damaged": "default_doublesided_cutout"}
+  },
+  "donor": {"intact": "donor/ironclad.gr2", "damaged": "donor/ironclad_damaged.gr2", "hkt": "donor/ironclad_damaged.hkt",
+            "hull_bone": "ironclad_main", "rename": ["bone", "bone_muzzler05_ncl1_1", "bone_muzzlel05"]},
+  "place": {"bone_flag_civ": "bone_flag_civ", "bone_garrisonflag": "bone_garrisonflag", "bone_hitpointbar": "bone_hitpointbar",
+            "bone_front_wake": [0, 0, 9.9], "bone_front_foam": [0, 0, 10.9], "bone_smoke_01": [0, 3.57, -0.48], "bone_smoke_02": [0, 3.57, -0.48]},
+  "damaged": {
+    "animtrans": {"animtrans03": "hulla_wood_solid_03", "animtrans04": "hullb_wood_solid_02", "animtrans05": "hullc_wood_solid_01"},
+    "attach": [["sail_1", -99, "animtrans01"], ["sail_2", -99, "animtrans02"], ["oar", 2.2, "animtrans03"], ["oar", -2, "animtrans04"], ["oar", -99, "animtrans05"]],
+    "not_hull": ["lid", "flagpole", "cannon", "chunkb", "roof_metal_solid_03_0", "roofaa_metal_solid_02"], "donor_hull_top": 3.2,
+    "hull_box": [[-5.75, -22, 0], [5.75, 22, 8.6]], "inside": ["hull blue", "deck blue"],
+    "pieces": [
+      {"object": "figurehead", "piece": "walla_metal_solid_09"}, {"object": "tower", "piece": "roofaa_metal_solid_02"},
+      {"object": "mast", "z_min": 0, "piece": "flagpole_metal_solid_0"}, {"object": "mast", "piece": "roof_metal_solid_03_0"},
+      {"object": "ropes", "z_min": 0, "piece": "flagpole_metal_solid_0"}, {"object": "ropes", "piece": "roof_metal_solid_03_0"}]
+  },
+  "animfile": {"muzzles": 6, "bones": ["bone_flag_civ", "bone_boat_wake"], "selection": [12, 22], "splash": 11,
+    "foam_idle": "water_effects\\idle_waterFoam_ironclad.pkfx", "foam_move": "water_effects\\move_waterFoam_ironclad.pkfx", "foam_death": "water_effects\\death_waterFoam_Xlarge.pkfx",
+    "death": "units\\spc\\fire_ship\\Exp_ironclad_ship.pkfx", "debris": "projectiles\\ship_debris_wood.pkfx"}
+}
