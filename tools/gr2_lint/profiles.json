@@ -4165,7 +4165,7 @@
     "Industrial consulate",
     "Korean Industrial consulate"
    ],
-   "_doc": "Industrial consulate, last construction stage: the new model's foundation, walls and yard under the Colonial fresh-timber roof frame on r65.",
+   "_doc": "Industrial consulate, last construction stage: the building's own foundation, walls, posts and floors, and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_consulate_industrial_con.gr2",
     "intact_material": "korean_consulate_industrial_con.material",
@@ -4364,7 +4364,7 @@
    ],
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_consulate_industrial_con_r1.json",
-    "sha256": "ffee4ecd6a9f9298c8c06efd36de373bb907a82b4e3ea46673b3e17035b353ea"
+    "sha256": "05f09e36cc17aedafc3fea709b1111b51d9d95dff53212e6476edf47acbd7e56"
    },
    "handedness": {
     "expect_sign": 1,
@@ -4601,7 +4601,7 @@
     "Industrial market",
     "Korean Industrial market"
    ],
-   "_doc": "Industrial market, last construction stage: the new model's foundation, walls and yard under the Colonial fresh-timber roof frame on r65.",
+   "_doc": "Industrial market, last construction stage: the building's own foundation, walls, posts and floors, and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_market_industrial_con.gr2",
     "intact_material": "korean_market_industrial_con.material",
@@ -4798,7 +4798,7 @@
    ],
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_market_industrial_con_r1.json",
-    "sha256": "675bbf152c6783fead2f593ebb4138ee776f9e849496ec8364d49da3255e7f56"
+    "sha256": "e62a4fd5615ca2855fec51f481843966a74f2e9737365958b1f33bbe0287b5b7"
    },
    "handedness": {
     "expect_sign": 1,

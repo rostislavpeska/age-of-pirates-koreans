@@ -7,9 +7,13 @@ Updated 26 December 2026, first installation. Only the owner changes the decisio
 - `art/buildings/korean_market_industrial/` (sha256 prefix):
   - `korean_market_industrial.gr2` 560bafa82fe1
   - `korean_market_industrial_damaged.gr2` 71659daf2109, `_damaged.hkt` cf0e69736f47
-  - `korean_market_industrial_con.gr2` e59b0aad15d4
-- Triangles: 25,782 intact / 57,283 damaged (163 breaking bodies of the vanilla market) / 13,795 construction.
-- Building site: walls and frame have an inner side 8 mm behind the outer one. Materials there are single-sided, so without
+  - `korean_market_industrial_con.gr2` d3831311836b
+- Triangles: 25,782 intact / 57,283 damaged (163 breaking bodies of the vanilla market) / 13,396 construction.
+- Building site: made from this building alone, no timber from the Colonial site. Every roof (main, skirt, porch and pavilion roof and the three tower roofs) has its own
+  fresh-timber frame under its own slope, with rafters, corner rafters, eaves beams and its ridge beam. Kept:
+  walls and posts at full height, the gallery floor and the tower. Left out: tiles, windows, doors, ornament, props and flags.
+  A two-way shape check passes: timber lies within 0.35 m under every roof and nothing stands outside the finished outline.
+- Walls and frame of the site have an inner side 8 mm behind the outer one. Materials there are single-sided, so without
   roof and windows a wall without an inner side is a hole.
 - Roof layers: tiles and underside lie 4 mm apart. Two four-sided panels of the underside were split along the other
   diagonal and cut through the tiles (one black tile on the main roof, one dark spot at the porch corner). They now

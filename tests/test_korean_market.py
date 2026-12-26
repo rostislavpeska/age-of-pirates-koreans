@@ -83,4 +83,7 @@ def test_the_industrial_pair_is_complete(name):
                 assert (ART / (path.replace("\\", "/") + ".ddt")).is_file(), (m.name, path)
         assert 'override="buildings\\korean_shared\\textures\\korean_shared_civic_industrial_Details"' in text, m.name
         for mat in INDUSTRIAL[name]:
+            if m.stem.endswith("_con"):                             # stalls and lanterns are props: never on a building site
+                assert f'<submaterial name="{mat}">' not in text, (m.name, mat)
+                continue
             assert re.search(rf'<submaterial name="{mat}">\s*<materialdef name="default(_doublesided)?_cutout"', text), (m.name, mat)

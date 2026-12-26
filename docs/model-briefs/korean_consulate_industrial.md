@@ -7,9 +7,13 @@ Updated 26 December 2026, first installation. Only the owner changes the decisio
 - `art/buildings/korean_consulate_industrial/` (sha256 prefix):
   - `korean_consulate_industrial.gr2` 21c6e28de30c
   - `korean_consulate_industrial_damaged.gr2` f4d725caa054, `_damaged.hkt` 4c527764824b
-  - `korean_consulate_industrial_con.gr2` 9662f9503e55
-- Triangles: 23,688 intact / 42,746 damaged (99 breaking bodies of the vanilla consulate) / 9,087 construction.
-- Building site: walls and frame have an inner side 8 mm behind the outer one. Materials there are single-sided, so without
+  - `korean_consulate_industrial_con.gr2` ba143dcd9963
+- Triangles: 23,688 intact / 42,746 damaged (99 breaking bodies of the vanilla consulate) / 11,803 construction.
+- Building site: made from this building alone, no timber from the Colonial site. Every roof (lower, upper and gate roof) has its own
+  fresh-timber frame under its own slope, with rafters, corner rafters, eaves beams and its ridge beam. Kept:
+  walls, posts and floors of both storeys, the upper storey's sill and the gate. Left out: tiles, windows, doors, ornament, props and flags.
+  A two-way shape check passes: timber lies within 0.35 m under every roof and nothing stands outside the finished outline.
+- Walls and frame of the site have an inner side 8 mm behind the outer one. Materials there are single-sided, so without
   roof and windows a wall without an inner side is a hole.
 - `gr2_lint` profiles `korean_consulate_industrial` and `korean_consulate_industrial_con`; frozen texture coordinates in `tools/gr2_lint/uv_contracts/korean_consulate_industrial_r1.json` and `_con_r1.json`.
 - Texture class small: one 2048 page. The owner accepted this limit (`owner_authorization.json`, `owner-industrial-civic-limits-2026-12-26`) and the model keeps it (one 2048 page of its own). The lint's `texture_budget` still fails: it reads the class and the building's name from the answer itself, and the answer names neither.

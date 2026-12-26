@@ -4,20 +4,15 @@
  "author_checkpoint": "korean market industrial, approved model of 26 December 2026",
  "expected": {
   "intact": {
-   "matb": {
-    "corners": 168,
-    "position_f32_sha256": "303d7e9adb683319e864db4728fcf62c349d32077ffa3c5b7212bbc1278878a8",
-    "raw_uv_f16_sha256": "f9777d1611a1add5b6c918fe54fc25290c2e2c668d67d8c546597b4ff1498e0f"
-   },
    "mata": {
-    "corners": 2874,
-    "position_f32_sha256": "62079d48d5d19cd7971ae04321a28ddea95701b4ae58a53df716674a500ca2b5",
-    "raw_uv_f16_sha256": "029fc7071332a29e1d391120394687c0f86f514069370313dd16a8431f27b6e4"
+    "corners": 2796,
+    "position_f32_sha256": "5cc9b27b5daf27371327573fc825efc507778a9a1207ac2a9516217eb02ce077",
+    "raw_uv_f16_sha256": "69219b0781e07979cd6826d27ef3fce22e1b57d3afbb859392f51390e1444016"
    },
    "matg": {
-    "corners": 38343,
-    "position_f32_sha256": "0b56420381fe2d7de8602ece7fb57e06f8beef593a1e1cbd1a5140a6fd1f50a9",
-    "raw_uv_f16_sha256": "27a4140d2af02124a8fb1d7a33464a3bd1494fe11d819cc25c82cce78143fa84"
+    "corners": 37392,
+    "position_f32_sha256": "2ab4cbc3871593893ab87dfaf7bca7ed7fc50104e962a0f7e220daece6b48e38",
+    "raw_uv_f16_sha256": "521c8d0c92027d6c99b94761843fa3c20f45d1566b701cafe0e79edfe4d5000e"
    }
   },
   "damaged": {}
