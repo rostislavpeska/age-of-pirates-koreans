@@ -971,7 +971,8 @@ def test_materials_keep_their_source_materialdef():
         'art/buildings/korean_castle_industrial/korean_castle_industrial.material': castle_guardians,
         'art/buildings/korean_castle_industrial/korean_castle_industrial_damaged.material': castle_guardians,
     }
-    straw_roofs = {f'korean_house_{h}_age0{state}.material' for h in 'abc' for state in ('', '_damaged')}
+    solid_roofs = {f'korean_house_{h}{age}{state}.material': page for h in 'abc' for state in ('', '_damaged')
+                   for age, page in (('_age0', 'korean_house_age0_roofs_BaseColor'), ('', 'korean_house_grey_BaseColor'))}
     found = []
     for p in mats:
         errors, warnings = ms.check_file(str(p), str(K), data)
@@ -988,13 +989,14 @@ def test_materials_keep_their_source_materialdef():
             warnings = [w for w in warnings if not (w.startswith(known) and (
                 w.endswith('but default ignores the alpha (cards draw solid); no vanilla source found')
                 or w.endswith('but default_doublesided ignores the alpha (cards draw solid); no vanilla source found')))]
-        if p.name in straw_roofs:
+        if p.name in solid_roofs:
             # the bigger straw Hanok (2026-12-26) has no cards: it uses only solid parts of the straw page (lowest alpha 255 in every
-            # 32 x 32 block it touches, all three houses, finished and breaking), so the alpha is ignored on purpose
+            # 32 x 32 block it touches, all three houses, finished and breaking), so the alpha is ignored on purpose. The grey Colonial
+            # Hanok keeps its solid tile field (matc, lowest alpha 255 down to the 64 px size) and its cut-out edges (matd) on one page
             sub = ET.parse(p).getroot().find("submaterial[@name='matc']")
             solid = sub.find('materialdef').get('name')
             assert solid == ('default_doublesided' if p.name.endswith('_damaged.material') else 'default')
-            assert sub.find("parameters/texture[@name='BaseColor']").get('override').replace('\\', '/').endswith('korean_house_age0_roofs_BaseColor')
+            assert sub.find("parameters/texture[@name='BaseColor']").get('override').replace('\\', '/').endswith(solid_roofs[p.name])
             known = str(p) + ' [matc]: the BaseColor cuts out '
             warnings = [w for w in warnings if not (w.startswith(known) and w.endswith('but %s ignores the alpha (cards draw solid); no vanilla source found' % solid))]
         found.extend(errors + warnings)

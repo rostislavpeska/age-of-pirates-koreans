@@ -15,7 +15,7 @@
     "Hanok",
     "Hanok A"
    ],
-   "_doc": "Hanok A (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages, in grey.",
+   "_doc": "Hanok A (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on its own grey tile page.",
    "files": {
     "intact": "korean_house_a.gr2",
     "damaged": "korean_house_a_damaged.gr2",
@@ -25,12 +25,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_a"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -39,7 +47,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -62,6 +70,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -90,7 +135,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -127,7 +172,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -164,7 +209,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -208,8 +253,8 @@
     "_doc": "Measured 0.532: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.468."
    },
    "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_a_bigger_r1.json",
-    "sha256": "ba4b93378a624c90ddb4f8045b4407d7a4f67f67bbda7d462f091744bab08c77"
+    "path": "tools/gr2_lint/uv_contracts/korean_house_a_bigger_one_page_r1.json",
+    "sha256": "4708b78c08c4ec4bda4d5907187888133f92b54258727ad0848c717e63e6d77e"
    }
   },
   "korean_house_a_con": {
@@ -228,12 +273,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_a_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -242,7 +295,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -265,6 +318,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -293,7 +383,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -330,7 +420,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -367,7 +457,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -405,7 +495,7 @@
     "Hanok",
     "Hanok B"
    ],
-   "_doc": "Hanok B (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages, in grey.",
+   "_doc": "Hanok B (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on its own grey tile page.",
    "files": {
     "intact": "korean_house_b.gr2",
     "damaged": "korean_house_b_damaged.gr2",
@@ -415,12 +505,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_b"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -429,7 +527,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -452,6 +550,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -480,7 +615,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -517,7 +652,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -554,7 +689,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -599,8 +734,8 @@
     "_doc": "Measured 0.539: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.461."
    },
    "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_b_bigger_r1.json",
-    "sha256": "35350ce537a21186d9846e90087730b072abe9dd09b85126f4d2b215e460dcb4"
+    "path": "tools/gr2_lint/uv_contracts/korean_house_b_bigger_one_page_r1.json",
+    "sha256": "1ac871f128b668cedcccef8c1329642ef9c80a610ca338f4c28aac211df7b4b8"
    }
   },
   "korean_house_b_con": {
@@ -619,12 +754,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_b_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -633,7 +776,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -656,6 +799,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -684,7 +864,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -721,7 +901,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -758,7 +938,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -796,7 +976,7 @@
     "Hanok",
     "Hanok C"
    ],
-   "_doc": "Hanok C (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages, in grey.",
+   "_doc": "Hanok C (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on its own grey tile page.",
    "files": {
     "intact": "korean_house_c.gr2",
     "damaged": "korean_house_c_damaged.gr2",
@@ -806,12 +986,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_c"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -820,7 +1008,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -843,6 +1031,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -871,7 +1096,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -908,7 +1133,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -945,7 +1170,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -989,8 +1214,8 @@
     "_doc": "Measured 0.528: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.472."
    },
    "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_c_bigger_r1.json",
-    "sha256": "14395ca5bb47fe70e0879833542f4f7fa55899178500107968693f9bb7cd2b3a"
+    "path": "tools/gr2_lint/uv_contracts/korean_house_c_bigger_one_page_r1.json",
+    "sha256": "1c7e800cf40fa287131c91bec32175721e72b248ba82cffee3c0195894eeae6f"
    }
   },
   "korean_house_c_con": {
@@ -1009,12 +1234,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_c_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -1023,7 +1256,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -1046,6 +1279,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -1074,7 +1344,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -1111,7 +1381,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -1148,7 +1418,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -2532,12 +2802,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_a_age0"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -2546,7 +2824,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -2569,6 +2847,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -2597,7 +2912,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -2634,7 +2949,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -2671,7 +2986,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -2735,12 +3050,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_a_age0_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -2749,7 +3072,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -2772,6 +3095,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -2800,7 +3160,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -2837,7 +3197,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -2874,7 +3234,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -2922,12 +3282,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_b_age0"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -2936,7 +3304,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -2959,6 +3327,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -2987,7 +3392,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3024,7 +3429,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3061,7 +3466,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -3126,12 +3531,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_b_age0_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -3140,7 +3553,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -3163,6 +3576,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -3191,7 +3641,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3228,7 +3678,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3265,7 +3715,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -3313,12 +3763,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_c_age0"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -3327,7 +3785,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -3350,6 +3808,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -3378,7 +3873,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3415,7 +3910,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3452,7 +3947,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -3516,12 +4011,20 @@
     "animfile": "korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_c_age0_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -3530,7 +4033,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -3553,6 +4056,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -3581,7 +4121,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3618,7 +4158,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -3655,7 +4195,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -7081,12 +7621,20 @@
     "animfile": "../korean_house/korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_industrial_a"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -7095,7 +7643,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -7118,6 +7666,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -7146,7 +7731,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7183,7 +7768,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7220,7 +7805,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -7284,12 +7869,20 @@
     "animfile": "../korean_house/korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_industrial_a_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -7298,7 +7891,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -7321,6 +7914,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -7349,7 +7979,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7386,7 +8016,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7423,7 +8053,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -7471,12 +8101,20 @@
     "animfile": "../korean_house/korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_industrial_b"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -7485,7 +8123,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -7508,6 +8146,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -7536,7 +8211,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7573,7 +8248,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7610,7 +8285,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -7675,12 +8350,20 @@
     "animfile": "../korean_house/korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_industrial_b_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -7689,7 +8372,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -7712,6 +8395,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -7740,7 +8460,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7777,7 +8497,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7814,7 +8534,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -7862,12 +8582,20 @@
     "animfile": "../korean_house/korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_industrial_c"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -7876,7 +8604,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -7899,6 +8627,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -7927,7 +8692,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -7964,7 +8729,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -8001,7 +8766,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
@@ -8065,12 +8830,20 @@
     "animfile": "../korean_house/korean_house.xml"
    },
    "texture_budget": {
-    "class": "4x2048",
-    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "ceiling": [
+     2048,
+     1024
+    ],
+    "ceiling_authorization": {
+     "kind": "recorded_owner_chat",
+     "path": "tools/gr2_lint/house_one_page_owner.json",
+     "sha256": "924d01d3f3642ec1c56187853a787cf825999541a4c639f374ce85443d5471f2",
+     "owner_quote": "Limit of 26 December 2026, reworded: each house has one texture page, at most 2048."
+    },
     "models": [
      "korean_house_industrial_c_con"
     ],
-    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "_doc": "one page for each house: the straw page (2048) for Discovery, the grey tile page (1024) for Colonial, none for Industrial. The check counts the whole animfile, so it sees both. Every other page is an installed Korean page, pinned.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -8079,7 +8852,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
@@ -8102,6 +8875,43 @@
         "height": 1024
        }
       ]
+     },
+     {
+      "source_names": [
+       "Korean Industrial civic page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor.ddt",
+        "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals.ddt",
+        "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks.ddt",
+        "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details.ddt",
+        "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      },
      {
       "source_names": [
@@ -8130,7 +8940,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -8167,7 +8977,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      },
@@ -8204,7 +9014,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/house_bigger_shared_owner.json",
-       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "sha256": "aa9c582f9bb7e5fa0fe06a1557dfc512d194a6fa664650a85e2ac13335d526d3",
        "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }

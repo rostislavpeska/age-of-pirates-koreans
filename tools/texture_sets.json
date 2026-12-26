@@ -666,6 +666,34 @@
    }
   },
   {
+   "id": "korean_house_grey",
+   "status": "current",
+   "record": "The grey tiles of the Colonial Hanok A, B and C on one page (limit of 26 December 2026: one page for each house): the used parts of korean_castle_industrial_mata and _matb, moved block by block without drawing them again, BaseColor turned grey; Normals, Masks and Details are the castle's own. Installed 26 December 2026. Game observation pending.",
+   "page": [
+    1024,
+    1024
+   ],
+   "tangent": "uv_derivative",
+   "channels": {
+    "BaseColor": {
+     "path": "buildings/korean_house/textures/korean_house_grey_BaseColor",
+     "sha256": "e4e9e8fbccacd1a1a4ade6c5ab4b3e3ec65b70049b5d8dcb6070d5e2b8d1c1ef"
+    },
+    "Normals": {
+     "path": "buildings/korean_house/textures/korean_house_grey_Normals",
+     "sha256": "81cf94b75c2008b8a15a55f56dd0088deda4757c795556a99af5bb079becd7be"
+    },
+    "Masks": {
+     "path": "buildings/korean_house/textures/korean_house_grey_Masks",
+     "sha256": "190667c6382034fc979446378b11b9c210a9972305ee9eb7d6e9fbd21fb15993"
+    },
+    "Details": {
+     "path": "buildings/korean_house/textures/korean_house_grey_Details",
+     "sha256": "da9580719dd8726f5ff52b5cb7b51571b13e1496e685ba39d7e9521873f5cd8f"
+    }
+   }
+  },
+  {
    "id": "korean_castle_mata",
    "status": "current",
    "record": "Colonial castle (no row existed before 18 Oct 2026): TC roof + caps C15 (70a5103), roll-stripe shading (e4d1bfc), corner eave discs (b4a2508), decorations (8fabe8f), ArmorPaint roof effects (f13a989), Zen normals (a3ed928) + 2026-10-18 castle-density-r1 (texture only on the installed UVs; owner: \"Looks clean install and start the castle\", \"The castle eave looks right now\"): roof fields at the house benchmark, 23 rolls at .3441 m instead of 21 at .3785 m, reusable module with edge dust and Zen once; block-patched into the installed DDTs; every texel the Industrial castle reads (submaterial matd, shared on purpose) unchanged at mip 0",
@@ -743,11 +771,6 @@
      "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details",
      "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef"
     }
-   },
-   "variants": {
-    "hanok_grey": {
-     "BaseColor": "buildings/korean_house/textures/korean_house_mata_BaseColor"
-    }
    }
   },
   {
@@ -775,11 +798,6 @@
     "Details": {
      "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details",
      "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915"
-    }
-   },
-   "variants": {
-    "hanok_grey": {
-     "BaseColor": "buildings/korean_house/textures/korean_house_matb_BaseColor"
     }
    }
   },
