@@ -263,6 +263,18 @@
       "option_detail": "Rice Paddy: one own 1024 page. Market: own 2048 + 1024 pages. Closes texture_budget on both.",
       "source": "Owner-selected option in the Claude Code post-production session (korean-buildings-blender worktree optimistic-cerf-45037b), 2026-10-12.",
       "recorded_by": "claude (post-production)"
+    },
+    {
+      "id": "owner-industrial-civic-limits-2026-12-26",
+      "text": "Y s, texture limits ok",
+      "question": "I suggest the same limits as their Colonial versions: Consulate, small: one big texture page of its own. Market, medium: one big page, plus at most one page half that size. Both also reuse pages that are already in the game: the castle's roof tiles, the jade beasts, the Korean props and the shared wood page. The approved look should stay the same [...] if you agree with those limits, type: consulate small, market medium, reuse the shared pages",
+      "source": "Owner message typed in the Claude Code coordinator chat, 2026-12-26T01:25:31Z (owner ledger line 1226-012531-10e).",
+      "models": [
+        "korean_consulate_industrial",
+        "korean_market_industrial"
+      ],
+      "note": "The answer names neither the classes nor the buildings; they stand only in the question (gr2_lint class_confirmation reads the answer alone).",
+      "recorded_by": "claude (Industrial civic install)"
     }
   ]
 }

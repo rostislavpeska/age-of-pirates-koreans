@@ -10,7 +10,7 @@ Updated 26 December 2026, first installation. Only the owner changes the decisio
   - `korean_market_industrial_con.gr2` 82f5cec30de6
 - Triangles: 25,782 intact / 57,267 damaged (163 breaking bodies of the vanilla market) / 12,998 construction.
 - `gr2_lint` profiles `korean_market_industrial` and `korean_market_industrial_con`; frozen texture coordinates in `tools/gr2_lint/uv_contracts/korean_market_industrial_r1.json` and `_con_r1.json`.
-- Texture class medium: 2048 + 1024. It counts only after the owner confirmed it; the lint's `texture_budget` says so.
+- Texture class medium: 2048 + 1024. The owner accepted this limit (`owner_authorization.json`, `owner-industrial-civic-limits-2026-12-26`) and the model keeps it (2048 + 1024 of its own). The lint's `texture_budget` still fails: it reads the class and the building's name from the answer itself, and the answer names neither.
 
 ## How it shows in the game
 

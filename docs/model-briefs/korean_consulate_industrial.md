@@ -10,7 +10,7 @@ Updated 26 December 2026, first installation. Only the owner changes the decisio
   - `korean_consulate_industrial_con.gr2` ac466171cb5a
 - Triangles: 23,688 intact / 42,746 damaged (99 breaking bodies of the vanilla consulate) / 8,091 construction.
 - `gr2_lint` profiles `korean_consulate_industrial` and `korean_consulate_industrial_con`; frozen texture coordinates in `tools/gr2_lint/uv_contracts/korean_consulate_industrial_r1.json` and `_con_r1.json`.
-- Texture class small: one 2048 page. It counts only after the owner confirmed it; the lint's `texture_budget` says so.
+- Texture class small: one 2048 page. The owner accepted this limit (`owner_authorization.json`, `owner-industrial-civic-limits-2026-12-26`) and the model keeps it (one 2048 page of its own). The lint's `texture_budget` still fails: it reads the class and the building's name from the answer itself, and the answer names neither.
 
 ## How it shows in the game
 
