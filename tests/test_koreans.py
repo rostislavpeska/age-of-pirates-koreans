@@ -514,6 +514,19 @@ def test_korean_house_carries_every_action_aop_adds_to_houses():
 
 
 @needs_aop
+def test_construction_models_carry_no_flag_bones():
+    # Owner 2026-10-25, game test of the Industrial TC construction: "constructiojn model should have no civ flag bone".
+    # A flag bone copied from an intact donor hangs the civ flag in the air above the unbuilt building.
+    sys.path.insert(0, str(AOP / 'scripts' / 'havok'))
+    from gr2_lint import read_raw
+    cons = sorted((K / 'art' / 'buildings').rglob('*_con.gr2'))
+    assert cons
+    for path in cons:
+        bones = {b['name'].lower() for b in read_raw(str(path))['bones']}
+        assert not bones & {'bone_flag_civ', 'bone_garrisonflag'}, path.relative_to(K)
+
+
+@needs_aop
 def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade():
     import build
     try:
@@ -521,12 +534,29 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
     except Exception as e:   # no installed game / archive index on this machine
         pytest.skip('build needs the installed game: %s' % e)
     assert build.stale(files) == [], 'run python tools/build.py'
+    import korean_visuals
     for path in ('art/buildings/town_center/town_center.xml', 'art/buildings/asian_civs/bansho/bansho.xml',
                  'art/buildings/asian_civs/stable/stable.xml'):
         root = ET.fromstring(files[path].decode('utf-8'))
         tech = root.find('component/logic/japanese/logic')
         branch = tech.find('zpkoreanvisuals/logic')
-        assert [c.tag for c in tech][-1] == 'zpkoreanvisuals' and [c.tag for c in branch][-1] == 'colonialize'
+        # the Korean model from the first upgrade on; a later tier (the Town Center's Industrial look from
+        # Industrialize, owner 2026-10-23) comes last, so it wins once its age is reached
+        tiers = [c.tag for c in branch]
+        last = ([t for t, _, _ in korean_visuals.UPGRADES.get(path, [])] or ['colonialize'])[-1]
+        assert [c.tag for c in tech][-1] == 'zpkoreanvisuals' and 'colonialize' in tiers and tiers[-1] == last
+    tc = ET.fromstring(files['art/buildings/town_center/town_center.xml'].decode('utf-8'))
+    korean = tc.find('component/logic/japanese/logic/zpkoreanvisuals/logic')
+    assert [c.tag for c in korean] == ['none', 'colonialize', 'industrialize']
+    # the Industrial tier's last construction step is the own construction model (owner 2026-10-23, #58), inside a
+    # copy of the vanilla p66 submodel (scaffold kept); the vanilla p0/p33 stages stay
+    stages = {p.tag: p.find('submodelref').get('ref') for p in korean.find('industrialize/logic')}
+    assert stages['p0'].startswith('japanese_sub_construction') and stages['p33'].startswith('japanese_sub_construction')
+    p66 = next(s for s in tc.findall('submodel') if (s.text or '').strip() == stages['p66'])
+    con = korean_visuals.LAST_STAGE['buildings\\korean_tc_industrial_preview\\korean_tc_industrial_preview']
+    assert [f.text for f in p66.iter('file')] == ['buildings\\asian_civs\\construction\\asi_4x4_stage2', con]
+    for ext in ('.gr2', '.material'):
+        assert (K / 'art' / (con.replace('\\', '/') + ext)).is_file(), con + ext
     # the castle switches on its OWN first upgrade (owner 2026-10-10: "as castle 1st upgrade Korean variant"): vanilla
     # Japanese castle before ypFrontierCastle, the Korean castle from it on. AoP hosts that animfile (owner 2026-10-10:
     # "OR AoP can directly have Korean civ in that file", "So only castle.xml edit"): AoP's copy carries the branch,
@@ -917,11 +947,15 @@ def test_materials_keep_their_source_materialdef():
             root = ET.parse(p).getroot()
             front = root.find("submaterial[@name='%s']" % front_name)
             profile = root.find("submaterial[@name='%s']" % profile_name)
-            assert front.find('materialdef').get('name') == 'default_cutout'
-            assert profile.find('materialdef').get('name') == 'default'
+            # the front card cuts its alpha, the profile ignores it; double-sided keeps that (owner 2026-10-25: Industrial
+            # TC intact/construction/damaged materials double-sided)
+            assert front.find('materialdef').get('name') in ('default_cutout', 'default_doublesided_cutout')
+            assert profile.find('materialdef').get('name') in ('default', 'default_doublesided')
             assert front.find("parameters/texture[@name='BaseColor']").attrib == profile.find("parameters/texture[@name='BaseColor']").attrib
             known = str(p) + ' [%s]: the BaseColor cuts out ' % profile_name
-            warnings = [w for w in warnings if not (w.startswith(known) and w.endswith('but default ignores the alpha (cards draw solid); no vanilla source found'))]
+            warnings = [w for w in warnings if not (w.startswith(known) and (
+                w.endswith('but default ignores the alpha (cards draw solid); no vanilla source found')
+                or w.endswith('but default_doublesided ignores the alpha (cards draw solid); no vanilla source found')))]
         found.extend(errors + warnings)
     assert len(mats) > 20 and found == []
 

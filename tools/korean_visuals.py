@@ -101,6 +101,13 @@ UPGRADES = {
     'art/buildings/asian_civs/castle/castle.xml': [
         ('ypfortifiedcastle', 'art/buildings/korean_castle_industrial/korean_castle_industrial.xml', False),
     ],
+    # Owner 2026-10-23: the one vanilla Town Center takes the Korean Industrial look from Industrialize on, like the
+    # vanilla Japanese branch ("Vanilla needs civ upgrade. there is only one TC with multiople civ based skins").
+    # The animfile is the test bed's built-only one: the tier reuses the vanilla Japanese Industrialize construction
+    # stages and swaps only the finished building (built_only_parts; korean-buildings-blender #58).
+    'art/buildings/town_center/town_center.xml': [
+        ('industrialize', 'art/buildings/korean_tc_industrial_preview/korean_tc_industrial_preview.xml', False),
+    ],
 }
 
 
@@ -173,6 +180,48 @@ def korean_parts(text, add_attack):
     return bones, subs, completion
 
 
+# Own last construction model (p66) of a built-only tier, keyed by the tier's intact model. Owner 2026-10-23 about
+# Astra's R45 r11 construction model: "Yes, implementat it as is to game" (korean-buildings-blender #58).
+LAST_STAGE = {
+    'buildings\\korean_tc_industrial_preview\\korean_tc_industrial_preview':
+        'buildings\\korean_tc_industrial_preview\\korean_tc_industrial_preview_con',
+}
+
+
+def built_only_parts(vanilla, text, culture, tech):
+    """A built-only animfile (a test bed's: LIVE/DEAD and anims, no construction) as a later tier: it becomes one built
+    submodel, and the tier reuses the vanilla culture's own BuildingCompletion for that tech with only p100 swapped to
+    it - the vanilla construction stages are generic (owner 2026-10-23: "scaff is generic")."""
+    name = 'korean_%s_%s_built' % (culture, tech)
+    bones = re.findall(r'<definebone>([^<]+)</definebone>', text)
+    body = text[text.rindex('</definebone>\n') + len('</definebone>\n'):text.rindex('</animfile>')]
+    sub = '  <submodel>%s\n%s  </submodel>\n' % (name, body)
+    t0, t1 = tech_logic_span(vanilla, culture)
+    m = re.search(r'<%s>\s*(<logic type="BuildingCompletion">.*?</logic>)\s*</%s>' % (tech, tech), vanilla[t0:t1], re.S)
+    assert m, 'no vanilla %s tier in <%s>' % (tech, culture)
+    block, n = re.subn(r'(<p100>\s*<submodelref ref=")[^"]+', r'\g<1>' + name, m.group(1))
+    assert n == 1, 'vanilla %s tier has no single p100' % tech
+    subs = [sub]
+    intact = re.search(r'<p99>\s*<assetreference type="GrannyModel"[^>]*>\s*<file>([^<]+)</file>', text).group(1)
+    if intact in LAST_STAGE:
+        # the own last construction model: the vanilla tier's p66 submodel (scaffold, decal) with only its model swapped
+        stage = 'korean_%s_%s_construction_stage_03' % (culture, tech)
+        old = re.search(r'<p66>\s*<submodelref ref="([^"]+)"', block).group(1)
+        v = re.search(r'\n([ \t]*)(<submodel>%s\b.*?</submodel>)\n' % re.escape(old), vanilla, re.S)
+        assert v, 'no vanilla submodel ' + old
+        own = '\n'.join(l[len(v.group(1)):] if l.startswith(v.group(1)) else l for l in v.group(2).split('\n'))
+        idle = re.search(r'<anim>Idle<component>([^<]+)</component>\s*</anim>\s*</submodel>$', own).group(1)
+        f = re.search(r'<component>%s<assetreference type="GrannyModel">\s*<file>([^<]+)</file>' % re.escape(idle), own)
+        own = own[:f.start(1)] + LAST_STAGE[intact] + own[f.end(1):]
+        subs.append('  ' + own.replace('<submodel>' + old, '<submodel>' + stage, 1).replace('\n', '\n  ') + '\n')
+        block, n = re.subn(r'(<p66>\s*<submodelref ref=")[^"]+', r'\g<1>' + stage, block)
+        assert n == 1
+    lines = block.split('\n')
+    base = len(lines[-1]) - len(lines[-1].lstrip())      # indentation of the closing </logic>
+    completion = '\n'.join([lines[0]] + [('    ' + l[base:]) if l.strip() else l for l in lines[1:]])
+    return bones, subs, completion
+
+
 def tech_logic_span(text, culture):
     """(start, end) of the <logic type="Tech"> block directly inside <culture> of the Culture logic."""
     c0 = text.index('<%s>' % culture)
@@ -191,7 +240,10 @@ def merge(vanilla, korean_text, culture, add_attack, first='colonialize', upgrad
     bones, subs, completion = korean_parts(korean_text, add_attack)
     tiers = [(first, completion)]
     for tech, text, attack in upgrades:
-        more_bones, more_subs, more_completion = korean_parts(text, attack)
+        if 'BuildingCompletion' in text:
+            more_bones, more_subs, more_completion = korean_parts(text, attack)
+        else:
+            more_bones, more_subs, more_completion = built_only_parts(vanilla, text, culture, tech)
         bones += more_bones
         subs += more_subs
         tiers.append((tech, more_completion))

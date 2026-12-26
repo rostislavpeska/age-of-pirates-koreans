@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "Industrial TC construction R45 r11 (Astra), frozen payload 75f46a69841376ffa4413f28c286c949af1fb468c17367e068f0d9ee21998f37",
+ "expected": {
+  "intact": {
+   "matc": {
+    "corners": 10458,
+    "position_f32_sha256": "9bdf0d4c2da6278130db3432b012441e36b6509482a37c02f3ec3fcbcd3ab2b4",
+    "raw_uv_f16_sha256": "321a03b14e11b1d2d9e227ce858fc66b94fe2738691b929727a5a9a8788f2d81"
+   },
+   "matg": {
+    "corners": 2715,
+    "position_f32_sha256": "f965dd3e88ab2bafe78edd9a65009a468f65ea1ff816f4ef37d08de8e8fe990d",
+    "raw_uv_f16_sha256": "f478e40be50eaff9b96e4035b4bfa3d16a665b69811af33339aa93889e4c4434"
+   },
+   "math": {
+    "corners": 48,
+    "position_f32_sha256": "f779dcd226d0edc9da8e32957287e103baacc6c265b116c4b9fc0576ce8e8ca9",
+    "raw_uv_f16_sha256": "a274e5a24c6bb240496f952ca05961c92ae272319da7b6200a87e59569f2f372"
+   }
+  },
+  "damaged": {}
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "authority": "owner",
+  "kind": "recorded_owner_chat",
+  "purpose": "shared_mod_dependencies",
+  "source_citation": "Owner in the Claude coordinator session local_20c81cae, 2026-10-23 and 2026-10-24, approving Astra's R45 r11 construction model as is for the game; the model binds the registered shared r65 atlas (KR-SHARED-01) for its timber and plain surfaces. Exact text retained.",
+  "owner_quote": "Yes, implementat it as is to game",
+  "models": [
+    "korean_tc_industrial_preview"
+  ],
+  "source_names": [
+    "Korean generic atlas r65"
+  ]
+}
