@@ -20,9 +20,9 @@
     "raw_uv_f16_sha256": "85bd967c7c132d5151ee6b72bf40e259f451f49d86d7f3fd0d8af69b4b327d9a"
    },
    "matg": {
-    "corners": 17043,
-    "position_f32_sha256": "0af722d24243795625d7578f29757acce06fe083bfc2f96998ea4b2b21a98694",
-    "raw_uv_f16_sha256": "a70a1a520792dd6971dc08f4ca477cb705363e1a921d05a61a5ccefdf8f0be90"
+    "corners": 20031,
+    "position_f32_sha256": "a6067f0a616e9da7a74751c6b0c348851ac61731179f632ea3c008996d31b768",
+    "raw_uv_f16_sha256": "7423f1f6d2d055d934bdfbc65cdb2a32d94dd13c794fb969504029db68bb542e"
    }
   },
   "damaged": {}

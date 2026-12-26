@@ -5,10 +5,15 @@ Updated 26 December 2026, first installation. Only the owner changes the decisio
 ## Current model (edit base = the game)
 
 - `art/buildings/korean_market_industrial/` (sha256 prefix):
-  - `korean_market_industrial.gr2` e09681d4f462
-  - `korean_market_industrial_damaged.gr2` 559e23d05b17, `_damaged.hkt` 78d88dda1c0e
-  - `korean_market_industrial_con.gr2` 82f5cec30de6
-- Triangles: 25,782 intact / 57,267 damaged (163 breaking bodies of the vanilla market) / 12,998 construction.
+  - `korean_market_industrial.gr2` 560bafa82fe1
+  - `korean_market_industrial_damaged.gr2` 71659daf2109, `_damaged.hkt` cf0e69736f47
+  - `korean_market_industrial_con.gr2` e59b0aad15d4
+- Triangles: 25,782 intact / 57,283 damaged (163 breaking bodies of the vanilla market) / 13,795 construction.
+- Building site: walls and frame have an inner side 8 mm behind the outer one. Materials there are single-sided, so without
+  roof and windows a wall without an inner side is a hole.
+- Roof layers: tiles and underside lie 4 mm apart. Two four-sided panels of the underside were split along the other
+  diagonal and cut through the tiles (one black tile on the main roof, one dark spot at the porch corner). They now
+  follow the tiles' diagonal; no point, normal or texture coordinate moved.
 - `gr2_lint` profiles `korean_market_industrial` and `korean_market_industrial_con`; frozen texture coordinates in `tools/gr2_lint/uv_contracts/korean_market_industrial_r1.json` and `_con_r1.json`.
 - Texture class medium: 2048 + 1024. The owner accepted this limit (`owner_authorization.json`, `owner-industrial-civic-limits-2026-12-26`) and the model keeps it (2048 + 1024 of its own). The lint's `texture_budget` still fails: it reads the class and the building's name from the answer itself, and the answer names neither.
 

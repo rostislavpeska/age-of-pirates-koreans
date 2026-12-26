@@ -3209,8 +3209,8 @@
   <train row="1" page="6" column="6">zzTESTKoreanConsulateIndustrial</train>
   <train row="1" page="6" column="7">zzTESTKoreanMarketIndustrial</train>
 </unit>
-<unit id="22023" name="zzTESTKoreanCastleIndustrial">
-    <dbid>22023</dbid>
+<unit id="22034" name="zzTESTKoreanCastleIndustrial">
+    <dbid>22034</dbid>
     <displaynameid>600093</displaynameid>
     <editornameid>600094</editornameid>
     <obstructionradiusx>4.0000</obstructionradiusx>

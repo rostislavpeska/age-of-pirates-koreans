@@ -15,9 +15,9 @@
     "raw_uv_f16_sha256": "029fc7071332a29e1d391120394687c0f86f514069370313dd16a8431f27b6e4"
    },
    "matg": {
-    "corners": 35952,
-    "position_f32_sha256": "eea2fc66d4214d8b7d3b7816e1f61aaa62ede89b51741bd7dc7ae895ac4d2b97",
-    "raw_uv_f16_sha256": "0d37b7ab5c04f0c065a23d734bec1f32c9a6b6c505e3214a8bd3206f79acc66f"
+    "corners": 38343,
+    "position_f32_sha256": "0b56420381fe2d7de8602ece7fb57e06f8beef593a1e1cbd1a5140a6fd1f50a9",
+    "raw_uv_f16_sha256": "27a4140d2af02124a8fb1d7a33464a3bd1494fe11d819cc25c82cce78143fa84"
    }
   },
   "damaged": {}

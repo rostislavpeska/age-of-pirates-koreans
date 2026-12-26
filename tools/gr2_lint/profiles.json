@@ -4364,7 +4364,7 @@
    ],
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_consulate_industrial_con_r1.json",
-    "sha256": "09c54c1aeb040e941946804197b52613e14f77c04ab41fadedafe93ba6d00019"
+    "sha256": "ffee4ecd6a9f9298c8c06efd36de373bb907a82b4e3ea46673b3e17035b353ea"
    },
    "handedness": {
     "expect_sign": 1,
@@ -4586,7 +4586,7 @@
    },
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_market_industrial_r1.json",
-    "sha256": "36fa716f615233c0b4fc082cbcf68f84bd11de3251a3213a633c3aca04f2b836"
+    "sha256": "09c673da37a27509c066d199fd5916fde3d87d147f85e33d8c0e6f6fc4d710f2"
    },
    "handedness": {
     "expect_sign": 1,
@@ -4798,7 +4798,7 @@
    ],
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_market_industrial_con_r1.json",
-    "sha256": "6518d0dfb57ba24d237f68257c8a21ed2e54e32767ec5751f369d6aeac2cfed6"
+    "sha256": "675bbf152c6783fead2f593ebb4138ee776f9e849496ec8364d49da3255e7f56"
    },
    "handedness": {
     "expect_sign": 1,
