@@ -900,6 +900,60 @@
      "sha256": "7a78a22c0e5a10ee325f1087579c250ee49a8abfa05ec465e6393d4c1861657a"
     }
    }
+  },
+  {
+   "id": "civic_industrial_mata",
+   "status": "current",
+   "record": "Industrial Consulate and Market: the one main page both share (walls, windows, painted eaves, stone, timber). Installed 26 December 2026. Game observation pending.",
+   "page": [
+    2048,
+    2048
+   ],
+   "channels": {
+    "BaseColor": {
+     "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_BaseColor",
+     "sha256": "ccab3d8d95d0747612648ee16e69c7021ced005aeae0051f05fc4c25327c2caa"
+    },
+    "Normals": {
+     "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Normals",
+     "sha256": "69512d8145aeaa246cd5e791f763eaf3ad2053c455f7a31ae5182855c8d9da96"
+    },
+    "Masks": {
+     "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Masks",
+     "sha256": "a3801f180d3bea748c457d6c8a43f76945e5489dfeb71464bae323039264426c"
+    },
+    "Details": {
+     "path": "buildings/korean_shared/textures/korean_shared_civic_industrial_Details",
+     "sha256": "e54f6872145341c7bd57fe568ef7eee08741846004a665f0836c0bbcfb121405"
+    }
+   }
+  },
+  {
+   "id": "market_industrial_matb",
+   "status": "current",
+   "record": "Industrial Market: its own cut-out page (stall goods, lantern line, awning). Installed 26 December 2026. Game observation pending.",
+   "page": [
+    1024,
+    1024
+   ],
+   "channels": {
+    "BaseColor": {
+     "path": "buildings/korean_market_industrial/textures/korean_market_industrial_matb_BaseColor",
+     "sha256": "1c858dd0d999777d84d5f948458eb27a800b2a3b8cd9295c9c4d30c14db2a117"
+    },
+    "Normals": {
+     "path": "buildings/korean_market_industrial/textures/korean_market_industrial_matb_Normals",
+     "sha256": "39b8afd68defea86837336d58abe256a40257ba28e0ca7b3ecb43d682af4f751"
+    },
+    "Masks": {
+     "path": "buildings/korean_market_industrial/textures/korean_market_industrial_matb_Masks",
+     "sha256": "875f477c2eac330616ca7c00af79aaeb1ad820ca7bd6965f969b158185090543"
+    },
+    "Details": {
+     "path": "buildings/korean_market_industrial/textures/korean_market_industrial_matb_Details",
+     "sha256": "b89bb87cd451707c8fc1fa0187e6434b54f0230f066c10590084e29ea9590ea2"
+    }
+   }
   }
  ]
 }

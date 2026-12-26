@@ -27,6 +27,18 @@ destination-game rendering and destruction playback remain to be tested.
 Both upgrade branches are generated into AoP's hosted castle animfile by
 `python tools/korean_visuals.py --write-aop`; keep the two repositories updated together.
 
+Buildings that evolve (26 December 2026): Town Center, Consulate and Market take their Industrial look with the
+Industrial Age, the castle with its own upgrades. How it works:
+
+1. A building stays one unit with one animfile; the look switches inside that file.
+2. The original Asian market and consulate switch by age techs (`colonialize`, `industrialize`), the castle by
+   `ypFrontierCastle` / `ypFortifiedCastle`. The last look whose tech is active wins.
+3. The Korean looks form their own branch, `zpKoreanVisuals`, which only Korean players have.
+4. Every look brings its own building site, finished building and destruction.
+5. The branch is generated from `BUILDINGS` and `UPGRADES` in `tools/korean_visuals.py`; never edit it by hand.
+
+Every look also has its own separate test bench: `AGENTS.md` rule 7, checked by `tests/test_korean_test_beds.py`.
+
 Every Korean record, asset, tool and test lives here and is edited here. There is no second copy and no export
 from another repository (owner, 2026-10-08: "One source of truth"). AoP stays free of Korean civ records; its
 guard test is `scripts/tools/tests/test_no_korean_civ_in_aop.py` in AoP.

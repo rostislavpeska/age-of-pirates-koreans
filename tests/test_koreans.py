@@ -76,7 +76,8 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(207)]         # 600203-600206: consulate United States, China Allies
+    assert ids == [str(600000 + i) for i in range(211)]         # 600207-600210: Industrial Consulate and Market benches
+                                                                # 600203-600206: consulate United States, China Allies
                                                                 # 600201-600202: Industrial TC bench
                                                                 # 600162-600200: Panokseon, Sahuseon, the upgrade, 28 ship names
                                                                 # 600136-600161: Turtle Ship, its two upgrades, 16 ship names
@@ -586,7 +587,7 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
         assert path not in files and not (K / path).exists(), path
     assert build.hosted_problems() == [], 'run python tools/korean_visuals.py --write-aop'
     hosted = korean_visuals.aop_hosted()
-    for path, last, prefix in ((castle, 'ypfortifiedcastle', 'korean_castle_industrial'), (consulate, 'none', 'korean_consulate')):
+    for path, last, prefix in ((castle, 'ypfortifiedcastle', 'korean_castle_industrial'), (consulate, 'industrialize', 'korean_consulate_industrial')):
         want, have, _ = hosted[path]
         assert want == have, path
         root = ET.fromstring(have.decode('utf-8'))
@@ -594,7 +595,7 @@ def test_generated_files_are_current_and_buildings_switch_at_the_first_upgrade()
         branch = tech.find('zpkoreanvisuals/logic')
         assert [c.tag for c in tech][-1] == 'zpkoreanvisuals', path
         kids = [c.tag for c in branch]
-        assert kids == (['none', 'ypfrontiercastle', 'ypfortifiedcastle'] if path == castle else ['none']), (path, kids)
+        assert kids == (['none', 'ypfrontiercastle', 'ypfortifiedcastle'] if path == castle else ['none', 'industrialize']), (path, kids)
         refs = [r.get('ref') for r in branch.find(last).iter('submodelref')]
         assert refs and refs[-1] == prefix + '_built' and all(r.startswith(prefix) for r in refs), (path, refs)
     langs = [d for d in os.listdir(K / 'data/strings') if (K / 'data/strings' / d).is_dir()]

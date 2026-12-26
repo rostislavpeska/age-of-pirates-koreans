@@ -5,6 +5,10 @@ everything still missing for a fully playable, fully Korean civilization, most i
 
 ## Done
 
+**Industrial Consulate and Market, 26 December 2026:** both evolve with the Industrial Age and have their own benches
+(22035, 22036), with intact, damaged (Havok) and construction models. Checked on the exported files, not yet in the
+game. Open points: the two briefs in `docs/model-briefs/`.
+
 **Castle checkpoint, 12 October 2026:** the historical castle paragraph below
 describes the first installation. It is superseded by Colonial r15 textures and
 Industrial r16 runtime: the first upgrade is Colonial, the second Industrial.

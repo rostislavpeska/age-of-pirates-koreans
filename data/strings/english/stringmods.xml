@@ -211,6 +211,10 @@
       <string _locid="600204">Bonus: +10% Hitpoints and Damage\n\nTrains: Regulars, US Cavalry, Volley Guns\n\nShipments: Regulars, US Cavalry, Volley Guns, Dispatch Vessel</string>
       <string _locid="600205">Chinese Allies</string>
       <string _locid="600206">Bonus: +5% Gather Rate\n\nTrains: Chu Ko Nu, Iron Flails, Flamethrowers\n\nShipments: Rice Paddies, Castles, Flying Crows, Terraced Paddies</string>
+      <string _locid="600207">Korean Industrial Consulate (test)</string>
+      <string _locid="600208">zzTEST Korean Industrial Consulate (construction and destruction bench)</string>
+      <string _locid="600209">Korean Industrial Market (test)</string>
+      <string _locid="600210">zzTEST Korean Industrial Market (construction and destruction bench)</string>
     </language>
   </stringtable>
 </stringmods>

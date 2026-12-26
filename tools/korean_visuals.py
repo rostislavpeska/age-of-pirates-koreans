@@ -108,6 +108,15 @@ UPGRADES = {
     'art/buildings/town_center/town_center.xml': [
         ('industrialize', 'art/buildings/korean_tc_industrial_preview/korean_tc_industrial_preview.xml', False),
     ],
+    # Owner 2026-12-26: the Industrial consulate and market. The vanilla Asian market and consulate change their look with the
+    # age techs, so the Korean ones do too: the Korean Colonial model until Industrialize, this model from it on. Each tier
+    # brings its own construction, damaged and finished states (AGENTS.md rule 7: real building + separate bench).
+    'art/buildings/asian_civs/trade_market/trade_market.xml': [
+        ('industrialize', 'art/buildings/korean_market_industrial/korean_market_industrial.xml', False),
+    ],
+    'art/buildings/asian_civs/consulate/consulate.xml': [
+        ('industrialize', 'art/buildings/korean_consulate_industrial/korean_consulate_industrial.xml', False),
+    ],
 }
 
 

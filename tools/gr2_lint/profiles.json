@@ -3937,6 +3937,507 @@
    },
    "_scale_doc": "25 Oct 2026: uniform scale x1.0463 (owner, as above). UV contract r2 = the frozen R45 r11 payload with every position x1.0463 (float32 path of r1), UVs and materials unchanged; r1 (f3f267b84118) kept as history. BONE_HITPOINTBAR moved to the finished model's point (aoe3de-building-states s.4).",
    "_move_doc": "25 Oct 2026: x1.02 + the same move (owner, as above); contract r3 from the frozen payload; r2 (86bc1ab43b62) kept."
+  },
+  "korean_consulate_industrial": {
+   "model": "korean_consulate_industrial",
+   "names": [
+    "Industrial consulate",
+    "Korean Industrial consulate"
+   ],
+   "_doc": "Industrial consulate: intact, damaged and HKT on the Colonial consulate's donor graph; roofs, masonry and ridge on the Industrial castle's pages, jade beasts on the shared guardian page, player colour on the Industrial civic page.",
+   "files": {
+    "intact": "korean_consulate_industrial.gr2",
+    "damaged": "korean_consulate_industrial_damaged.gr2",
+    "hkt": "korean_consulate_industrial_damaged.hkt",
+    "intact_material": "korean_consulate_industrial.material",
+    "damaged_material": "korean_consulate_industrial_damaged.material",
+    "animfile": "korean_consulate_industrial.xml"
+   },
+   "texture_budget": {
+    "class": "small",
+    "confirmed_by": null,
+    "models": [
+     "korean_consulate_industrial"
+    ],
+    "_doc": "own page: the Industrial civic page (2048), one file for consulate and market; every other page is an installed Korean page, pinned.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Jade guardians r43"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_BaseColor.ddt",
+        "sha256": "89725ada2d4bd30bb406b7672971f910c30bcb921ea01ad51eccc38bc1c2e11b",
+        "width": 512,
+        "height": 512
+       },
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_Normals.ddt",
+        "sha256": "76555988afd6916b271709285ee5dfe883207ea5adb221693c481fda1a85060c",
+        "width": 512,
+        "height": 512
+       },
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_Masks.ddt",
+        "sha256": "ff1cb145842fa2301ec085c431c303084bad0333c1242bcfd56971a61ad52fac",
+        "width": 512,
+        "height": 512
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "bone_flag_civ",
+    "BONE_HITPOINTBAR",
+    "japan_consulate_age2",
+    "japan_consulate_age1_M0",
+    "japan_consulate_age1_M1",
+    "japan_consulate_age1"
+   ],
+   "rest_contract": {
+    "bounds_tolerance_m": 0.002,
+    "ground_supports": []
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_consulate_industrial_r1.json",
+    "sha256": "822ed0cc75148d3f6f32c7f844550d656977bb708efe862f198f137edce9272c"
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.6,
+    "name_board": null,
+    "_doc": "area share of UV charts with handedness +1 (the TC/House rule)"
+   }
+  },
+  "korean_consulate_industrial_con": {
+   "model": "korean_consulate_industrial",
+   "names": [
+    "Industrial consulate",
+    "Korean Industrial consulate"
+   ],
+   "_doc": "Industrial consulate, last construction stage: the new model's foundation, walls and yard under the Colonial fresh-timber roof frame on r65.",
+   "files": {
+    "intact": "korean_consulate_industrial_con.gr2",
+    "intact_material": "korean_consulate_industrial_con.material",
+    "animfile": "korean_consulate_industrial.xml"
+   },
+   "texture_budget": {
+    "class": "small",
+    "confirmed_by": null,
+    "models": [
+     "korean_consulate_industrial"
+    ],
+    "_doc": "own page: the Industrial civic page (2048), one file for consulate and market; every other page is an installed Korean page, pinned.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared matc r65"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "bone_con_none",
+    "BONE_HITPOINTBAR",
+    "japan_consulate_age2",
+    "japan_consulate_age1_M0",
+    "japan_consulate_age1_M1",
+    "japan_consulate_age1"
+   ],
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_consulate_industrial_con_r1.json",
+    "sha256": "09c54c1aeb040e941946804197b52613e14f77c04ab41fadedafe93ba6d00019"
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.6,
+    "name_board": null,
+    "_doc": "area share of UV charts with handedness +1 (the TC/House rule)"
+   }
+  },
+  "korean_market_industrial": {
+   "model": "korean_market_industrial",
+   "names": [
+    "Industrial market",
+    "Korean Industrial market"
+   ],
+   "_doc": "Industrial market: intact, damaged and HKT on the Colonial market's donor graph; roofs, masonry and ridge on the Industrial castle's pages, jade beasts on the shared guardian page, player colour on the Industrial civic page.",
+   "files": {
+    "intact": "korean_market_industrial.gr2",
+    "damaged": "korean_market_industrial_damaged.gr2",
+    "hkt": "korean_market_industrial_damaged.hkt",
+    "intact_material": "korean_market_industrial.material",
+    "damaged_material": "korean_market_industrial_damaged.material",
+    "animfile": "korean_market_industrial.xml"
+   },
+   "texture_budget": {
+    "class": "medium",
+    "confirmed_by": null,
+    "models": [
+     "korean_market_industrial"
+    ],
+    "_doc": "own page: the Industrial civic page (2048), one file for consulate and market + the stall cutout page (1024); every other page is an installed Korean page, pinned.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Jade guardians r43"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_BaseColor.ddt",
+        "sha256": "89725ada2d4bd30bb406b7672971f910c30bcb921ea01ad51eccc38bc1c2e11b",
+        "width": 512,
+        "height": 512
+       },
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_Normals.ddt",
+        "sha256": "76555988afd6916b271709285ee5dfe883207ea5adb221693c481fda1a85060c",
+        "width": 512,
+        "height": 512
+       },
+       {
+        "path": "buildings/korean_shared/textures/jade_guardians_r43_Masks.ddt",
+        "sha256": "ff1cb145842fa2301ec085c431c303084bad0333c1242bcfd56971a61ad52fac",
+        "width": 512,
+        "height": 512
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6.2"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_2_BaseColor.ddt",
+        "sha256": "db92d6f3fd321745618108f305ab047d795ced0a5453108e0cd6bc04b7c2ffe1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_2_Normals.ddt",
+        "sha256": "89df41eb1b6640fa054588dbd2e60b2ab9c3b676c5c987f1836e4de5d765c014",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_2_Masks.ddt",
+        "sha256": "c4cc66ba7e9cf39adcb64a71b97774ae6f940208de7c9d302524a693452be3e0",
+        "width": 2048,
+        "height": 2048
+       }
+      ]
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "japan_market_age02",
+    "BONE_HITPOINTBAR",
+    "bone_flag_civ",
+    "japan_market_age2_M0",
+    "japan_market_age2_M1",
+    "japan_market_age2_M2",
+    "japan_market_age2"
+   ],
+   "rest_contract": {
+    "bounds_tolerance_m": 0.002,
+    "ground_supports": []
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_market_industrial_r1.json",
+    "sha256": "36fa716f615233c0b4fc082cbcf68f84bd11de3251a3213a633c3aca04f2b836"
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.55,
+    "name_board": null,
+    "_doc": "Measured 0.590: the approved model reuses the timber, wall and window charts mirrored (41 % of the area); no lettering on them. A mirrored export of this file would read 0.410, so 0.55 still catches it."
+   }
+  },
+  "korean_market_industrial_con": {
+   "model": "korean_market_industrial",
+   "names": [
+    "Industrial market",
+    "Korean Industrial market"
+   ],
+   "_doc": "Industrial market, last construction stage: the new model's foundation, walls and yard under the Colonial fresh-timber roof frame on r65.",
+   "files": {
+    "intact": "korean_market_industrial_con.gr2",
+    "intact_material": "korean_market_industrial_con.material",
+    "animfile": "korean_market_industrial.xml"
+   },
+   "texture_budget": {
+    "class": "medium",
+    "confirmed_by": null,
+    "models": [
+     "korean_market_industrial"
+    ],
+    "_doc": "own page: the Industrial civic page (2048), one file for consulate and market + the stall cutout page (1024); every other page is an installed Korean page, pinned.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean shared matc r65"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "japan_market_age02_construction",
+    "BONE_HITPOINTBAR",
+    "japan_market_age2_con_stage3",
+    "japan_market_age2_con_stage3_M0"
+   ],
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_market_industrial_con_r1.json",
+    "sha256": "6518d0dfb57ba24d237f68257c8a21ed2e54e32767ec5751f369d6aeac2cfed6"
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.6,
+    "name_board": null,
+    "_doc": "area share of UV charts with handedness +1 (the TC/House rule)"
+   }
   }
  }
 }

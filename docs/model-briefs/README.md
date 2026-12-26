@@ -30,4 +30,6 @@ The port must report PASS with position and UV error 0. Then record its path, sh
 | Monastery | [korean_monastery.md](korean_monastery.md) | installed and committed (bacae7f) |
 | Barracks | [korean_barracks.md](korean_barracks.md) | installed and committed 18 Oct, game test pending |
 | Stable | [korean_stable.md](korean_stable.md) | installed and committed 18 Oct, game test pending |
+| Industrial Consulate | [korean_consulate_industrial.md](korean_consulate_industrial.md) | installed 26 December, game test pending |
+| Industrial Market | [korean_market_industrial.md](korean_market_industrial.md) | installed 26 December, game test pending |
 | Houses A/B/C, Dock, Market, Rice Paddy, TC | missing | to write (INC-437) |

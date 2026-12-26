@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean market industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "matb": {
+    "corners": 168,
+    "position_f32_sha256": "303d7e9adb683319e864db4728fcf62c349d32077ffa3c5b7212bbc1278878a8",
+    "raw_uv_f16_sha256": "f9777d1611a1add5b6c918fe54fc25290c2e2c668d67d8c546597b4ff1498e0f"
+   },
+   "mata": {
+    "corners": 2874,
+    "position_f32_sha256": "62079d48d5d19cd7971ae04321a28ddea95701b4ae58a53df716674a500ca2b5",
+    "raw_uv_f16_sha256": "029fc7071332a29e1d391120394687c0f86f514069370313dd16a8431f27b6e4"
+   },
+   "matg": {
+    "corners": 35952,
+    "position_f32_sha256": "eea2fc66d4214d8b7d3b7816e1f61aaa62ede89b51741bd7dc7ae895ac4d2b97",
+    "raw_uv_f16_sha256": "0d37b7ab5c04f0c065a23d734bec1f32c9a6b6c505e3214a8bd3206f79acc66f"
+   }
+  },
+  "damaged": {}
+ }
+}

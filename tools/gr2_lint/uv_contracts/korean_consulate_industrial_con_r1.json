@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean consulate industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "mata": {
+    "corners": 3912,
+    "position_f32_sha256": "f60bd94948c6c7989ed812ad6f7bd7d33d83c7c1f57257484742c5829b195319",
+    "raw_uv_f16_sha256": "06a70b8b77779b006b0c78ccc083bab18f18c710846772f085c1e7b6cfd0fcd9"
+   },
+   "matc": {
+    "corners": 1008,
+    "position_f32_sha256": "bb005debf8a53b9500b879592055cc41ab151690865feb74fb2dd0e58015e5c1",
+    "raw_uv_f16_sha256": "4204e66074fbfef2d5f002f4dcd96ee9c3ceca51a6b55247eaf00be1dc659f11"
+   },
+   "matd": {
+    "corners": 2310,
+    "position_f32_sha256": "0c986ae3c6f63565e6cfcfef5b4a9d6673fc8bea955121a39ca7664d2b1c505d",
+    "raw_uv_f16_sha256": "85bd967c7c132d5151ee6b72bf40e259f451f49d86d7f3fd0d8af69b4b327d9a"
+   },
+   "matg": {
+    "corners": 17043,
+    "position_f32_sha256": "0af722d24243795625d7578f29757acce06fe083bfc2f96998ea4b2b21a98694",
+    "raw_uv_f16_sha256": "a70a1a520792dd6971dc08f4ca477cb705363e1a921d05a61a5ccefdf8f0be90"
+   }
+  },
+  "damaged": {}
+ }
+}
