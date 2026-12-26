@@ -1042,7 +1042,7 @@ def _rider_animfile(path):
 
 
 def test_pyeongon_fortress_look_is_the_own_rider():
-    """Owner 2026-12-26: "replace the unit fortress age design". The first look, both LowPoly slots, is our Korean rider;
+    """Owner 2026-12-26, reworded: our own rider replaces the Fortress look. The first look, both LowPoly slots, is our Korean rider;
     the Honored look stays the vanilla clone. The flail is part of the rider, so the whip attachment is never attached."""
     import struct
     import korean_cavalry as kc

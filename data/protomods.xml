@@ -3737,7 +3737,7 @@
   <tactics>barracks.tactics</tactics>
     <flag>StartEnabled</flag>
   </unit>
-  <!-- zzTESTPyeongonRider (22060, owner 2026-12-26: "create new unit with no upgrade stages as test bench for the anim"): zpKoreanIronFlail's
+  <!-- zzTESTPyeongonRider (22060, owner 2026-12-26, reworded: a separate unit without upgrades to test the animations): zpKoreanIronFlail's
        values and the same models and clips through art/zbench_korean_rider (tools/korean_cavalry.py), always the Fortress look.
        Only allowedage 0, buildlimit and StartEnabled differ. Placed in the editor or trained at zzTESTKoreanStable. -->
   <unit id="22060" name="zzTESTPyeongonRider">
