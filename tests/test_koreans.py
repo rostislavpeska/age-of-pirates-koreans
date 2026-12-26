@@ -73,7 +73,8 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(201)]         # 600162-600200: Panokseon, Sahuseon, the upgrade, 28 ship names
+    assert ids == [str(600000 + i) for i in (*range(201), 260, 261)]   # 600260-600261: zzTEST Pyeongon Rider
+                                                                # 600162-600200: Panokseon, Sahuseon, the upgrade, 28 ship names
                                                                 # 600136-600161: Turtle Ship, its two upgrades, 16 ship names
                                                                 # 600132-600135: HC lantern cosmetics (Building Lanterns, Cheongsachorong)
                                                                 # 600126-600131: consulate Japanese Allies, Osaka Ronin
@@ -963,6 +964,80 @@ def test_cavalry_is_its_vanilla_unit_with_its_own_files(unit):
         assert own == blobs[src.lower() + '.gr2'], dest
         mat = (K / 'art/units' / folder / (dest + '.material')).read_text(encoding='utf-8')
         assert '<materialdef name="' in mat and 'asians' in mat and folder not in mat, dest
+
+
+def _rider_animfile(path):
+    return (K / 'art' / path).read_text(encoding='utf-8')
+
+
+def test_pyeongon_fortress_look_is_the_own_rider():
+    """Owner 2026-12-26: "replace the unit fortress age design". The first look, both LowPoly slots, is our Korean rider;
+    the Honored look stays the vanilla clone. The flail is part of the rider, so the whip attachment is never attached."""
+    import struct
+    import korean_cavalry as kc
+    text = _rider_animfile('units/korean_iron_flail/korean_iron_flail_rider.xml')
+    logic = ET.fromstring(text).find("component/logic[@type='Tech']")
+    files = {look.tag: [f.text for f in look.iter('file')] for look in logic}
+    base = 'units' + BS + 'korean_iron_flail' + BS
+    assert files == {'none': [base + kc.OWN_RIDER] * 2,
+                     'zphonoredkoreanironflail': [base + 'korean_iron_flail_rider_2', base + 'korean_iron_flail_rider_2_lp']}
+    assert 'a="attachment_whip"' not in text
+    folder = K / 'art/units/korean_iron_flail'
+    assert (folder / (kc.OWN_RIDER + '.gr2')).is_file()
+    pages = re.findall(r'override="([^"]+)"', (folder / (kc.OWN_RIDER + '.material')).read_text(encoding='utf-8'))
+    assert len(pages) == 3
+    for page in pages:
+        head = (K / 'art' / (page.replace(BS, '/') + '.ddt')).read_bytes()[:16]
+        assert head[:4] == b'RTS3' and struct.unpack('<II', head[8:]) == (1024, 1024), page
+
+
+@needs_aop
+def test_own_rider_sits_on_the_skeleton_the_clips_drive():
+    import korean_cavalry as kc
+    sys.path.insert(0, str(AOP / '.claude/skills/aoe3de-unit-model/scripts'))
+    import unit_gr2
+    own, donor = (unit_gr2.Model(str(K / 'art/units/korean_iron_flail' / (n + '.gr2')))
+                  for n in (kc.OWN_RIDER, 'korean_iron_flail_rider_0'))
+    key = lambda m: [(b['name'], b['parent'], b['world'].tolist()) for b in m.skeleton]
+    assert key(own) == key(donor)
+    assert [m.materials for m in own.meshes] == [['mata']]
+    assert {'bone_handle', 'bone_link1', 'bone_link2', 'bone_link3'} <= set(own.meshes[0].weighted_bones())
+
+
+def test_own_rider_joints_are_matched_by_parent_and_place():
+    """The GLB's joint names may be lost and hand, prop and handle share one point: the parent decides."""
+    import numpy as np
+    import korean_cavalry as kc
+    def bone(parent, *at):
+        world = np.eye(4)
+        world[3, :3] = at
+        return dict(parent=parent, world=world)
+    bones = [bone(-1, 0, 0, 0), bone(0, 0, 0, 0), bone(0, 1, 0, 0), bone(1, 1, 0, 0)]
+    at = np.array([[1, 0, 0], [0, 0, 0], [1, 0, 0], [0, 0, 0]], float)
+    assert kc.match_joints(at, [1, 3, 3, None], bones) == [3, 1, 2, 0]
+    with pytest.raises(AssertionError):
+        kc.match_joints(at + [0, 0.5, 0], [1, 3, 3, None], bones)
+
+
+def test_pyeongon_bench_is_the_unit_without_stages():
+    """zzTESTPyeongonRider: no tech, age or culture choice, the unit's own Fortress models and every one of its clips."""
+    import korean_cavalry as kc
+    units = {u.get('name'): u for u in xml(K / 'data/protomods.xml').findall('unit')}
+    bench, real = units['zzTESTPyeongonRider'], units['zpKoreanIronFlail']
+    own = {'dbid', 'displaynameid', 'editornameid', 'animfile', 'allowedage', 'buildlimit'}
+    values = lambda u: [_canon(c) for c in u if c.tag not in own and c.text != 'StartEnabled']
+    assert values(bench) == values(real) and bench.get('id') == bench.findtext('dbid') == '22060'
+    assert 'StartEnabled' in [f.text for f in bench.findall('flag')]
+    assert 'zzTESTPyeongonRider' in [t.text for t in units['zzTESTKoreanStable'].findall('train')]
+    assert bench.findtext('animfile') == 'zbench_korean_rider' + BS + 'korean_rider_bench_horse.xml'
+    for kind, model in (('horse', 'korean_iron_flail_horse_0'), ('rider', kc.OWN_RIDER)):
+        ours = ET.fromstring(_rider_animfile('zbench_korean_rider/korean_rider_bench_%s.xml' % kind))
+        unit = ET.fromstring(_rider_animfile('units/korean_iron_flail/korean_iron_flail_%s.xml' % kind))
+        assert {l.get('type') for l in ours.iter('logic')} == {'LowPoly'}
+        assert {f.text for f in ours.find('component').iter('file')} == {'units' + BS + 'korean_iron_flail' + BS + model}
+        assert [_canon(a) for a in ours.findall('anim')] == [_canon(a) for a in unit.findall('anim')]
+        if kind == 'horse':
+            assert ours.findtext('attachment/include') == 'zbench_korean_rider' + BS + 'korean_rider_bench_rider.xml'
 
 
 @needs_aop

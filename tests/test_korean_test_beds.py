@@ -27,6 +27,9 @@ def _is_viewer(u):
             and "EmbellishmentClass" in {t.text for t in u.findall("unittype")})
 
 
+# Unit benches stand on their own: placed in the editor or trained, never built by the wagon (tests/test_koreans.py)
+UNIT_BENCHES = {n: BENCHES.pop(n) for n in [n for n, u in BENCHES.items()
+                                            if "UnitClass" in {t.text for t in u.findall("unittype")}]}
 VIEWERS = {n: BENCHES.pop(n) for n in [n for n, u in BENCHES.items() if _is_viewer(u)]}
 
 
@@ -51,6 +54,15 @@ def test_every_test_bed_resolves_and_is_buildable():
         text = anim.read_text(encoding="utf-8", errors="replace")
         for ref in set(re.findall(r"<file>((?:buildings\\korean_|zbench_)[^<]+)</file>", text)):
             assert (ART / (norm(ref) + ".gr2")).is_file(), f"{name}: {ref}.gr2 missing"
+
+
+def test_unit_benches_resolve():
+    assert set(UNIT_BENCHES) == {"zzTESTPyeongonRider"}
+    for name, u in UNIT_BENCHES.items():
+        text = (ART / norm(u.findtext("animfile"))).read_text(encoding="utf-8")
+        text += "".join((ART / norm(i)).read_text(encoding="utf-8") for i in re.findall(r"<include>(zbench_[^<]+)</include>", text))
+        models = set(re.findall(r"<file>(units\\korean_[^<]+)</file>", text))
+        assert len(models) == 2 and all((ART / (norm(m) + ".gr2")).is_file() for m in models), (name, models)
 
 
 def test_home_city_viewers_resolve():

@@ -5,7 +5,8 @@ Geomsabok (zpKoreanLancer, 22023) is the Naginata Rider on the Yabusame horse: t
 concept's armored hand cavalry, here with a woldo.
 Gungdo Cavalry (zpKoreanHorseArcher, 22024) is the Yabusame on the Naginata horse: WoL's horse archer.
 Pyeongon Cavalry (zpKoreanIronFlail, 22025) is the Chinese Iron Flail rider on the Yabusame horse.
-Pyeongon (편곤) is the Joseon cavalry flail. The rider mesh is the vanilla one. A Korean rider is not modeled (technical debt).
+Pyeongon (편곤) is the Joseon cavalry flail. Its Fortress Age look (before the Honored upgrade) is our own Korean
+rider, flail included (OWN_RIDER below, owner 2026-12-26); the Honored look is still the vanilla rider.
 
 Each unit has its own GR2 clones and its own animfiles. Geometry, UVs and vertex data are the
 vanilla bytes. Every texture path in the materials is still the vanilla archive path, so a later
@@ -22,10 +23,16 @@ The Naginata horse GR2 is oodle-compressed. The game reads it. The repo's GR2 to
 
     python tools/korean_cavalry.py     # write the GR2 clones and the proto / tech / string records
                                        # animfiles and materials are written by tools/build.py
+    python tools/korean_cavalry.py --rider MODEL.glb [--work DIR]
+                                       # (re)install the Korean flail rider from a skinned GLB: GR2 and textures.
+                                       # Repeatable: a repaired GLB goes in with the same command, then tools/build.py
 """
 import copy
+import io
+import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -83,6 +90,16 @@ FLAIL_HORSE = {
     'korean_iron_flail_horse_0': 'yabusameHorse_0',
     'korean_iron_flail_horse_1': 'yabusameHorse_2',
 }
+
+# The Fortress Age rider of the Pyeongon Cavalry: our own model, body and flail in one mesh, on the skeleton of
+# iron_rider_0 (byte for byte), so the clips this unit plays drive it. Both LowPoly slots show the full model.
+# Way back to the vanilla rider: delete the own_rider line of korean_iron_flail, run tools/build.py. Its clones stay.
+OWN_RIDER = 'korean_iron_flail_rider_fortress'
+OWN_RIDER_DONOR = 'Art/units/asians/chinese/iron_flail/iron_rider_0.gr2'
+OWN_RIDER_MAPS = ('BaseColor', 'Normals', 'Masks')
+OWN_RIDER_DEF = 'default'
+# zzTESTPyeongonRider: the same models without the Tech choice, always the Fortress look (aoe3de-model-test-unit)
+BENCH_DIR = 'art/zbench_korean_rider/'
 
 UNITS = {
     'korean_lancer': dict(
@@ -217,6 +234,7 @@ UNITS = {
         extras=(('Art/units/asians/chinese/iron_flail/iron_flail_whip.xml.XMB',
                  'art/units/korean_iron_flail/korean_iron_flail_whip.xml'),),
         vanilla_anims=FLAIL_ANIMS,
+        own_rider=('korean_iron_flail_rider_0', OWN_RIDER),
     ),
 }
 
@@ -317,7 +335,34 @@ def _rewrite(unit):
             r'(<lowpoly>\s*<assetreference type="GrannyModel">\s*<file>units\\korean_lancer\\korean_lancer_horse_)([02])(</file>)',
             r'\1\2_lp\3', texts['horse'])
         assert n == 3, n
+    if unit.get('own_rider'):
+        old, new = unit['own_rider']
+        texts['rider'], n = re.subn(r'(<file>units\\korean_iron_flail\\)%s(?:_lp)?</file>' % old,
+                                    lambda m: m.group(1) + new + '</file>', texts['rider'])
+        assert n == 2, n                                     # the normal and the lowpoly slot of the first look
     return texts
+
+
+def bench_animfiles(texts, unit):
+    """Horse and rider animfiles of zzTESTPyeongonRider: the production text, the Tech choice replaced by its first
+    look. Same models, same clips, so the bench cannot drift from the unit."""
+    out = {}
+    for kind, text in texts.items():
+        text, n = re.subn(r'<logic type="Tech">\s*<none>\s*(<logic type="LowPoly">.*?</logic>)\s*</none>'
+                          r'\s*<(\w+)>.*?</\2>\s*</logic>', r'\1', text, flags=re.S)
+        assert n == 1 and 'type="Tech"' not in text, kind
+        out[kind] = text
+    old = 'units\\korean_iron_flail\\korean_iron_flail_rider.xml'
+    assert out['horse'].count(old) == 1
+    out['horse'] = out['horse'].replace(old, BENCH_DIR[4:].replace('/', BS) + 'korean_rider_bench_rider.xml')
+    return out
+
+
+def own_rider_material():
+    page = 'units\\korean_iron_flail\\textures\\%s_matA_' % OWN_RIDER
+    rows = ''.join('      <texture name="%s" override="%s%s" />\n' % (m, page, m) for m in OWN_RIDER_MAPS)
+    return ('<material>\n  <submaterial name="mata">\n    <materialdef name="%s" />\n    <parameters>\n%s'
+            '    </parameters>\n  </submaterial>\n</material>\n' % (OWN_RIDER_DEF, rows))
 
 
 def own_paths(unit, text):
@@ -343,8 +388,13 @@ def build():
     """Animfiles and materials. GR2 clones are written by main(); they are vanilla bytes, not derived."""
     out = {}
     for folder, unit in UNITS.items():
-        for kind, text in _rewrite(unit).items():
+        texts = _rewrite(unit)
+        for kind, text in texts.items():
             out['art/units/%s/%s_%s.xml' % (folder, folder, kind)] = text.replace('\n', '\r\n').encode('utf-8')
+        if unit.get('own_rider'):
+            out['art/units/%s/%s.material' % (folder, OWN_RIDER)] = own_rider_material().replace('\n', '\r\n').encode('utf-8')
+            for kind, text in bench_animfiles(texts, unit).items():
+                out[BENCH_DIR + 'korean_rider_bench_%s.xml' % kind] = text.replace('\n', '\r\n').encode('utf-8')
         for src, dest in unit.get('extras', ()):
             out[dest] = vanilla(src).replace('\n', '\r\n').encode('utf-8')
         for dest, folder_src, src in _models(unit):
@@ -368,6 +418,133 @@ def write_models():
             open(path, 'wb').write(data)
             written.append(path)
     return written
+
+
+# ---- the own rider: skinned GLB -> GR2 (audit 2026-12-26-claude-opus-5.6-rider-into-game-01) ------------------------
+def _glb(path):
+    raw = open(path, 'rb').read()
+    assert raw[:4] == b'glTF', path
+    n = struct.unpack('<I', raw[12:16])[0]
+    return json.loads(raw[20:20 + n]), raw[28 + n:]
+
+
+def _accessor(doc, blob, index):
+    import numpy as np
+    a = doc['accessors'][index]
+    view = doc['bufferViews'][a['bufferView']]
+    kind = np.dtype({5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}[a['componentType']])
+    width = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
+    size = kind.itemsize * width
+    step = view.get('byteStride') or size
+    start = view.get('byteOffset', 0) + a.get('byteOffset', 0)
+    rows = np.frombuffer(blob, np.uint8, step * (a['count'] - 1) + size, start)
+    out = np.lib.stride_tricks.as_strided(rows, (a['count'], size), (step, 1)).copy().view(kind).reshape(-1, width)
+    if a.get('normalized') and kind.kind == 'u':
+        out = out / float(np.iinfo(kind).max)
+    return out
+
+
+def match_joints(positions, parents, bones):
+    """donor bone index of every GLB joint, by (parent, rest position): GLB names may be lost, and several donor
+    bones share one point (hand, prop, handle), so neither the name nor the position alone is enough."""
+    import numpy as np
+    found = {}
+    while len(found) < len(positions):
+        before = len(found)
+        for j, p in enumerate(positions):
+            if j in found or (parents[j] is not None and parents[j] not in found):
+                continue
+            up = -1 if parents[j] is None else found[parents[j]]
+            hits = [i for i, b in enumerate(bones) if b['parent'] == up and np.abs(b['world'][3, :3] - p).max() < 1e-3]
+            assert len(hits) == 1, 'joint %d: %d donor bones under %s at %s' % (j, len(hits), up, p)
+            found[j] = hits[0]
+        assert len(found) > before, 'the GLB joints are not one tree'
+    assert sorted(found.values()) == list(range(len(bones))), 'GLB joints and donor bones differ'
+    return [found[j] for j in range(len(positions))]
+
+
+def rider_gxo(glb, donor, out):
+    """Write the GLB's skinned mesh as the GXO that AoP's skinned_gr2.py reads (GXO frame, engine units)."""
+    import numpy as np
+    sys.path[:0] = [os.path.join(korean_visuals.AOP, 'scripts', 'havok'),
+                    os.path.join(korean_visuals.AOP, '.claude', 'skills', 'aoe3de-unit-model', 'scripts')]
+    import rig_table as rt
+    import unit_gr2 as ug
+    doc, blob = _glb(glb)
+    bones = ug.Model(donor).skeleton
+    assert len(doc['skins']) == 1
+    skin = doc['skins'][0]
+    parent = {c: i for i, node in enumerate(doc['nodes']) for c in node.get('children', [])}
+    slot = {node: j for j, node in enumerate(skin['joints'])}
+    rest = np.linalg.inv(_accessor(doc, blob, skin['inverseBindMatrices']).reshape(-1, 4, 4).astype(float))[:, 3, :3]
+    parents = [slot.get(parent.get(node)) for node in skin['joints']]
+    ground = rest[parents.index(None)]                       # the GLB stands on the ground, the donor hangs on its root
+    engine = lambda p: (np.asarray(p, float) - ground) * [-1, 1, 1]
+    bone_of = match_joints(engine(rest), parents, bones)
+    lines = ['mt "mata"']
+    for b in bones:
+        w = ug.to_gxo_matrix(b['world'], units=1.0)
+        lines.append(rt.bone_line(b['name'], b['parent'] + 1, w[:3, :3], w[3, :3]))
+    P, N, T, J, W, F, base = [], [], [], [], [], [], 0
+    for node in (n for n in doc['nodes'] if 'mesh' in n and 'skin' in n):
+        for prim in doc['meshes'][node['mesh']]['primitives']:
+            at = prim['attributes']
+            assert prim.get('mode', 4) == 4 and 'JOINTS_1' not in at, 'triangles with at most 4 bones a corner only'
+            P.append(engine(_accessor(doc, blob, at['POSITION'])))
+            N.append(_accessor(doc, blob, at['NORMAL']) * [-1, 1, 1])
+            T.append(_accessor(doc, blob, at['TEXCOORD_0']).astype(float))
+            J.append(_accessor(doc, blob, at['JOINTS_0']).astype(int))
+            W.append(_accessor(doc, blob, at['WEIGHTS_0']).astype(float))
+            F.append(_accessor(doc, blob, prim['indices']).reshape(-1, 3).astype(int) + base)
+            base += len(P[-1])
+    P, N, T, J, W, F = (np.concatenate(x) for x in (P, N, T, J, W, F))
+    P, N = ug.to_gxo_point(P, units=1.0), ug.to_gxo_point(N, units=1.0)
+    N /= np.linalg.norm(N, axis=1, keepdims=True)
+    T[:, 1] = 1.0 - T[:, 1]                                  # GXO holds Blender's V; the writer turns it back once
+    used = sorted({bone_of[j] for j, w in zip(J.ravel(), W.ravel()) if w > 0})
+    mb = {b: k + 1 for k, b in enumerate(used)}
+    rows = []
+    for i in range(len(P)):
+        weights = rt.limit_weights([(mb[bone_of[j]], w) for j, w in zip(J[i], W[i]) if w > 0], quantize=True)
+        rows.append((P[i], N[i], T[i], weights))
+    lines += rt.mesh_lines(OWN_RIDER + 'Shape', [bones[b]['name'] for b in used], [1], rows, [(1, *f) for f in F.tolist()])
+    open(out, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
+    size = P.max(0) - P.min(0)
+    print('rider %d corners, %d triangles, %d bones, %.3f engine units tall' % (len(P), len(F), len(used), size[2]))
+    return doc, blob
+
+
+def install_rider(glb, work):
+    """GR2 and textures of OWN_RIDER from a skinned GLB. The GR2 replaces the installed one only after every check of
+    skinned_gr2.py passed."""
+    import numpy as np
+    from PIL import Image
+    havok = os.path.join(korean_visuals.AOP, 'scripts', 'havok')
+    subprocess.run([sys.executable, BARTOOL, 'extract', OWN_RIDER_DONOR, '-o', work, '--flat'], check=True, capture_output=True)
+    donor, gxo, gr2 = (os.path.join(work, n) for n in ('iron_rider_0.gr2', OWN_RIDER + '.gxo', OWN_RIDER + '.gr2'))
+    doc, blob = rider_gxo(glb, donor, gxo)
+    subprocess.run([sys.executable, os.path.join(havok, 'skinned_gr2.py'), donor, gxo, gr2, '--overwrite',
+                    '--json', os.path.join(work, 'skinned_gr2.json')], check=True, cwd=korean_visuals.AOP)
+    mats = {p.get('material') for m in doc['meshes'] for p in m['primitives']}
+    assert len(mats) == 1, 'one material only'
+    mat = doc['materials'][mats.pop()]
+    pbr = mat['pbrMetallicRoughness']
+    sources = dict(BaseColor=pbr['baseColorTexture'], Normals=mat['normalTexture'], Masks=pbr['metallicRoughnessTexture'])
+    folder = os.path.join(REPO, 'art', 'units', 'korean_iron_flail')
+    os.makedirs(os.path.join(folder, 'textures'), exist_ok=True)
+    for name, ref in sources.items():
+        view = doc['bufferViews'][doc['images'][doc['textures'][ref['index']]['source']]['bufferView']]
+        start = view.get('byteOffset', 0)
+        img = np.asarray(Image.open(io.BytesIO(blob[start:start + view['byteLength']])).convert('RGB')).copy()
+        if name == 'Normals':
+            img[..., 1] = 255 - img[..., 1]                  # glTF is OpenGL (+Y up), the game's pages are DirectX
+        png = os.path.join(work, name + '.png')
+        Image.fromarray(img).save(png)
+        subprocess.run([sys.executable, os.path.join(havok, 'ddt_dxt1.py'), png,
+                        os.path.join(folder, 'textures', '%s_matA_%s.ddt' % (OWN_RIDER, name))], check=True)
+    data = open(gr2, 'rb').read()
+    open(os.path.join(folder, OWN_RIDER + '.gr2'), 'wb').write(data)
+    print('installed', OWN_RIDER, len(data), 'bytes; now run python tools/build.py')
 
 
 def _strip(el):
@@ -652,6 +829,12 @@ def apply_data():
 
 
 def main():
+    if '--rider' in sys.argv:
+        args = sys.argv[1:]
+        work = args[args.index('--work') + 1] if '--work' in args else tempfile.mkdtemp(prefix='korean_rider_')
+        os.makedirs(work, exist_ok=True)
+        install_rider(args[args.index('--rider') + 1], work)
+        return 0
     written = write_models()
     apply_data()
     for path in written:

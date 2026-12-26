@@ -10,12 +10,12 @@
         <logic type="LowPoly">
           <normal>
             <assetreference type="GrannyModel">
-              <file>units\korean_iron_flail\korean_iron_flail_rider_0</file>
+              <file>units\korean_iron_flail\korean_iron_flail_rider_fortress</file>
             </assetreference>
           </normal>
           <lowpoly>
             <assetreference type="GrannyModel">
-              <file>units\korean_iron_flail\korean_iron_flail_rider_0_lp</file>
+              <file>units\korean_iron_flail\korean_iron_flail_rider_fortress</file>
             </assetreference>
           </lowpoly>
         </logic>
