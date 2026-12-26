@@ -13,6 +13,11 @@ game. Open points: the two briefs in `docs/model-briefs/`.
 damaged (Havok) and construction models. Its yard has no paving of its own: the ground decal of the Colonial barracks
 is the floor. Checked on the exported files, not yet in the game. Open points: `docs/model-briefs/korean_barracks_industrial.md`.
 
+**Industrial Stable, 26 December 2026:** evolves with the Industrial Age and has its own bench (22038), with intact, damaged
+(Havok) and construction models. The ground decal of the Colonial stable is the floor of the yard. The flag pole has its
+Colonial height but stands in the corner of the yard. Checked on the exported files, not yet in the game. Open points:
+`docs/model-briefs/korean_stable_industrial.md`.
+
 **Castle checkpoint, 12 October 2026:** the historical castle paragraph below
 describes the first installation. It is superseded by Colonial r15 textures and
 Industrial r16 runtime: the first upgrade is Colonial, the second Industrial.

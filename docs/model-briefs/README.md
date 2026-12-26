@@ -33,4 +33,5 @@ The port must report PASS with position and UV error 0. Then record its path, sh
 | Industrial Consulate | [korean_consulate_industrial.md](korean_consulate_industrial.md) | installed 26 December, game test pending |
 | Industrial Market | [korean_market_industrial.md](korean_market_industrial.md) | installed 26 December, game test pending |
 | Industrial Barracks | [korean_barracks_industrial.md](korean_barracks_industrial.md) | installed 26 December, game test pending |
+| Industrial Stable | [korean_stable_industrial.md](korean_stable_industrial.md) | installed 26 December, game test pending |
 | Houses A/B/C, Dock, Market, Rice Paddy, TC | missing | to write (INC-437) |

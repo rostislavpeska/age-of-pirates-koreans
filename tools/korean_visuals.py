@@ -122,6 +122,10 @@ UPGRADES = {
     'art/buildings/asian_civs/bansho/bansho.xml': [
         ('industrialize', 'art/buildings/korean_barracks_industrial/korean_barracks_industrial.xml', True),
     ],
+    # Owner 2026-12-26: the Industrial stable, the same way. The vanilla Asian stable changes with the age techs and does not shoot.
+    'art/buildings/asian_civs/stable/stable.xml': [
+        ('industrialize', 'art/buildings/korean_stable_industrial/korean_stable_industrial.xml', False),
+    ],
 }
 
 

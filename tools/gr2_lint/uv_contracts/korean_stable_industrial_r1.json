@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean stable industrial, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "mate": {
+    "corners": 3072,
+    "position_f32_sha256": "fd3bdf547a1a486ff57f9c147072c8f0ab70fe8216eb03c279389bc44dcc04cc",
+    "raw_uv_f16_sha256": "51f0603f649d7d7a2c0d782067450d3d46bb681276b383b4d1073f7271fbf08a"
+   },
+   "mata": {
+    "corners": 8442,
+    "position_f32_sha256": "7e357767844524e88c92616efe5f622a29c2a5414c69cad29bba7488ee746d8a",
+    "raw_uv_f16_sha256": "d1a73b793273f61c8edf60cf94b199a9410d82766e6e10c57f18be401d0685ad"
+   },
+   "matf": {
+    "corners": 4026,
+    "position_f32_sha256": "9ad0f6b81a69bc60d311959f48e426c62cc3dec79091ce9f839a287075b876da",
+    "raw_uv_f16_sha256": "c9824f3b5b4543649eff0872cd8f900505a57a175770289efda6b8664bd1b60b"
+   },
+   "matc": {
+    "corners": 9348,
+    "position_f32_sha256": "33a9843a8a0a3aa9fcb2a4fc40634d3bdff6ea60f37e88c8417d32fb7954cbb3",
+    "raw_uv_f16_sha256": "8fbffc3f3ee7179680bfd17ae14d792b36195ae45fb4b1fab16305e7e766565a"
+   },
+   "matd": {
+    "corners": 7512,
+    "position_f32_sha256": "6a082d62aeaab726cb51057166d61f18e9e1ac62552861504b002f3c3f0edb17",
+    "raw_uv_f16_sha256": "0d5118e8499434f3c15009d4a523945820f4a1097c58f752c679cb7ccaf77190"
+   }
+  },
+  "damaged": {
+   "mata": {
+    "corners": 15165,
+    "position_f32_sha256": "af0a0e3557a6a34946c905e0e3231837a370998309529b75ce381f7a6c43263c",
+    "raw_uv_f16_sha256": "192d168b8246efa6c0bb05eb96270e6ae6a535d4628f0384fd1b15c653f8f9b5"
+   },
+   "matf": {
+    "corners": 4026,
+    "position_f32_sha256": "1093ed261b982d4c9674cf511a192e53e1064aa1d357b3c49d7a52be815791b1",
+    "raw_uv_f16_sha256": "757017816a3fb17425e8b2d81a73202a8a3b4406238bb150a1897245587af837"
+   },
+   "matz": {
+    "corners": 39933,
+    "position_f32_sha256": "58e7fce3d23c50a00f12d3438ded4b6df37fdc875138c02d4909bbd75a618251",
+    "raw_uv_f16_sha256": "41c30fdf5ba0b52662fa7ce28875debea522fb8f951755b00052e5b36d0887b6"
+   },
+   "matc": {
+    "corners": 12960,
+    "position_f32_sha256": "5d0de176d300ce742bc70acd48a49bc17ac5ccb960f827447d26ddfd580ac325",
+    "raw_uv_f16_sha256": "c13913664fac12f410677e280f56c3b0e26a640163bc12e27df0d0d9acae842f"
+   },
+   "matd": {
+    "corners": 9069,
+    "position_f32_sha256": "d8e9f9f99d1d38438d4bba506d62f35e6460e4835b5057ac0308f327d79a16fc",
+    "raw_uv_f16_sha256": "5e6003d8154b0ee59090f5ac911954c807fb3fb137cebefb73da9c472e1b929d"
+   },
+   "mate": {
+    "corners": 3072,
+    "position_f32_sha256": "c18992018a57bde47ac4d7d39127334eece79e1e7feb0fb9e332cb856510b38d",
+    "raw_uv_f16_sha256": "ba964556db6bc80ce8064e8b502cbc9f431fc32269d08ac51e509a03cd87d4dc"
+   }
+  }
+ }
+}
