@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean barracks industrial, approved model of 26 December 2026 (yard without paving)",
+ "expected": {
+  "intact": {
+   "mata": {
+    "corners": 2052,
+    "position_f32_sha256": "85ace3d2542f48efb13faca9de37887b70869930f3aac8d05c45160deef7305f",
+    "raw_uv_f16_sha256": "0bc75efac840398f04ef58ce91127e4473080125cf47178e3927a13a1f21bca3"
+   },
+   "matg": {
+    "corners": 21579,
+    "position_f32_sha256": "eeb0323dc6243869e80f8b5e86c9e732312876169a64e8a7a013ef4f38447624",
+    "raw_uv_f16_sha256": "1d303191016585653d023d06420619f4a6c43f202a547894cc9babfa54b46f8a"
+   }
+  },
+  "damaged": {}
+ }
+}

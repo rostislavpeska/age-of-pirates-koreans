@@ -117,6 +117,11 @@ UPGRADES = {
     'art/buildings/asian_civs/consulate/consulate.xml': [
         ('industrialize', 'art/buildings/korean_consulate_industrial/korean_consulate_industrial.xml', False),
     ],
+    # Owner 2026-12-26: the Industrial barracks, the same way. The vanilla Asian barracks changes with the age techs; it also
+    # shoots, so this tier takes the vanilla attack animations like the Colonial one (True).
+    'art/buildings/asian_civs/bansho/bansho.xml': [
+        ('industrialize', 'art/buildings/korean_barracks_industrial/korean_barracks_industrial.xml', True),
+    ],
 }
 
 

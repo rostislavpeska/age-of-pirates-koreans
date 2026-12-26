@@ -76,7 +76,8 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in range(211)]         # 600207-600210: Industrial Consulate and Market benches
+    assert ids == [str(600000 + i) for i in range(213)]         # 600211-600212: Industrial Barracks bench
+                                                                # 600207-600210: Industrial Consulate and Market benches
                                                                 # 600203-600206: consulate United States, China Allies
                                                                 # 600201-600202: Industrial TC bench
                                                                 # 600162-600200: Panokseon, Sahuseon, the upgrade, 28 ship names

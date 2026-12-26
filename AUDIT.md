@@ -9,6 +9,10 @@ everything still missing for a fully playable, fully Korean civilization, most i
 (22035, 22036), with intact, damaged (Havok) and construction models. Checked on the exported files, not yet in the
 game. Open points: the two briefs in `docs/model-briefs/`.
 
+**Industrial Barracks, 26 December 2026:** evolves with the Industrial Age and has its own bench (22037), with intact,
+damaged (Havok) and construction models. Its yard has no paving of its own: the ground decal of the Colonial barracks
+is the floor. Checked on the exported files, not yet in the game. Open points: `docs/model-briefs/korean_barracks_industrial.md`.
+
 **Castle checkpoint, 12 October 2026:** the historical castle paragraph below
 describes the first installation. It is superseded by Colonial r15 textures and
 Industrial r16 runtime: the first upgrade is Colonial, the second Industrial.
