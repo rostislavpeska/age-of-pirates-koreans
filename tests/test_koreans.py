@@ -536,7 +536,7 @@ def test_korean_house_carries_every_action_aop_adds_to_houses():
 
 @needs_aop
 def test_construction_models_carry_no_flag_bones():
-    # Owner 2026-10-25, game test of the Industrial TC construction: "constructiojn model should have no civ flag bone".
+    # Owner 2026-10-25, reworded, game test of the Industrial TC construction: a construction model has no civ flag bone.
     # A flag bone copied from an intact donor hangs the civ flag in the air above the unbuilt building.
     sys.path.insert(0, str(AOP / 'scripts' / 'havok'))
     from gr2_lint import read_raw

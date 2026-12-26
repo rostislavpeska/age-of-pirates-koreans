@@ -5,7 +5,7 @@
  "models": [
   "korean_tc_industrial_preview"
  ],
- "source_citation": "Codex chat 01a15101-8dcc-7fc0-b449-cc3721f5ee65; request_user_input_async call_5e59f60fa8ca4b9e923b232d086ff68d answer",
+ "source_citation": "Owner, in a work chat, October 2026, as the answer to the question below.",
  "question": "May I use one additional 512×512 ridge texture page for this model? The comparison is ready above; I need this decision because it changes your previously fixed page budget. I’ll continue the independent checks meanwhile.",
  "owner_quote": "Use the extra 512² page",
  "ceiling": [

@@ -3180,7 +3180,7 @@
     "Castle",
     "Industrial castle"
    ],
-   "_doc": "Industrial castle canonical r14, full states: exact intact, new connected p66 frame, donor-bound fracture. 18 Oct 2026 owner: eave-front strips lifted 20 deg outward (\"Love the rift lift\") and the green roof installed (\"Green, install to the game\"): contract r2 = r1 with the lifted strip positions; UVs unchanged. No other geometry change. 23 Oct 2026: R43 alpha-card jade guardians (4 dragons, 8 lions) replace the r14 guardians in intact and damaged; damaged GR2/HKT regenerated for the guardian bodies only, body buffers byte-exact (TC_Export_R46/castle, Castle_Install_R53).",
+   "_doc": "Industrial castle canonical r14, full states: exact intact, new connected p66 frame, donor-bound fracture. 18 Oct 2026, approved: eave-front strips lifted 20 deg outward and the green roof installed: contract r2 = r1 with the lifted strip positions; UVs unchanged. No other geometry change. 23 Oct 2026: R43 alpha-card jade guardians (4 dragons, 8 lions) replace the r14 guardians in intact and damaged; damaged GR2/HKT regenerated for the guardian bodies only, body buffers byte-exact (TC_Export_R46/castle, Castle_Install_R53).",
    "files": {
     "intact": "korean_castle_industrial.gr2",
     "intact_material": "korean_castle_industrial.material",
@@ -3316,7 +3316,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_castle_jade_guardians_owner.json",
-       "sha256": "226074f39a0337e48020b00ee408ece8491ab2f70c7250c388afea30cdc68505",
+       "sha256": "a4197a071717c30388abfc9c2ae008539dc8e829e6a207f10505eef000165ece",
        "owner_quote": "and use Industrial castle with same textures as we have in Blender"
       }
      }
@@ -3344,7 +3344,7 @@
    ],
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_castle_industrial_r4.json",
-    "sha256": "1e3d92b4df748aa8fdee611e90d19737b79a59c5cccb81292a90941ff3e3b928"
+    "sha256": "402241feb6f60d0ea24f65abe76f10f404d9e30044ab38b846ab79facff35274"
    },
    "handedness": {
     "expect_sign": 1,
@@ -3553,7 +3553,7 @@
     "ceiling_authorization": {
      "kind": "recorded_owner_chat",
      "path": "tools/gr2_lint/industrial_tc_ridge512_owner.json",
-     "sha256": "ba6d66cd9c4d8873c55714404e851b0d2a5d5f34dfce2df79c4f2a82d7a168d6",
+     "sha256": "7c6251f67fae66320a1e447348593248fecf150b935d915fd8e975c64d34d1b3",
      "owner_quote": "Use the extra 512² page"
     },
     "shared_mod_dependencies": [
@@ -3564,7 +3564,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_tc_shared_1_owner.json",
-       "sha256": "c5ed5c98312081ad3f06b45e5974bd6778c0e8f6ae8fc3777dd37a5efa619b23",
+       "sha256": "c0572901a4d0ec343134dfa1939129cc745fb95702f63c339873246d1987671b",
        "owner_quote": "and use Industrial castle with same textures as we have in Blender"
       },
       "files": [
@@ -3595,7 +3595,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_tc_shared_2_owner.json",
-       "sha256": "ce61e9206ab73c2a23428adc7c2a0a07c51a686f082be82d5d470ca4ddcd590c",
+       "sha256": "3aa48c2b7677016fc4e78f86eb6232788f2b094ea6e2c592d759dff928b9fe22",
        "owner_quote": "The town center sign needed to come higher - check my Figma and I still mis more props on the intact model"
       },
       "files": [
@@ -3646,7 +3646,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_tc_con_owner.json",
-       "sha256": "c4744a91e953deb2aa9e2a101126752d324d269566bf8d946700bd93c2a33369",
+       "sha256": "f81e4842a1eca707972e7f46693b88d9a67ef6b3d1fc0f57eb94be0b9cd9da57",
        "owner_quote": "Yes, implementat it as is to game"
       }
      },
@@ -3767,9 +3767,9 @@
      -2.19182
     ],
     "hitpointbar_tol_m": 0.01,
-    "_doc": "vanilla China TC convention (the donor): civ flag on the mast axis (vanilla 1.2 cm off), 1.3788 m below the tip, garrison flag 1.106 m below it; hitpoint bar at the fixed vanilla point (China and Japan identical). The pilot flag hung 15.5 cm beside its pole. 23 Oct 2026, owner: \"we should probably also add the HP bar bone, because now it displays pretty randomly\": the donor point floated 6 m above the main wing; the bar now sits on the mast axis 0.6 m above the mast tip.",
-    "_scale_doc": "25 Oct 2026, owner: \"Let's work with the new scale for both mnodels. All bones must match the new dimensions\" -> every part x1.0463 about the origin; the HP bar keeps its offset above the scaled mast tip (was [-2.250999927520752, 14.817, -2.2880020141601562]); the flag bones keep the vanilla drops below the tip (flag_below_tip_m, garrison_below_flag_m unchanged). Thresholds unchanged.",
-    "_move_doc": "25 Oct 2026, owner: \"Or simply resize the buildin g and add 2% more size\" / \"these need to be covered by the building\": every state x1.02 about the origin, then moved raw (0.10, 0, 0.25) = 0.10 m left, 0.25 m forward, so the building covers the decal's wooden foundation; HP bar moved with it (was [-2.35522, 15.47519, -2.39394]).",
+    "_doc": "vanilla China TC convention (the donor): civ flag on the mast axis (vanilla 1.2 cm off), 1.3788 m below the tip, garrison flag 1.106 m below it; hitpoint bar at the fixed vanilla point (China and Japan identical). The pilot flag hung 15.5 cm beside its pole. 23 Oct 2026, the hit point bar gets its own place: the donor point floated 6 m above the main wing; the bar now sits on the mast axis 0.6 m above the mast tip.",
+    "_scale_doc": "25 Oct 2026, the new scale for both models, bones included: every part x1.0463 about the origin; the HP bar keeps its offset above the scaled mast tip (was [-2.250999927520752, 14.817, -2.2880020141601562]); the flag bones keep the vanilla drops below the tip (flag_below_tip_m, garrison_below_flag_m unchanged). Thresholds unchanged.",
+    "_move_doc": "25 Oct 2026, 2 % larger so that the building covers its ground: every state x1.02 about the origin, then moved raw (0.10, 0, 0.25) = 0.10 m left, 0.25 m forward, so the building covers the decal's wooden foundation; HP bar moved with it (was [-2.35522, 15.47519, -2.39394]).",
     "_look_doc": "26 December 2026: new look, same donor graph and scale; mast tip 14.675 m, flag and garrison flag moved down with it, hit point bar unchanged."
    },
    "intact_bones": [
@@ -3778,7 +3778,7 @@
     "BONE_GARRISONFLAG",
     "BONE_HITPOINTBAR"
    ],
-   "_doc": "R51 exact intact-only diagnostic, not construction/destruction or production age promotion. Owner-approved extra ridge512; no density waiver. Engine-driven flag sockets; dynamic clearance to be observed. R58 (23 Oct 2026, owner \"build also the damaged model\"): donor-bound destruction on the China TC age 4 graph (castle fracture port).",
+   "_doc": "R51 exact intact-only diagnostic, not construction/destruction or production age promotion. Owner-approved extra ridge512; no density waiver. Engine-driven flag sockets; dynamic clearance to be observed. R58 (23 Oct 2026, the damaged model added): donor-bound destruction on the China TC age 4 graph (castle fracture port).",
    "damaged": {
     "bbox_tol_m": 0.01,
     "tip_tol_m": 0.005,
@@ -3837,7 +3837,7 @@
     "ceiling_authorization": {
      "kind": "recorded_owner_chat",
      "path": "tools/gr2_lint/industrial_tc_ridge512_owner.json",
-     "sha256": "ba6d66cd9c4d8873c55714404e851b0d2a5d5f34dfce2df79c4f2a82d7a168d6",
+     "sha256": "7c6251f67fae66320a1e447348593248fecf150b935d915fd8e975c64d34d1b3",
      "owner_quote": "Use the extra 512² page"
     },
     "shared_mod_dependencies": [
@@ -3848,7 +3848,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_tc_shared_1_owner.json",
-       "sha256": "c5ed5c98312081ad3f06b45e5974bd6778c0e8f6ae8fc3777dd37a5efa619b23",
+       "sha256": "c0572901a4d0ec343134dfa1939129cc745fb95702f63c339873246d1987671b",
        "owner_quote": "and use Industrial castle with same textures as we have in Blender"
       },
       "files": [
@@ -3879,7 +3879,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_tc_shared_2_owner.json",
-       "sha256": "ce61e9206ab73c2a23428adc7c2a0a07c51a686f082be82d5d470ca4ddcd590c",
+       "sha256": "3aa48c2b7677016fc4e78f86eb6232788f2b094ea6e2c592d759dff928b9fe22",
        "owner_quote": "The town center sign needed to come higher - check my Figma and I still mis more props on the intact model"
       },
       "files": [
@@ -3930,7 +3930,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_tc_con_owner.json",
-       "sha256": "c4744a91e953deb2aa9e2a101126752d324d269566bf8d946700bd93c2a33369",
+       "sha256": "f81e4842a1eca707972e7f46693b88d9a67ef6b3d1fc0f57eb94be0b9cd9da57",
        "owner_quote": "Yes, implementat it as is to game"
       }
      },
@@ -4113,7 +4113,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4150,7 +4150,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4181,7 +4181,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4212,7 +4212,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4243,7 +4243,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      }
@@ -4331,7 +4331,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4368,7 +4368,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4399,7 +4399,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4430,7 +4430,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4461,7 +4461,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_consulate_shared_owner.json",
-       "sha256": "59ffdef95588f5e12bed5f38cf7463bc69f25d6b3756b82ebc886847a53651dd",
+       "sha256": "7fb8ba37b6dfd2ff4efb03e9ef4b6e4cda6a0c034cd4eb14d290dbeba1bbcb4f",
        "owner_quote": "Y s, texture limits ok"
       }
      }
@@ -4548,7 +4548,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4585,7 +4585,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4616,7 +4616,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4647,7 +4647,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4678,7 +4678,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      }
@@ -4767,7 +4767,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4804,7 +4804,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4835,7 +4835,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4866,7 +4866,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      },
@@ -4897,7 +4897,7 @@
       "authorization": {
        "kind": "recorded_owner_chat",
        "path": "tools/gr2_lint/industrial_market_shared_owner.json",
-       "sha256": "fc45c4f9ce5f33bbeaeea28a7d003f46c16f163816f1c4a37b62bc73d48058eb",
+       "sha256": "e8466de084f9d0966c80c21bc3201acca895c1406eba4d00049dc0390e0ad67a",
        "owner_quote": "Y s, texture limits ok"
       }
      }

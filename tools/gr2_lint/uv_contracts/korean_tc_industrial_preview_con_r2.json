@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "convention": "raw_gr2=(author_u,1-author_v)",
- "author_checkpoint": "Industrial TC construction R45 r11 (Astra), frozen payload 75f46a69841376ffa4413f28c286c949af1fb468c17367e068f0d9ee21998f37; uniform scale 1.0463 about the model origin (owner 2026-10-25: \"Let's work with the new scale for both mnodels\"; factor of his reference object CAND r4c intact RT r58_m02_1)",
+ "author_checkpoint": "Industrial TC construction R45 r11 (Astra), frozen payload 75f46a69841376ffa4413f28c286c949af1fb468c17367e068f0d9ee21998f37; uniform scale 1.0463 about the model origin (owner 2026-10-25, reworded: both models use the new scale)",
  "expected": {
   "intact": {
    "matc": {

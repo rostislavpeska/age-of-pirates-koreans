@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "convention": "raw_gr2=(author_u,1-author_v)",
- "author_checkpoint": "r2 body signatures unchanged; r14 guardians (mate) removed; R43 alpha-card jade guardians (4 dragons, 8 lions) from the frozen author payload of castle_r43-alpha-cards-20261023.blend, damaged groups by DAMAGE_PLAN body order (owner 23 Oct 2026: \"Also castle will need update and havek regeneration since geometry is changed\")",
+ "author_checkpoint": "r2 body signatures unchanged; r14 guardians (mate) removed; R43 alpha-card jade guardians (4 dragons, 8 lions) from the frozen author payload of castle_r43-alpha-cards-20261023.blend, damaged groups by DAMAGE_PLAN body order (owner 23 Oct 2026, reworded: the castle and its destruction follow the changed guardians)",
  "author_blend_sha256": "e5c41a48199a5447ab67854cf7d40eb2a1e83680a2c2079d513bf16728ad8fd5",
  "author_payload_sha256": "7378365cd9f49262e8ee61a1f3f0495ead2156f9275a04da0516d71cc688eab0",
  "damage_plan_sha256": "bc3281b857e67905491c8357e31313a63dd6d21807673aae90e15aa7129d8220",

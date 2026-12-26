@@ -268,7 +268,7 @@
       "id": "owner-industrial-civic-limits-2026-12-26",
       "text": "Y s, texture limits ok",
       "question": "I suggest the same limits as their Colonial versions: Consulate, small: one big texture page of its own. Market, medium: one big page, plus at most one page half that size. Both also reuse pages that are already in the game: the castle's roof tiles, the jade beasts, the Korean props and the shared wood page. The approved look should stay the same [...] if you agree with those limits, type: consulate small, market medium, reuse the shared pages",
-      "source": "Owner message typed in the Claude Code coordinator chat, 2026-12-26T01:25:31Z (owner ledger line 1226-012531-10e).",
+      "source": "Owner, in a work chat, 26 December 2026.",
       "models": [
         "korean_consulate_industrial",
         "korean_market_industrial"
