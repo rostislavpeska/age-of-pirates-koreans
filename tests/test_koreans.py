@@ -76,7 +76,8 @@ def test_techs_activate_japan_and_the_visual_marker():
 
 def test_strings_flags_personality_and_sounds():
     ids = re.findall(r'_locid="(\d+)"', (K / 'data/strings/english/stringmods.xml').read_text(encoding='utf-8'))
-    assert ids == [str(600000 + i) for i in (*range(219), 260, 261)]   # 600260-600261: zzTEST Pyeongon Rider
+    assert ids == [str(600000 + i) for i in (*range(225), 260, 261)]   # 600260-600261: zzTEST Pyeongon Rider
+                                                                # 600219-600224: Industrial Hanok A/B/C benches
                                                                 # 600213-600214: Industrial Stable bench
                                                                 # 600215-600216: Industrial Monastery bench
                                                                 # 600217-600218: Industrial Dock bench
@@ -125,15 +126,19 @@ def test_fishing_boats_do_not_build_the_korean_house():
 
 
 def test_korean_house_replaces_the_shrine_as_a_refuge():
-    """Owner decisions 2026-10-08: standard-house values, refuge for 3 villagers or infantry (5 was too strong, 2026-10-09), arrows only while
+    """Owner decisions 2026-12-26: 12 population, limit 17, 120 wood, 1400 hitpoints on 5 x 5 m (before: 10, 20, 100, 1200 on
+    4 x 4 m); no manual upgrades. 2026-10-08: refuge for 3 villagers or infantry (5 was too strong, 2026-10-09), arrows only while
     occupied (Chinese Village tactics) from the Colonial Age, Shrine model as placeholder, every villager builds it
     in the Shrine's slot."""
     units = xml(K / 'data/protomods.xml').findall('unit')
     assert units[0].get('name') == 'zpHouseKorean'
     house = units[0]
     assert all(22000 <= int(u.findtext('dbid')) == int(u.get('id')) < 23000 for u in units)
-    assert (house.findtext('populationcapaddition'), house.findtext('buildlimit'), house.findtext('maxcontained')) == ('10', '20', '3')
-    assert float(house.findtext('maxhitpoints')) == 1200 and float(house.find('cost').text) == 100
+    assert (house.findtext('populationcapaddition'), house.findtext('buildlimit'), house.findtext('maxcontained')) == ('12', '17', '3')
+    assert float(house.findtext('maxhitpoints')) == 1400 and float(house.find('cost').text) == 120
+    assert int(house.findtext('buildlimit')) * 12 >= 200 - 10 and float(house.findtext('obstructionradiusx')) == float(house.findtext('obstructionradiusz')) == 2.5
+    text = {s.get('_locid'): s.text for s in xml(K / 'data/strings/english/stringmods.xml').iter('string')}[house.findtext('rollovertextid')]
+    assert 'by %s.' % house.findtext('populationcapaddition') in text             # the text names the same number
     types = [e.text for e in house.findall('unittype')]
     assert 'AbstractHouse' in types and 'AbstractShrine' not in types
     assert [e.text for e in house.findall('contain')] == ['AbstractVillager', 'AbstractInfantry']
@@ -966,6 +971,7 @@ def test_materials_keep_their_source_materialdef():
         'art/buildings/korean_castle_industrial/korean_castle_industrial.material': castle_guardians,
         'art/buildings/korean_castle_industrial/korean_castle_industrial_damaged.material': castle_guardians,
     }
+    straw_roofs = {f'korean_house_{h}_age0{state}.material' for h in 'abc' for state in ('', '_damaged')}
     found = []
     for p in mats:
         errors, warnings = ms.check_file(str(p), str(K), data)
@@ -982,6 +988,15 @@ def test_materials_keep_their_source_materialdef():
             warnings = [w for w in warnings if not (w.startswith(known) and (
                 w.endswith('but default ignores the alpha (cards draw solid); no vanilla source found')
                 or w.endswith('but default_doublesided ignores the alpha (cards draw solid); no vanilla source found')))]
+        if p.name in straw_roofs:
+            # the bigger straw Hanok (2026-12-26) has no cards: it uses only solid parts of the straw page (lowest alpha 255 in every
+            # 32 x 32 block it touches, all three houses, finished and breaking), so the alpha is ignored on purpose
+            sub = ET.parse(p).getroot().find("submaterial[@name='matc']")
+            solid = sub.find('materialdef').get('name')
+            assert solid == ('default_doublesided' if p.name.endswith('_damaged.material') else 'default')
+            assert sub.find("parameters/texture[@name='BaseColor']").get('override').replace('\\', '/').endswith('korean_house_age0_roofs_BaseColor')
+            known = str(p) + ' [matc]: the BaseColor cuts out '
+            warnings = [w for w in warnings if not (w.startswith(known) and w.endswith('but %s ignores the alpha (cards draw solid); no vanilla source found' % solid))]
         found.extend(errors + warnings)
     assert len(mats) > 20 and found == []
 

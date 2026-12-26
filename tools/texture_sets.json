@@ -324,7 +324,7 @@
   {
    "id": "korean_house_walls",
    "status": "current",
-   "record": "Korean repo research/Colonial_Expansion_17/house_states_r1 (texture-r15d over texture-r14 WALLS: weathering, gable player-colour frieze + image-harness emblem in Details.R placed by game-camera visibility; Normals unchanged); r16-colonial Details: one player-colour stripe on the plaster walls, 2.60-2.78 m (owner \"only the stripe of player color should be enough\"); one page shared by House A/B/C, all stages; r16d BaseColor: the stripe's dark outline (the reviewed Colonial skin) + 2026-10-14 AoE Buildings roof-rollout consulate-plaster-installed-r1 install (INSTALL.json; warm Korean plaster toward the Dock tone, BaseColor; commit 7b6d30e)",
+   "record": "Korean repo research/Colonial_Expansion_17/house_states_r1 (texture-r15d over texture-r14 WALLS: weathering, gable player-colour frieze + image-harness emblem in Details.R placed by game-camera visibility; Normals unchanged); r16-colonial Details: one player-colour stripe on the plaster walls, 2.60-2.78 m (owner \"only the stripe of player color should be enough\"); one page shared by House A/B/C, all stages; r16d BaseColor: the stripe's dark outline (the reviewed Colonial skin) + 2026-10-14 AoE Buildings roof-rollout consulate-plaster-installed-r1 install (INSTALL.json; warm Korean plaster toward the Dock tone, BaseColor; commit 7b6d30e) Not used by any model since 26 December 2026 (the bigger Hanok takes the shared Korean pages); the files stay until the owner agrees to remove them, only then the set becomes retired.",
    "page": [
     2048,
     2048
@@ -352,7 +352,7 @@
   {
    "id": "korean_house_roofs",
    "status": "current",
-   "record": "Korean repo research/Colonial_Expansion_17/house_states_r1 (texture-r15h over texture-r14 ROOFS: translucent moss, textured eave ends, TC-level roll contrast - widened/amplified roof-field normals, crests, course lines, matte roughness; porch-junction valley: narrow valley tiles matching both roofs (subtle, owner r15h), small lime plugs at the cut rolls); one page shared by House A/B/C, all stages + 2026-10-13 AoE Buildings roof-rollout rice-houses-recovery-r2 houses release (houses/source/INSTALL_QA.json; main roofs matched to military relief, cutout contours repaired, BaseColor; commit c611bba) + 2026-10-14 AoE Buildings roof-rollout zen-finish-seven-r1 install (evidence/INSTALL.json; Zen roof normals and roughness, Normals + Masks; commit a3ed928); 2026-10-18 House A paljak roof (Step C, owner \"It's good, install to game\"): House A charts written into its own freed texels + free space, block-patched with AoP ddt_patch.py (B/C texels byte-identical at mip 0, DDT_GATE_r2)",
+   "record": "Korean repo research/Colonial_Expansion_17/house_states_r1 (texture-r15h over texture-r14 ROOFS: translucent moss, textured eave ends, TC-level roll contrast - widened/amplified roof-field normals, crests, course lines, matte roughness; porch-junction valley: narrow valley tiles matching both roofs (subtle, owner r15h), small lime plugs at the cut rolls); one page shared by House A/B/C, all stages + 2026-10-13 AoE Buildings roof-rollout rice-houses-recovery-r2 houses release (houses/source/INSTALL_QA.json; main roofs matched to military relief, cutout contours repaired, BaseColor; commit c611bba) + 2026-10-14 AoE Buildings roof-rollout zen-finish-seven-r1 install (evidence/INSTALL.json; Zen roof normals and roughness, Normals + Masks; commit a3ed928); 2026-10-18 House A paljak roof (Step C, owner \"It's good, install to game\"): House A charts written into its own freed texels + free space, block-patched with AoP ddt_patch.py (B/C texels byte-identical at mip 0, DDT_GATE_r2) Not used by any model since 26 December 2026 (the bigger Hanok takes the shared Korean pages); the files stay until the owner agrees to remove them, only then the set becomes retired.",
    "page": [
     2048,
     2048
@@ -616,7 +616,7 @@
   {
    "id": "korean_house_age0_walls",
    "status": "current",
-   "record": "C:/work/korean-house-skins maps_r9 S_WALLS_* (the Discovery straw Hanok skin, reviewed scene r9h): wooden walls (Gemini planks, Painter weathering), one player-colour board",
+   "record": "C:/work/korean-house-skins maps_r9 S_WALLS_* (the Discovery straw Hanok skin, reviewed scene r9h): wooden walls (Gemini planks, Painter weathering), one player-colour board Not used by any model since 26 December 2026 (the bigger Hanok takes the shared Korean pages); the files stay until the owner agrees to remove them, only then the set becomes retired.",
    "page": [
     2048,
     2048
@@ -743,6 +743,11 @@
      "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details",
      "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef"
     }
+   },
+   "variants": {
+    "hanok_grey": {
+     "BaseColor": "buildings/korean_house/textures/korean_house_mata_BaseColor"
+    }
    }
   },
   {
@@ -770,6 +775,11 @@
     "Details": {
      "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details",
      "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915"
+    }
+   },
+   "variants": {
+    "hanok_grey": {
+     "BaseColor": "buildings/korean_house/textures/korean_house_matb_BaseColor"
     }
    }
   },
@@ -958,7 +968,7 @@
   {
    "id": "civic_industrial_mata",
    "status": "current",
-   "record": "Industrial Consulate, Market, Barracks, Stable, Monastery, Town Center and Dock: the one main page they share (walls, windows, painted eaves, stone, timber). Installed 26 December 2026. Game observation pending.",
+   "record": "Industrial Consulate, Market, Barracks, Stable, Monastery, Town Center, Dock and the Hanok of all ages: the one main page they share (walls, windows, painted eaves, stone, timber). Installed 26 December 2026. Game observation pending.",
    "page": [
     2048,
     2048

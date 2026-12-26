@@ -1,0 +1,56 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean hanok a3, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "mata": {
+    "corners": 4920,
+    "position_f32_sha256": "e36d979049f0477fe0080ee4d70b2ae0f495a6cafed17ca662b3af39e1b02faa",
+    "raw_uv_f16_sha256": "10c0cb41708a9b01a63bce9b5b174152fb5bc108266e87034f61d760cb9dde7e"
+   },
+   "matf": {
+    "corners": 4896,
+    "position_f32_sha256": "fe3a34646bc77be513107d999fc9cfc0c8bbd3bdff73c89ea1a64bafa24d9ee7",
+    "raw_uv_f16_sha256": "80626ad9edf1ecec4ac70915715ab46651b08c6d91c179f90ab13a4a46c197f1"
+   },
+   "matc": {
+    "corners": 7134,
+    "position_f32_sha256": "a3d87989828f92e091a1105c6d95d7ec12b275d280b4d2c4102bae2826135d41",
+    "raw_uv_f16_sha256": "1b9b37dcf73f3c01af997bd0c7684f113ad5a678de0084976ddf04956e24ab86"
+   },
+   "matd": {
+    "corners": 4578,
+    "position_f32_sha256": "9320a0e974883b78d6093dbcb71a55068d27d25a3489d0f0cc0a55ecfc587783",
+    "raw_uv_f16_sha256": "c8deebdc818f4f8539f58cfe193d8f5d1a67963e16abad0fdca319a8cad12ebe"
+   }
+  },
+  "damaged": {
+   "mata": {
+    "corners": 10380,
+    "position_f32_sha256": "371d0b65d987e4905088872d241b232ffe3c71eb4f2da1f1585c7ae8aedf6ce0",
+    "raw_uv_f16_sha256": "81d5ad8a0b73beecb79f8f17a2b5d8fabde168465d5066290806ae793a6f98d3"
+   },
+   "matz": {
+    "corners": 31830,
+    "position_f32_sha256": "8bc38d540b4ac92fabdec90454ed6e98f8650ce80f9ad335f57679637f0d4da1",
+    "raw_uv_f16_sha256": "c0fd9aaefc202fae2208121ba7b418d205327f73b0ebd620df27bd360b419b34"
+   },
+   "matc": {
+    "corners": 11094,
+    "position_f32_sha256": "a245e48b1d76bb592182d71d86720be662ffa8964b98c50dad26fa8579cf4a90",
+    "raw_uv_f16_sha256": "a6692ff42a4e02526056d1fdd28f588b92799e8f1fe90878c3a0d7ca30b91382"
+   },
+   "matd": {
+    "corners": 6768,
+    "position_f32_sha256": "58b0dcf43ff088f0d7f91400921f4de05b8a78f3fc186961edced834e02ff825",
+    "raw_uv_f16_sha256": "3c7a9cabbc10755a4cffa72ff77370e2db5ffbd877f8c82fb8e2e27769903399"
+   },
+   "matf": {
+    "corners": 4896,
+    "position_f32_sha256": "fe3a34646bc77be513107d999fc9cfc0c8bbd3bdff73c89ea1a64bafa24d9ee7",
+    "raw_uv_f16_sha256": "80626ad9edf1ecec4ac70915715ab46651b08c6d91c179f90ab13a4a46c197f1"
+   }
+  }
+ }
+}

@@ -24,7 +24,10 @@ import korean_visuals  # noqa: E402
 PROTO = ET.fromstring((K / "data" / "protomods.xml").read_text(encoding="utf-8"))
 BENCHES = {u.get("name"): u for u in PROTO.iter("unit") if (u.get("name") or "").startswith("zzTEST")}
 WAGON = BENCHES.pop("zzTESTKoreanBuilderWagon")
-HOUSE_BENCHES = ("zzTESTKoreanHouseA", "zzTESTKoreanHouseB", "zzTESTKoreanHouseC")    # zpHouseKorean: one per variant
+# zpHouseKorean: House A, B and C, each in three ages; {bench: (the model it shows, the tech that switches the game building to it)}
+HOUSES = {f"zzTESTKoreanHouse{age}{h}": (model.format(h.lower()), tech) for h in "ABC" for age, model, tech in (
+    ("Age0", "buildings/korean_house/korean_house_{}_age0", "none"), ("", "buildings/korean_house/korean_house_{}", "colonialize"),
+    ("Industrial", "buildings/korean_house_industrial/korean_house_industrial_{}", "industrialize"))}
 # Home City viewers (5c4892c, 2026-10-16): editor-placed embellishments that show the Home City model, its backdrop and
 # the vanilla China water. They are not buildings (no build points), so they are not on the builder wagon; the water
 # loads a vanilla archive animfile.
@@ -77,7 +80,31 @@ def pair_problems(shipped, game, benches):
 
 def test_every_age_version_has_its_game_building_and_its_own_bench():
     assert pair_problems(shipped_versions(), game_tiers(), bench_animfiles()) == []
-    assert all(h in BENCHES for h in HOUSE_BENCHES)
+    assert all(h in BENCHES for h in HOUSES)
+
+
+def _models(node):
+    """the finished, broken and building-site models below a node, without the scaffold and smoke of the game"""
+    return {norm(e.text) for e in node.iter() if e.tag in ("file", "model") and "korean_house" in (e.text or "")}
+
+
+@pytest.mark.parametrize("bench", sorted(HOUSES))
+def test_every_hanok_has_its_age_in_the_game_building_and_its_own_bench(bench):
+    """rule 7 for the house, which switches age AND variant in its own file: (a) the game building shows the model at its tech,
+    (b) the bench shows the same three models and no other; both carry the numbers of the house"""
+    model, tech = HOUSES[bench]
+    three = {model, model + "_con", model + "_damaged"}
+    own = ET.fromstring((ART / norm(BENCHES[bench].findtext("animfile"))).read_text(encoding="utf-8"))
+    assert _models(own) == three and all((ART / (m + ".gr2")).is_file() for m in three)
+    game = ET.fromstring((ART / "buildings/korean_house/korean_house.xml").read_text(encoding="utf-8"))
+    subs = {(s.text or "").strip(): s for s in game.findall("submodel")}
+    tiers = {t.tag: t for logic in game.iter("logic") if logic.get("type") == "Tech" for t in logic}
+    assert list(tiers) == ["none", "colonialize", "industrialize"]
+    shown = set().union(*(_models(subs[r.get("ref")]) for r in tiers[tech].iter("submodelref")))
+    assert three <= shown, (bench, tech, sorted(shown))
+    house = next(u for u in PROTO.iter("unit") if u.get("name") == "zpHouseKorean")
+    for field in ("populationcapaddition", "obstructionradiusx", "obstructionradiusz", "maxhitpoints", "buildpoints", "cost", "deadreplacement"):
+        assert BENCHES[bench].findtext(field) == house.findtext(field), (bench, field)
 
 
 def test_the_pair_rule_notices_either_missing_half():

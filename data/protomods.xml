@@ -2,18 +2,21 @@
   <!-- ==================================================================
        KOREANS (playable civ) - protos 22000-22999, strings 600000+.
 
-       zpHouseKorean: the Korean House (Hanok). Standard-house values (the
-       WoL Korean house pattern) instead of the Japanese Shrine: 100 wood,
-       10 population, 2x2, 1200 hitpoints, limit 20, no animal income.
+       zpHouseKorean: the Korean House (Hanok), a family house a little bigger
+       than a standard one (owner 2026-12-26): 120 wood, 12 population, 5x5 m,
+       1400 hitpoints, limit 17 (16 houses and the Town Center give 202). Same
+       price and about the same hitpoints for one person as before (100 wood,
+       10 population, 4x4 m, 1200 hitpoints, limit 20). No animal income.
        Refuge: holds 3 villagers or infantry and answers the town bell (owner
        2026-10-09: 5 was too strong an early-game buff).
        Its RangedAttack fires only while units are inside and scales with
        their number (the Chinese Village pattern, data/tactics/
        zphousekorean.tactics); zpKoreanHouseArrows switches it on at the
-       Colonial Age. Look: art/buildings/korean_house/korean_house.xml - the
-       Japanese Shrine (age 1) in the Discovery Age, Korean House A/B/C from
-       the Colonial Age on (owner 2026-10-09), with a garrison flag bone on
-       its small mast; icon and portrait rendered from Korean House B in the
+       Colonial Age. Look: art/buildings/korean_house/korean_house.xml - House
+       A, B or C, each in three ages: straw in the Discovery Age, grey tiles
+       from the Colonial Age on, jade tiles from the Industrial Age on (owner
+       2026-12-26). The garrison flag is on a pole on the ground, at the back
+       corner; icon and portrait rendered from Korean House B in the
        Japanese Shrine portrait's style (owner 2026-10-09). Enabled and added to every villager's build menu by
        zpKoreanBuildings (data/techtreemods.xml).
        ================================================================== -->
@@ -21,13 +24,13 @@
     <dbid>22000</dbid>
     <displaynameid>600006</displaynameid>
     <editornameid>600007</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>buildings\korean_house\korean_house.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -36,16 +39,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
-    <buildlimit>20</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <buildpoints>12.0000</buildpoints>
+    <buildlimit>17</buildlimit>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -1791,7 +1794,7 @@
      zzTESTKoreanBuilderWagon. zzTESTKoreanHouseAge0A/B/C (22020-22022, owner 2026-10-12 "you export and implement both into game"): the Discovery (age 0) straw Hanok
      A/B/C through art/zbench_korean_house/korean_house_bench_age0_*.xml, same values. zzTESTKoreanHouseA/B/C (22007-22009, owner 2026-10-09): one Korean House variant
      each, the shipped GR2s through art/zbench_korean_house (no age logic: the editor shows the Korean model) -
-     the zpHouseKorean values, to test construction, garrison flag and destruction. zzTESTKoreanCastle (22011, 2026-10-10): the Korean
+     the zpHouseKorean values, to test construction, garrison flag and destruction. zzTESTKoreanHouseIndustrialA/B/C (22041-22043, 2026-12-26): the same for the Industrial look. zzTESTKoreanCastle (22011, 2026-10-10): the Korean
      castle through its own BuildingCompletion-only animfile (buildings\korean_castle\korean_castle.xml), ypCastle values. zzTESTKoreanDock (22015, 2026-10-11): the Korean
      Dock through its own animfile (buildings\korean_dock\korean_dock.xml), YPDockAsian values, placed on water like a dock. zzTESTKoreanConsulate (22016, 2026-10-11): the Korean Consulate through its own animfile (buildings\korean_consulate\korean_consulate.xml), vanilla ypConsulate values. zzTESTKoreanMonastery (22017, 2026-10-11): the Korean Monastery through its own animfile (buildings\korean_monastery\korean_monastery.xml), vanilla ypMonastery values. zzTESTKoreanRicePaddy (22018, 2026-10-11): the Korean Rice Paddy shelter through its own animfile (buildings\korean_rice_paddy\korean_rice_paddy.xml) on the vanilla field attachment, vanilla ypRicePaddy values (gatherable). zzTESTKoreanMarket (22019, 2026-10-11): the Korean Market through its own animfile (buildings\korean_market\korean_market.xml), vanilla ypTradeMarketAsian values (no techs or trade commands) plus BuildingRubble5x5 rubble, which the vanilla market lacks (the ypSPCAztecMarket size, 2026-10-18). Moved from AoP (21207, 30160, 30162, 30164); vanilla string ids. -->
 <unit id="22003" name="zzTESTKoreanTownCenter">
@@ -2093,13 +2096,13 @@
     <dbid>22007</dbid>
     <displaynameid>600022</displaynameid>
     <editornameid>600023</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>zbench_korean_house\korean_house_bench_a.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -2108,16 +2111,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
+    <buildpoints>12.0000</buildpoints>
     <buildlimit>999</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -2183,13 +2186,13 @@
     <dbid>22008</dbid>
     <displaynameid>600024</displaynameid>
     <editornameid>600025</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>zbench_korean_house\korean_house_bench_b.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -2198,16 +2201,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
+    <buildpoints>12.0000</buildpoints>
     <buildlimit>999</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -2273,13 +2276,13 @@
     <dbid>22009</dbid>
     <displaynameid>600026</displaynameid>
     <editornameid>600027</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>zbench_korean_house\korean_house_bench_c.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -2288,16 +2291,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
+    <buildpoints>12.0000</buildpoints>
     <buildlimit>999</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -2853,13 +2856,13 @@
     <dbid>22020</dbid>
     <displaynameid>600087</displaynameid>
     <editornameid>600088</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>zbench_korean_house\korean_house_bench_age0_a.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -2868,16 +2871,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
+    <buildpoints>12.0000</buildpoints>
     <buildlimit>999</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -2943,13 +2946,13 @@
     <dbid>22021</dbid>
     <displaynameid>600089</displaynameid>
     <editornameid>600090</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>zbench_korean_house\korean_house_bench_age0_b.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -2958,16 +2961,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
+    <buildpoints>12.0000</buildpoints>
     <buildlimit>999</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -3033,13 +3036,13 @@
     <dbid>22022</dbid>
     <displaynameid>600091</displaynameid>
     <editornameid>600092</editornameid>
-    <populationcapaddition>10</populationcapaddition>
-    <obstructionradiusx>2.0000</obstructionradiusx>
-    <obstructionradiusz>2.0000</obstructionradiusz>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
     <maxvelocity>0.0000</maxvelocity>
     <movementtype>land</movementtype>
     <animfile>zbench_korean_house\korean_house_bench_age0_c.xml</animfile>
-    <deadreplacement>BuildingRubble2x2</deadreplacement>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
     <deadreplacementlifespan>15</deadreplacementlifespan>
     <impacttype>Wood</impacttype>
     <physicsinfo>house</physicsinfo>
@@ -3048,16 +3051,16 @@
     <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
     <rollovertextid>600008</rollovertextid>
     <shortrollovertextid>600009</shortrollovertextid>
-    <initialhitpoints>1200.0000</initialhitpoints>
-    <maxhitpoints>1200.0000</maxhitpoints>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
     <los>12.0000</los>
     <projectileprotounit>Arrow</projectileprotounit>
     <unitaitype>RangedCombative</unitaitype>
-    <buildpoints>10.0000</buildpoints>
+    <buildpoints>12.0000</buildpoints>
     <buildlimit>999</buildlimit>
-    <bounty>40.0000</bounty>
-    <buildbounty>20.0000</buildbounty>
-    <cost resourcetype="Wood">100.0000</cost>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
     <maxcontained>3</maxcontained>
     <allowedage>0</allowedage>
     <armor type="Siege" value="0.0000" />
@@ -3213,6 +3216,9 @@
   <train row="1" page="6" column="9">zzTESTKoreanStableIndustrial</train>
   <train row="1" page="6" column="10">zzTESTKoreanMonasteryIndustrial</train>
   <train row="1" page="6" column="11">zzTESTKoreanDockIndustrial</train>
+  <train row="1" page="6" column="12">zzTESTKoreanHouseIndustrialA</train>
+  <train row="1" page="6" column="13">zzTESTKoreanHouseIndustrialB</train>
+  <train row="1" page="6" column="14">zzTESTKoreanHouseIndustrialC</train>
 </unit>
 <unit id="22034" name="zzTESTKoreanCastleIndustrial">
     <dbid>22034</dbid>
@@ -3976,6 +3982,276 @@
     <protoaction>
       <name>Heal</name>
       <rate type="Ship">10.000000</rate>
+    </protoaction>
+  </unit>
+<unit id="22041" name="zzTESTKoreanHouseIndustrialA">
+    <dbid>22041</dbid>
+    <displaynameid>600219</displaynameid>
+    <editornameid>600220</editornameid>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
+    <maxvelocity>0.0000</maxvelocity>
+    <movementtype>land</movementtype>
+    <animfile>zbench_korean_house\korean_house_bench_industrial_a.xml</animfile>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
+    <deadreplacementlifespan>15</deadreplacementlifespan>
+    <impacttype>Wood</impacttype>
+    <physicsinfo>house</physicsinfo>
+    <placementfile>buildingsmall.xml</placementfile>
+    <icon>resources\art\buildings\korean_house\korean_house_icon.png</icon>
+    <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
+    <rollovertextid>600008</rollovertextid>
+    <shortrollovertextid>600009</shortrollovertextid>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
+    <los>12.0000</los>
+    <projectileprotounit>Arrow</projectileprotounit>
+    <unitaitype>RangedCombative</unitaitype>
+    <buildpoints>12.0000</buildpoints>
+    <buildlimit>999</buildlimit>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
+    <maxcontained>3</maxcontained>
+    <allowedage>0</allowedage>
+    <armor type="Siege" value="0.0000" />
+    <builderlimit>8</builderlimit>
+    <buildingworkrate>0.5000</buildingworkrate>
+    <unittype>LogicalTypeValidSabotage</unittype>
+    <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+    <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+    <unittype>LogicalTypeBuildingsNotWalls</unittype>
+    <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+    <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+    <unittype>LogicalTypeVillagersAttack</unittype>
+    <unittype>LogicalTypeHandUnitsAttack</unittype>
+    <unittype>LogicalTypeShipsAndBuildings</unittype>
+    <unittype>LogicalTypeRangedUnitsAttack</unittype>
+    <unittype>LogicalTypeBuildingsNotWallsOrGroves</unittype>
+    <unittype>ConvertsHerds</unittype>
+    <unittype>CountsTowardEconomicScore</unittype>
+    <unittype>HasBountyValue</unittype>
+    <unittype>AbstractHouse</unittype>
+    <unittype>ColonyBuilding</unittype>
+    <unittype>BuildingClass</unittype>
+    <unittype>Economic</unittype>
+    <unittype>Building</unittype>
+    <unittype>LogicalTypeBuildingsNoRangedAttack</unittype>
+    <unittype>EconomicBuilding</unittype>
+    <unittype>ConstructableBuilding</unittype>
+    <flag>AllowAutoGarrison</flag>
+    <flag>CollidesWithProjectiles</flag>
+    <flag>Immoveable</flag>
+    <flag>NoBloodOnDeath</flag>
+    <flag>ObscuresUnits</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Doppled</flag>
+    <flag>SelectWithObstruction</flag>
+    <flag>PaintTextureWhenPlacing</flag>
+    <flag>FlattenGround</flag>
+    <flag>ColonyBuilding</flag>
+    <flag>HasGatherPoint</flag>
+    <flag>Tracked</flag>
+    <notcontain>AbstractMonk</notcontain>
+    <notcontain>ExcludeFromRansom</notcontain>
+    <notcontain>AbstractFishingBoat</notcontain>
+    <contain>AbstractVillager</contain>
+    <contain>AbstractInfantry</contain>
+    <command page="10" column="2">SetGatherPointEconomy</command>
+    <command page="10" column="5">Eject</command>
+    <command page="10" column="7">Delete</command>
+    <flag>StartEnabled</flag>
+    <tactics>zphousekorean.tactics</tactics>
+    <protoaction>
+      <name>RangedAttack</name>
+      <damage>5.000000</damage>
+      <damagetype>Ranged</damagetype>
+      <maxrange>12.000000</maxrange>
+      <rof>3.000000</rof>
+      <damagebonus type="AbstractCavalry">1.500000</damagebonus>
+      <damagebonus type="AbstractLightInfantry">1.500000</damagebonus>
+    </protoaction>
+  </unit>
+<unit id="22042" name="zzTESTKoreanHouseIndustrialB">
+    <dbid>22042</dbid>
+    <displaynameid>600221</displaynameid>
+    <editornameid>600222</editornameid>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
+    <maxvelocity>0.0000</maxvelocity>
+    <movementtype>land</movementtype>
+    <animfile>zbench_korean_house\korean_house_bench_industrial_b.xml</animfile>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
+    <deadreplacementlifespan>15</deadreplacementlifespan>
+    <impacttype>Wood</impacttype>
+    <physicsinfo>house</physicsinfo>
+    <placementfile>buildingsmall.xml</placementfile>
+    <icon>resources\art\buildings\korean_house\korean_house_icon.png</icon>
+    <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
+    <rollovertextid>600008</rollovertextid>
+    <shortrollovertextid>600009</shortrollovertextid>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
+    <los>12.0000</los>
+    <projectileprotounit>Arrow</projectileprotounit>
+    <unitaitype>RangedCombative</unitaitype>
+    <buildpoints>12.0000</buildpoints>
+    <buildlimit>999</buildlimit>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
+    <maxcontained>3</maxcontained>
+    <allowedage>0</allowedage>
+    <armor type="Siege" value="0.0000" />
+    <builderlimit>8</builderlimit>
+    <buildingworkrate>0.5000</buildingworkrate>
+    <unittype>LogicalTypeValidSabotage</unittype>
+    <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+    <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+    <unittype>LogicalTypeBuildingsNotWalls</unittype>
+    <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+    <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+    <unittype>LogicalTypeVillagersAttack</unittype>
+    <unittype>LogicalTypeHandUnitsAttack</unittype>
+    <unittype>LogicalTypeShipsAndBuildings</unittype>
+    <unittype>LogicalTypeRangedUnitsAttack</unittype>
+    <unittype>LogicalTypeBuildingsNotWallsOrGroves</unittype>
+    <unittype>ConvertsHerds</unittype>
+    <unittype>CountsTowardEconomicScore</unittype>
+    <unittype>HasBountyValue</unittype>
+    <unittype>AbstractHouse</unittype>
+    <unittype>ColonyBuilding</unittype>
+    <unittype>BuildingClass</unittype>
+    <unittype>Economic</unittype>
+    <unittype>Building</unittype>
+    <unittype>LogicalTypeBuildingsNoRangedAttack</unittype>
+    <unittype>EconomicBuilding</unittype>
+    <unittype>ConstructableBuilding</unittype>
+    <flag>AllowAutoGarrison</flag>
+    <flag>CollidesWithProjectiles</flag>
+    <flag>Immoveable</flag>
+    <flag>NoBloodOnDeath</flag>
+    <flag>ObscuresUnits</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Doppled</flag>
+    <flag>SelectWithObstruction</flag>
+    <flag>PaintTextureWhenPlacing</flag>
+    <flag>FlattenGround</flag>
+    <flag>ColonyBuilding</flag>
+    <flag>HasGatherPoint</flag>
+    <flag>Tracked</flag>
+    <notcontain>AbstractMonk</notcontain>
+    <notcontain>ExcludeFromRansom</notcontain>
+    <notcontain>AbstractFishingBoat</notcontain>
+    <contain>AbstractVillager</contain>
+    <contain>AbstractInfantry</contain>
+    <command page="10" column="2">SetGatherPointEconomy</command>
+    <command page="10" column="5">Eject</command>
+    <command page="10" column="7">Delete</command>
+    <flag>StartEnabled</flag>
+    <tactics>zphousekorean.tactics</tactics>
+    <protoaction>
+      <name>RangedAttack</name>
+      <damage>5.000000</damage>
+      <damagetype>Ranged</damagetype>
+      <maxrange>12.000000</maxrange>
+      <rof>3.000000</rof>
+      <damagebonus type="AbstractCavalry">1.500000</damagebonus>
+      <damagebonus type="AbstractLightInfantry">1.500000</damagebonus>
+    </protoaction>
+  </unit>
+<unit id="22043" name="zzTESTKoreanHouseIndustrialC">
+    <dbid>22043</dbid>
+    <displaynameid>600223</displaynameid>
+    <editornameid>600224</editornameid>
+    <populationcapaddition>12</populationcapaddition>
+    <obstructionradiusx>2.5000</obstructionradiusx>
+    <obstructionradiusz>2.5000</obstructionradiusz>
+    <maxvelocity>0.0000</maxvelocity>
+    <movementtype>land</movementtype>
+    <animfile>zbench_korean_house\korean_house_bench_industrial_c.xml</animfile>
+    <deadreplacement>BuildingRubble3x3</deadreplacement>
+    <deadreplacementlifespan>15</deadreplacementlifespan>
+    <impacttype>Wood</impacttype>
+    <physicsinfo>house</physicsinfo>
+    <placementfile>buildingsmall.xml</placementfile>
+    <icon>resources\art\buildings\korean_house\korean_house_icon.png</icon>
+    <portraiticon>resources\art\buildings\korean_house\korean_house_portrait.png</portraiticon>
+    <rollovertextid>600008</rollovertextid>
+    <shortrollovertextid>600009</shortrollovertextid>
+    <initialhitpoints>1400.0000</initialhitpoints>
+    <maxhitpoints>1400.0000</maxhitpoints>
+    <los>12.0000</los>
+    <projectileprotounit>Arrow</projectileprotounit>
+    <unitaitype>RangedCombative</unitaitype>
+    <buildpoints>12.0000</buildpoints>
+    <buildlimit>999</buildlimit>
+    <bounty>48.0000</bounty>
+    <buildbounty>24.0000</buildbounty>
+    <cost resourcetype="Wood">120.0000</cost>
+    <maxcontained>3</maxcontained>
+    <allowedage>0</allowedage>
+    <armor type="Siege" value="0.0000" />
+    <builderlimit>8</builderlimit>
+    <buildingworkrate>0.5000</buildingworkrate>
+    <unittype>LogicalTypeValidSabotage</unittype>
+    <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+    <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+    <unittype>LogicalTypeBuildingsNotWalls</unittype>
+    <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+    <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+    <unittype>LogicalTypeVillagersAttack</unittype>
+    <unittype>LogicalTypeHandUnitsAttack</unittype>
+    <unittype>LogicalTypeShipsAndBuildings</unittype>
+    <unittype>LogicalTypeRangedUnitsAttack</unittype>
+    <unittype>LogicalTypeBuildingsNotWallsOrGroves</unittype>
+    <unittype>ConvertsHerds</unittype>
+    <unittype>CountsTowardEconomicScore</unittype>
+    <unittype>HasBountyValue</unittype>
+    <unittype>AbstractHouse</unittype>
+    <unittype>ColonyBuilding</unittype>
+    <unittype>BuildingClass</unittype>
+    <unittype>Economic</unittype>
+    <unittype>Building</unittype>
+    <unittype>LogicalTypeBuildingsNoRangedAttack</unittype>
+    <unittype>EconomicBuilding</unittype>
+    <unittype>ConstructableBuilding</unittype>
+    <flag>AllowAutoGarrison</flag>
+    <flag>CollidesWithProjectiles</flag>
+    <flag>Immoveable</flag>
+    <flag>NoBloodOnDeath</flag>
+    <flag>ObscuresUnits</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Doppled</flag>
+    <flag>SelectWithObstruction</flag>
+    <flag>PaintTextureWhenPlacing</flag>
+    <flag>FlattenGround</flag>
+    <flag>ColonyBuilding</flag>
+    <flag>HasGatherPoint</flag>
+    <flag>Tracked</flag>
+    <notcontain>AbstractMonk</notcontain>
+    <notcontain>ExcludeFromRansom</notcontain>
+    <notcontain>AbstractFishingBoat</notcontain>
+    <contain>AbstractVillager</contain>
+    <contain>AbstractInfantry</contain>
+    <command page="10" column="2">SetGatherPointEconomy</command>
+    <command page="10" column="5">Eject</command>
+    <command page="10" column="7">Delete</command>
+    <flag>StartEnabled</flag>
+    <tactics>zphousekorean.tactics</tactics>
+    <protoaction>
+      <name>RangedAttack</name>
+      <damage>5.000000</damage>
+      <damagetype>Ranged</damagetype>
+      <maxrange>12.000000</maxrange>
+      <rof>3.000000</rof>
+      <damagebonus type="AbstractCavalry">1.500000</damagebonus>
+      <damagebonus type="AbstractLightInfantry">1.500000</damagebonus>
     </protoaction>
   </unit>
   <!-- zzTESTPyeongonRider (22060, owner 2026-12-26, reworded: a separate unit without upgrades to test the animations): zpKoreanIronFlail's

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean hanok a2, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "mata": {
+    "corners": 1326,
+    "position_f32_sha256": "2ee38b07e8db60fb3a1dc5be93d038db258bef0187d417a2c6c618bd8824802f",
+    "raw_uv_f16_sha256": "5055cc66f66560aee2c389747b861595967278364be309b9aba2bdc7b4d7541c"
+   },
+   "matg": {
+    "corners": 11127,
+    "position_f32_sha256": "103aa78e105c981dd1b0bc44ba4807e8f82282421b8b875c5c95ff1eb52ef375",
+    "raw_uv_f16_sha256": "201d3d1194b22c24fee64acd1b64c6a6ec3322f2ee6ae18baf1b5c6d0530cdc0"
+   }
+  },
+  "damaged": {}
+ }
+}

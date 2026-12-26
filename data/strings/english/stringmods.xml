@@ -12,7 +12,7 @@
       <string _locid="600005">Empress Myeongseong is a shrewd and determined ruler. She seeks strong allies abroad, keeps a watchful eye on every rival and defends her realm with patience before she strikes.</string>
       <string _locid="600006">Hanok</string>
       <string _locid="600007">Hanok (Korean House)</string>
-      <string _locid="600008">Korean house. Increases the population limit by 10. Up to 3 villagers or infantry can take refuge inside, and the town bell sends villagers in. From the Colonial Age it shoots while occupied: the more units inside, the stronger.</string>
+      <string _locid="600008">Korean house. Increases the population limit by 12. Up to 3 villagers or infantry can take refuge inside, and the town bell sends villagers in. From the Colonial Age it shoots while occupied: the more units inside, the stronger.</string>
       <string _locid="600009">Korean house: population and a refuge for 3 villagers or infantry.</string>
       <string _locid="600010">Seungjang</string>
       <string _locid="600011">MONK Seungjang</string>
@@ -223,6 +223,12 @@
       <string _locid="600216">zzTEST Korean Industrial Monastery (construction and destruction bench)</string>
       <string _locid="600217">Korean Industrial Dock (test)</string>
       <string _locid="600218">zzTEST Korean Industrial Dock (construction and destruction bench)</string>
+      <string _locid="600219">Industrial Hanok A (test)</string>
+      <string _locid="600220">zzTEST Korean Industrial Hanok A (construction and destruction bench)</string>
+      <string _locid="600221">Industrial Hanok B (test)</string>
+      <string _locid="600222">zzTEST Korean Industrial Hanok B (construction and destruction bench)</string>
+      <string _locid="600223">Industrial Hanok C (test)</string>
+      <string _locid="600224">zzTEST Korean Industrial Hanok C (construction and destruction bench)</string>
       <string _locid="600260">Pyeongon Rider (test)</string>
       <string _locid="600261">zzTEST Pyeongon Rider (animation bench)</string>
     </language>

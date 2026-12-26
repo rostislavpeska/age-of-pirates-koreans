@@ -1,38 +1,32 @@
 <material>
   <submaterial name="mata">
-    <materialdef name="default" />
+    <materialdef name="default_doublesided" />
     <parameters>
-      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_walls_BaseColor" />
-      <texture name="Normals" override="buildings\korean_house\textures\korean_house_walls_Normals" />
-      <texture name="Masks" override="buildings\korean_house\textures\korean_house_walls_Masks" />
-      <texture name="Details" override="buildings\korean_house\textures\korean_house_walls_Details" />
-    </parameters>
-  </submaterial>
-  <submaterial name="matb">
-    <materialdef name="default_cutout" />
-    <parameters>
-      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_roofs_BaseColor" />
-      <texture name="Normals" override="buildings\korean_house\textures\korean_house_roofs_Normals" />
-      <texture name="Masks" override="buildings\korean_house\textures\korean_house_roofs_Masks" />
+      <texture name="BaseColor" override="buildings\korean_shared\textures\korean_shared_civic_industrial_BaseColor" />
+      <texture name="Normals" override="buildings\korean_shared\textures\korean_shared_civic_industrial_Normals" />
+      <texture name="Masks" override="buildings\korean_shared\textures\korean_shared_civic_industrial_Masks" />
+      <texture name="Details" override="buildings\korean_shared\textures\korean_shared_civic_industrial_Details" />
     </parameters>
   </submaterial>
   <submaterial name="matc">
-    <materialdef name="default" />
+    <materialdef name="default_doublesided" />
     <parameters>
-      <texture name="BaseColor" override="buildings\korean_shared\textures\korean_shared_matc_r65_BaseColor" />
-      <texture name="Normals" override="buildings\korean_shared\textures\korean_shared_matc_r65_Normals" />
-      <texture name="Masks" override="buildings\korean_shared\textures\korean_shared_matc_r65_Masks" />
+      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_mata_BaseColor" />
+      <texture name="Normals" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_mata_Normals" />
+      <texture name="Masks" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_mata_Masks" />
+      <texture name="Details" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_mata_Details" />
     </parameters>
   </submaterial>
   <submaterial name="matd">
-    <materialdef name="default" />
+    <materialdef name="default_doublesided_cutout" />
     <parameters>
-      <texture name="BaseColor" override="buildings\korean_tc\textures\korean_tc_mata_BaseColor" />
-      <texture name="Normals" override="buildings\korean_tc\textures\korean_tc_mata_Normals" />
-      <texture name="Masks" override="buildings\korean_tc\textures\korean_tc_mata_Masks" />
+      <texture name="BaseColor" override="buildings\korean_house\textures\korean_house_matb_BaseColor" />
+      <texture name="Normals" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_matb_Normals" />
+      <texture name="Masks" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_matb_Masks" />
+      <texture name="Details" override="buildings\korean_castle_industrial\textures\korean_castle_industrial_matb_Details" />
     </parameters>
   </submaterial>
-  <submaterial name="mate">
+  <submaterial name="matf">
     <materialdef name="default" />
     <parameters>
       <texture name="BaseColor" override="buildings\korean_shared\textures\korean_shared_props_r6_BaseColor" />
@@ -41,7 +35,7 @@
     </parameters>
   </submaterial>
   <submaterial name="matz">
-    <materialdef name="destructible" />
+    <materialdef name="destructible_doublesided_cutout" />
     <parameters>
       <texture name="BaseColor" override="generic_props\destruction\textures\destructionsheet_mata_BaseColor" />
       <texture name="Normals" override="generic_props\destruction\textures\destructionsheet_mata_Normals" />

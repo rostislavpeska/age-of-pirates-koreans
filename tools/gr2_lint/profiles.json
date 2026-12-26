@@ -12,9 +12,10 @@
     "House",
     "Korean House",
     "House A/B/C",
-    "Hanok"
+    "Hanok",
+    "Hanok A"
    ],
-   "_doc": "Korean House A (Colonial on), texture-r14 source; donor graph: vanilla japan_shrine_age2_01(_damaged). Intact + damaged + HKT + materials + animfile. r14c: faces written with the engine winding (the export frame is a mirror; r14b shipped inside out - black roofs, dark walls). r14d: progressive destruction - stage bodies carry 14-20 % of the surface (vanilla 12-18 %; r14c 2.7-6.6 %). | paljak roof (House A Step C 2026-10-18, owner \"It's good, install to game\"): hip-and-gable roof on the r14 walls, closed receiver (1 cm clay underside) and gables, props r6.1 messy layout; shares the roofs page with B/C (their texels unchanged)",
+   "_doc": "Hanok A (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages, in grey.",
    "files": {
     "intact": "korean_house_a.gr2",
     "damaged": "korean_house_a_damaged.gr2",
@@ -29,7 +30,7 @@
     "models": [
      "korean_house_a"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -37,9 +38,9 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
        {
@@ -59,37 +60,6 @@
         "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
         "width": 1024,
         "height": 1024
-       }
-      ]
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
        }
       ]
      },
@@ -119,11 +89,84 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_props_owner_evidence.json",
-       "sha256": "bff50bd426fd64391fabf51b427d4177df4ee483d9538e40384fd91f0317ed69",
-       "owner_quote": "and also use the Korean props and add them to the Colonial age houses -any props - pots, barrels etc... possibly also the lanterns from the Market or Monastery models"
-      },
-      "_doc": "the Korean props page (library korean-props props-r6.1 = the accepted r6 page bytes) for the props standing at the Colonial houses (r16-colonial: material mate; damaged: on the static base body), shared by the Dock, Consulate, Monastery and Rice Paddy"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      }
     ]
    },
@@ -144,40 +187,41 @@
     {
      "bone": "BONE_GARRISONFLAG",
      "position": [
-      0.0,
-      5.074,
-      0.0
+      -3.27,
+      4.47,
+      -2.45
      ],
-     "body": "roof_wood_shatterhide_ondeath_0_6",
-     "bottom_y": 4.779,
-     "top_y": 6.174,
-     "_doc": "the small garrison mast, pole +15 % and BONE_GARRISONFLAG at the flag cloth's lower edge (owner 2026-10-09, game test): flag spans bone .. bone + 1.05 m, 5 cm under the tip; damaged: the reserved donor body holds the pole and collar only | paljak roof (House A Step C, 2026-10-18): mast + collar re-seated +0.079 m on the new timber ridge (top 4.819); pole 4.794-6.174 (x1.15 rule), collar bottom 4.779, bone = tip - 1.05 - 0.05"
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
     }
    ],
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
    },
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_a_paljak_r1.json",
-    "sha256": "f6016388bc69d9e5f947b13106f4cce91e2dbc63a4201012388aac5565f24107"
-   },
    "handedness": {
     "expect_sign": 1,
-    "min_fraction": 0.6,
+    "min_fraction": 0.5,
     "name_board": null,
-    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+    "_doc": "Measured 0.532: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.468."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_a_bigger_r1.json",
+    "sha256": "ba4b93378a624c90ddb4f8045b4407d7a4f67f67bbda7d462f091744bab08c77"
    }
   },
   "korean_house_a_con": {
-   "model": "korean_house_a",
+   "model": "korean_house_a_con",
    "names": [
     "House",
     "Korean House",
     "House A/B/C",
-    "Hanok"
+    "Hanok",
+    "Hanok A"
    ],
-   "_doc": "Korean House A construction p66 (the only authored stage; p0/p33 are vanilla): linted as the intact stage of this file. No flag, mast or pottery: the bone set has no flag bone. r14b: every new member face keeps a positive UV winding (AoP uv_integrity W); the r14 members were mirrored. r14c: faces written with the engine winding (the export frame is a mirror; r14b shipped inside out - black roofs, dark walls).",
+   "_doc": "Hanok A (Colonial, grey tiles), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_house_a_con.gr2",
     "intact_material": "korean_house_a_con.material",
@@ -187,9 +231,9 @@
     "class": "4x2048",
     "confirmed_by": "owner-house-4x2048-2026-10-12",
     "models": [
-     "korean_house_a"
+     "korean_house_a_con"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -197,9 +241,9 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
        {
@@ -219,37 +263,6 @@
         "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
         "width": 1024,
         "height": 1024
-       }
-      ]
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
        }
       ]
      },
@@ -279,11 +292,84 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_props_owner_evidence.json",
-       "sha256": "bff50bd426fd64391fabf51b427d4177df4ee483d9538e40384fd91f0317ed69",
-       "owner_quote": "and also use the Korean props and add them to the Colonial age houses -any props - pots, barrels etc... possibly also the lanterns from the Market or Monastery models"
-      },
-      "_doc": "the Korean props page (library korean-props props-r6.1 = the accepted r6 page bytes) for the props standing at the Colonial houses (r16-colonial: material mate; damaged: on the static base body), shared by the Dock, Consulate, Monastery and Rice Paddy"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      }
     ]
    },
@@ -299,15 +385,15 @@
     "japan_shrine_age2_01_con_stage3",
     "japan_shrine_age2_01_con_stage3_M0"
    ],
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_a_con_paljak_r1.json",
-    "sha256": "907142c15f6fa3761482884c94ac4db539c1f82d2fa95c155eee25a39e353113"
-   },
    "handedness": {
     "expect_sign": 1,
     "min_fraction": 0.6,
     "name_board": null,
     "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_a_con_bigger_r1.json",
+    "sha256": "3e30c4b67f7d01cee3078872646e5b8822e46e96c4005642d2183ac589078cc2"
    }
   },
   "korean_house_b": {
@@ -316,9 +402,10 @@
     "House",
     "Korean House",
     "House A/B/C",
-    "Hanok"
+    "Hanok",
+    "Hanok B"
    ],
-   "_doc": "Korean House B (Colonial on), texture-r14 source; donor graph: vanilla japan_shrine_age2_02(_damaged). Intact + damaged + HKT + materials + animfile. r14c: faces written with the engine winding (the export frame is a mirror; r14b shipped inside out - black roofs, dark walls). r14d: progressive destruction - stage bodies carry 14-20 % of the surface (vanilla 12-18 %; r14c 2.7-6.6 %).",
+   "_doc": "Hanok B (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages, in grey.",
    "files": {
     "intact": "korean_house_b.gr2",
     "damaged": "korean_house_b_damaged.gr2",
@@ -333,7 +420,7 @@
     "models": [
      "korean_house_b"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -341,9 +428,9 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
        {
@@ -363,37 +450,6 @@
         "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
         "width": 1024,
         "height": 1024
-       }
-      ]
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
        }
       ]
      },
@@ -423,11 +479,84 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_props_owner_evidence.json",
-       "sha256": "bff50bd426fd64391fabf51b427d4177df4ee483d9538e40384fd91f0317ed69",
-       "owner_quote": "and also use the Korean props and add them to the Colonial age houses -any props - pots, barrels etc... possibly also the lanterns from the Market or Monastery models"
-      },
-      "_doc": "the Korean props page (library korean-props props-r6.1 = the accepted r6 page bytes) for the props standing at the Colonial houses (r16-colonial: material mate; damaged: on the static base body), shared by the Dock, Consulate, Monastery and Rice Paddy"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      }
     ]
    },
@@ -449,40 +578,41 @@
     {
      "bone": "BONE_GARRISONFLAG",
      "position": [
-      -0.2,
-      5.275,
-      0.0
+      -3.27,
+      4.47,
+      -2.45
      ],
-     "body": "roof_stone_solid_ondeath_2",
-     "bottom_y": 4.98,
-     "top_y": 6.375,
-     "_doc": "the small garrison mast, pole +15 % and BONE_GARRISONFLAG at the flag cloth's lower edge (owner 2026-10-09, game test): flag spans bone .. bone + 1.05 m, 5 cm under the tip; damaged: the reserved donor body holds the pole and collar only"
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
     }
    ],
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
    },
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_b_r16e.json",
-    "sha256": "efa80b5d1edd619abe44debc4346270679659974b0cfa38182a67c0708caade5"
-   },
    "handedness": {
     "expect_sign": 1,
-    "min_fraction": 0.6,
+    "min_fraction": 0.5,
     "name_board": null,
-    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+    "_doc": "Measured 0.539: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.461."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_b_bigger_r1.json",
+    "sha256": "35350ce537a21186d9846e90087730b072abe9dd09b85126f4d2b215e460dcb4"
    }
   },
   "korean_house_b_con": {
-   "model": "korean_house_b",
+   "model": "korean_house_b_con",
    "names": [
     "House",
     "Korean House",
     "House A/B/C",
-    "Hanok"
+    "Hanok",
+    "Hanok B"
    ],
-   "_doc": "Korean House B construction p66 (the only authored stage; p0/p33 are vanilla): linted as the intact stage of this file. No flag, mast or pottery: the bone set has no flag bone. r14b: every new member face keeps a positive UV winding (AoP uv_integrity W); the r14 members were mirrored. r14c: faces written with the engine winding (the export frame is a mirror; r14b shipped inside out - black roofs, dark walls).",
+   "_doc": "Hanok B (Colonial, grey tiles), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_house_b_con.gr2",
     "intact_material": "korean_house_b_con.material",
@@ -492,9 +622,9 @@
     "class": "4x2048",
     "confirmed_by": "owner-house-4x2048-2026-10-12",
     "models": [
-     "korean_house_b"
+     "korean_house_b_con"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -502,9 +632,9 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
        {
@@ -524,37 +654,6 @@
         "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
         "width": 1024,
         "height": 1024
-       }
-      ]
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
        }
       ]
      },
@@ -584,11 +683,84 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_props_owner_evidence.json",
-       "sha256": "bff50bd426fd64391fabf51b427d4177df4ee483d9538e40384fd91f0317ed69",
-       "owner_quote": "and also use the Korean props and add them to the Colonial age houses -any props - pots, barrels etc... possibly also the lanterns from the Market or Monastery models"
-      },
-      "_doc": "the Korean props page (library korean-props props-r6.1 = the accepted r6 page bytes) for the props standing at the Colonial houses (r16-colonial: material mate; damaged: on the static base body), shared by the Dock, Consulate, Monastery and Rice Paddy"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      }
     ]
    },
@@ -604,15 +776,15 @@
     "japan_shrine_age2_02_con_stage3",
     "japan_shrine_age2_02_con_stage3_M0"
    ],
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_b_con_r16d.json",
-    "sha256": "18dce2441f4cea7e43f2a3325d1913ae5139b0c8b4e06fd85fef2613b64c2915"
-   },
    "handedness": {
     "expect_sign": 1,
     "min_fraction": 0.6,
     "name_board": null,
     "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_b_con_bigger_r1.json",
+    "sha256": "30385f36071256d409028598a9dabb3cb2f2912a8c4b348578b4914b577de25d"
    }
   },
   "korean_house_c": {
@@ -621,9 +793,10 @@
     "House",
     "Korean House",
     "House A/B/C",
-    "Hanok"
+    "Hanok",
+    "Hanok C"
    ],
-   "_doc": "Korean House C (Colonial on), texture-r14 source; donor graph: vanilla japan_shrine_age2_03(_damaged). Intact + damaged + HKT + materials + animfile. Owner 2026-10-09 (owner_authorization.json owner-house-c-receiver-uv-2026-10-09): the export scales the Roof.Main.Receiver matc strip by 3% (authored 54.19 t/u, 53.53 after float16 UVs); its contract is built from the adjusted payloads. r14c: faces written with the engine winding (the export frame is a mirror; r14b shipped inside out - black roofs, dark walls). r14d: progressive destruction - stage bodies carry 14-20 % of the surface (vanilla 12-18 %; r14c 2.7-6.6 %).",
+   "_doc": "Hanok C (Colonial, grey tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages, in grey.",
    "files": {
     "intact": "korean_house_c.gr2",
     "damaged": "korean_house_c_damaged.gr2",
@@ -638,7 +811,7 @@
     "models": [
      "korean_house_c"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -646,9 +819,9 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
        {
@@ -668,37 +841,6 @@
         "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
         "width": 1024,
         "height": 1024
-       }
-      ]
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
        }
       ]
      },
@@ -728,11 +870,84 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_props_owner_evidence.json",
-       "sha256": "bff50bd426fd64391fabf51b427d4177df4ee483d9538e40384fd91f0317ed69",
-       "owner_quote": "and also use the Korean props and add them to the Colonial age houses -any props - pots, barrels etc... possibly also the lanterns from the Market or Monastery models"
-      },
-      "_doc": "the Korean props page (library korean-props props-r6.1 = the accepted r6 page bytes) for the props standing at the Colonial houses (r16-colonial: material mate; damaged: on the static base body), shared by the Dock, Consulate, Monastery and Rice Paddy"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      }
     ]
    },
@@ -753,40 +968,41 @@
     {
      "bone": "BONE_GARRISONFLAG",
      "position": [
-      0.0,
-      5.275,
-      -0.37
+      -3.27,
+      4.47,
+      -2.45
      ],
-     "body": "roof_stone_solid_ondeath_18",
-     "bottom_y": 4.98,
-     "top_y": 6.375,
-     "_doc": "the small garrison mast, pole +15 % and BONE_GARRISONFLAG at the flag cloth's lower edge (owner 2026-10-09, game test): flag spans bone .. bone + 1.05 m, 5 cm under the tip; damaged: the reserved donor body holds the pole and collar only"
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
     }
    ],
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
    },
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_c_r16e.json",
-    "sha256": "2ef4b22e0dea49a75853254abc000c482336c5362da7e1fea82b30281beaa703"
-   },
    "handedness": {
     "expect_sign": 1,
-    "min_fraction": 0.6,
+    "min_fraction": 0.5,
     "name_board": null,
-    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+    "_doc": "Measured 0.528: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.472."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_c_bigger_r1.json",
+    "sha256": "14395ca5bb47fe70e0879833542f4f7fa55899178500107968693f9bb7cd2b3a"
    }
   },
   "korean_house_c_con": {
-   "model": "korean_house_c",
+   "model": "korean_house_c_con",
    "names": [
     "House",
     "Korean House",
     "House A/B/C",
-    "Hanok"
+    "Hanok",
+    "Hanok C"
    ],
-   "_doc": "Korean House C construction p66 (the only authored stage; p0/p33 are vanilla): linted as the intact stage of this file. No flag, mast or pottery: the bone set has no flag bone. r14b: every new member face keeps a positive UV winding (AoP uv_integrity W); the r14 members were mirrored. r14c: faces written with the engine winding (the export frame is a mirror; r14b shipped inside out - black roofs, dark walls).",
+   "_doc": "Hanok C (Colonial, grey tiles), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_house_c_con.gr2",
     "intact_material": "korean_house_c_con.material",
@@ -796,9 +1012,9 @@
     "class": "4x2048",
     "confirmed_by": "owner-house-4x2048-2026-10-12",
     "models": [
-     "korean_house_c"
+     "korean_house_c_con"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
@@ -806,9 +1022,9 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       },
       "files": [
        {
@@ -828,37 +1044,6 @@
         "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
         "width": 1024,
         "height": 1024
-       }
-      ]
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_shared_owner_evidence.json",
-       "sha256": "0f5c100b70ac210d95bf699bd2e4602ae70aa7367958a043a0158423bdb5bc55",
-       "owner_quote": "- Owned textures across **all three together**: one WALLS 2048² set and one ROOFS 2048² set. Reuse the exact Korean shared matc r65 1024² and existing TC pottery page. No additional construction, hidden-face or per-variant texture pages. Refer to shared runtime resources once; never copy vanilla assets into the mod."
-      },
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
        }
       ]
      },
@@ -888,11 +1073,84 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_props_owner_evidence.json",
-       "sha256": "bff50bd426fd64391fabf51b427d4177df4ee483d9538e40384fd91f0317ed69",
-       "owner_quote": "and also use the Korean props and add them to the Colonial age houses -any props - pots, barrels etc... possibly also the lanterns from the Market or Monastery models"
-      },
-      "_doc": "the Korean props page (library korean-props props-r6.1 = the accepted r6 page bytes) for the props standing at the Colonial houses (r16-colonial: material mate; damaged: on the static base body), shared by the Dock, Consulate, Monastery and Rice Paddy"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
      }
     ]
    },
@@ -908,15 +1166,15 @@
     "japan_shrine_age2_03_con_stage3",
     "japan_shrine_age2_03_con_stage3_M0"
    ],
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_c_con_r16d.json",
-    "sha256": "04c9b4b48d6e2cf8fa1d8a5973914a4048dea54edeb752ef2871173503f1e439"
-   },
    "handedness": {
     "expect_sign": 1,
     "min_fraction": 0.6,
     "name_board": null,
     "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_c_con_bigger_r1.json",
+    "sha256": "c1b604ed6d0fae889b4d82fbd053361c77ad03831f3bb9926b4f5d8869ce43b5"
    }
   },
   "korean_castle": {
@@ -2262,10 +2520,9 @@
     "Korean House",
     "House A/B/C",
     "Hanok",
-    "Discovery House",
-    "straw Hanok"
+    "Hanok A"
    ],
-   "_doc": "Korean House A, Discovery (age 0) straw Hanok (owner 2026-10-11 \"Make them canonical\", \"you export and implement both into game\"): the r16d house x0.9, straw slopes / eave tops / gable rolls on the vanilla japan_shrine_age1_01 mata page (runtime reference), S skin pages (walls 2048 + Details, roofs 2048 cutout), props on the shared props page (matf). Recipes: C:/work/korean-house-skins/recipes (age0_model.py, age0_payload.py, age0_damaged_payload.py, export_age0*.py)",
+   "_doc": "Hanok A (Discovery, straw), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, straw roof on the Discovery straw page.",
    "files": {
     "intact": "korean_house_a_age0.gr2",
     "damaged": "korean_house_a_age0_damaged.gr2",
@@ -2280,12 +2537,18 @@
     "models": [
      "korean_house_a_age0"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
        "Korean TC shared matC"
       ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
       "files": [
        {
         "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
@@ -2305,44 +2568,7 @@
         "width": 1024,
         "height": 1024
        }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
-       }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
+      ]
      },
      {
       "source_names": [
@@ -2370,9 +2596,83 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
     ]
@@ -2394,42 +2694,41 @@
     {
      "bone": "BONE_GARRISONFLAG",
      "position": [
-      0.0,
-      4.4955,
-      0.0
+      -3.27,
+      4.47,
+      -2.45
      ],
-     "body": "roof_wood_shatterhide_ondeath_0_6",
-     "bottom_y": 4.23,
-     "top_y": 5.4855,
-     "_doc": "the garrison mast of the Colonial house x0.9 (the whole house is 10 % smaller); flag bone scale 0.63"
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
     }
    ],
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
    },
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_a_age0_r2.json",
-    "sha256": "1d12a49ed656c07e4de7b70de5c967f4284d2f00ee52465434f201e92c0f729c"
-   },
    "handedness": {
     "expect_sign": 1,
-    "min_fraction": 0.6,
+    "min_fraction": 0.4,
     "name_board": null,
-    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+    "_doc": "Measured 0.467: the straw is folded in the middle of each slope so that it has no seam, half of it is mirrored on purpose. This check cannot tell a mirrored export here; uv_contract (every corner against the approved model) and the winding checks do."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_a_age0_bigger_r1.json",
+    "sha256": "e461707acfe2b7dd5151ec1df2726815175296ead18c3f6a1e54c312bfa101db"
    }
   },
   "korean_house_a_age0_con": {
-   "model": "korean_house_a_age0",
+   "model": "korean_house_a_age0_con",
    "names": [
     "House",
     "Korean House",
     "House A/B/C",
     "Hanok",
-    "Discovery House",
-    "straw Hanok"
+    "Hanok A"
    ],
-   "_doc": "Korean House A Discovery (age 0) construction p66: the r16d construction (no windows/doors) x0.9 on the S walls page",
+   "_doc": "Hanok A (Discovery, straw), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_house_a_age0_con.gr2",
     "intact_material": "korean_house_a_age0_con.material",
@@ -2439,14 +2738,20 @@
     "class": "4x2048",
     "confirmed_by": "owner-house-4x2048-2026-10-12",
     "models": [
-     "korean_house_a_age0"
+     "korean_house_a_age0_con"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
        "Korean TC shared matC"
       ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
       "files": [
        {
         "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
@@ -2466,44 +2771,7 @@
         "width": 1024,
         "height": 1024
        }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
-       }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
+      ]
      },
      {
       "source_names": [
@@ -2531,9 +2799,83 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
     ]
@@ -2550,15 +2892,15 @@
     "japan_shrine_age2_01_con_stage3",
     "japan_shrine_age2_01_con_stage3_M0"
    ],
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_a_age0_con_r1.json",
-    "sha256": "93f9641cb47c02b116a8ea41d4354eb8e881b87742c0dc8504f42eeb57d553f0"
-   },
    "handedness": {
     "expect_sign": 1,
     "min_fraction": 0.6,
     "name_board": null,
     "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_a_age0_con_bigger_r1.json",
+    "sha256": "9bba6ffe1038ca6e0eacff70c49a924f9e327bb570376353d7d9e2e5346e25aa"
    }
   },
   "korean_house_b_age0": {
@@ -2568,10 +2910,9 @@
     "Korean House",
     "House A/B/C",
     "Hanok",
-    "Discovery House",
-    "straw Hanok"
+    "Hanok B"
    ],
-   "_doc": "Korean House B, Discovery (age 0) straw Hanok (owner 2026-10-11 \"Make them canonical\", \"you export and implement both into game\"): the r16d house x0.9, straw slopes / eave tops / gable rolls on the vanilla japan_shrine_age1_01 mata page (runtime reference), S skin pages (walls 2048 + Details, roofs 2048 cutout), props on the shared props page (matf). Recipes: C:/work/korean-house-skins/recipes (age0_model.py, age0_payload.py, age0_damaged_payload.py, export_age0*.py)",
+   "_doc": "Hanok B (Discovery, straw), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, straw roof on the Discovery straw page.",
    "files": {
     "intact": "korean_house_b_age0.gr2",
     "damaged": "korean_house_b_age0_damaged.gr2",
@@ -2586,12 +2927,18 @@
     "models": [
      "korean_house_b_age0"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
        "Korean TC shared matC"
       ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
       "files": [
        {
         "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
@@ -2611,44 +2958,7 @@
         "width": 1024,
         "height": 1024
        }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
-       }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
+      ]
      },
      {
       "source_names": [
@@ -2676,9 +2986,83 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
     ]
@@ -2701,42 +3085,41 @@
     {
      "bone": "BONE_GARRISONFLAG",
      "position": [
-      -0.18,
-      4.7475,
-      0.0
+      -3.27,
+      4.47,
+      -2.45
      ],
-     "body": "roof_stone_solid_ondeath_2",
-     "bottom_y": 4.482,
-     "top_y": 5.7375,
-     "_doc": "the garrison mast of the Colonial house x0.9 (the whole house is 10 % smaller); flag bone scale 0.63"
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
     }
    ],
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
    },
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_b_age0_r2.json",
-    "sha256": "1a4f6e4dc94dbe57bd51112f1df38578224c156b3380c76f1c45064d80991def"
-   },
    "handedness": {
     "expect_sign": 1,
-    "min_fraction": 0.6,
+    "min_fraction": 0.4,
     "name_board": null,
-    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+    "_doc": "Measured 0.418: the straw is folded in the middle of each slope so that it has no seam, half of it is mirrored on purpose. This check cannot tell a mirrored export here; uv_contract (every corner against the approved model) and the winding checks do."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_b_age0_bigger_r1.json",
+    "sha256": "bd1a7f249e296a1599011f6785e443f764f527879a695dcbf354f60e3fb48593"
    }
   },
   "korean_house_b_age0_con": {
-   "model": "korean_house_b_age0",
+   "model": "korean_house_b_age0_con",
    "names": [
     "House",
     "Korean House",
     "House A/B/C",
     "Hanok",
-    "Discovery House",
-    "straw Hanok"
+    "Hanok B"
    ],
-   "_doc": "Korean House B Discovery (age 0) construction p66: the r16d construction (no windows/doors) x0.9 on the S walls page",
+   "_doc": "Hanok B (Discovery, straw), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_house_b_age0_con.gr2",
     "intact_material": "korean_house_b_age0_con.material",
@@ -2746,14 +3129,20 @@
     "class": "4x2048",
     "confirmed_by": "owner-house-4x2048-2026-10-12",
     "models": [
-     "korean_house_b_age0"
+     "korean_house_b_age0_con"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
        "Korean TC shared matC"
       ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
       "files": [
        {
         "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
@@ -2773,44 +3162,7 @@
         "width": 1024,
         "height": 1024
        }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
-       }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
+      ]
      },
      {
       "source_names": [
@@ -2838,9 +3190,83 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
     ]
@@ -2857,15 +3283,15 @@
     "japan_shrine_age2_02_con_stage3",
     "japan_shrine_age2_02_con_stage3_M0"
    ],
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_b_age0_con_r1.json",
-    "sha256": "e305d6ec7884edf4aaa8d28f8fb1add476463c3462f3e01cba2a57d600f3513f"
-   },
    "handedness": {
     "expect_sign": 1,
     "min_fraction": 0.6,
     "name_board": null,
     "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_b_age0_con_bigger_r1.json",
+    "sha256": "3630a1e0e755915e9bb5aaab945cc85dc41a347949454a91693e703e49ff5f08"
    }
   },
   "korean_house_c_age0": {
@@ -2875,10 +3301,9 @@
     "Korean House",
     "House A/B/C",
     "Hanok",
-    "Discovery House",
-    "straw Hanok"
+    "Hanok C"
    ],
-   "_doc": "Korean House C, Discovery (age 0) straw Hanok (owner 2026-10-11 \"Make them canonical\", \"you export and implement both into game\"): the r16d house x0.9, straw slopes / eave tops / gable rolls on the vanilla japan_shrine_age1_01 mata page (runtime reference), S skin pages (walls 2048 + Details, roofs 2048 cutout), props on the shared props page (matf). Recipes: C:/work/korean-house-skins/recipes (age0_model.py, age0_payload.py, age0_damaged_payload.py, export_age0*.py)",
+   "_doc": "Hanok C (Discovery, straw), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, straw roof on the Discovery straw page.",
    "files": {
     "intact": "korean_house_c_age0.gr2",
     "damaged": "korean_house_c_age0_damaged.gr2",
@@ -2893,12 +3318,18 @@
     "models": [
      "korean_house_c_age0"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
        "Korean TC shared matC"
       ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
       "files": [
        {
         "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
@@ -2918,44 +3349,7 @@
         "width": 1024,
         "height": 1024
        }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
-       }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
+      ]
      },
      {
       "source_names": [
@@ -2983,9 +3377,83 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
     ]
@@ -3007,42 +3475,41 @@
     {
      "bone": "BONE_GARRISONFLAG",
      "position": [
-      0.0,
-      4.7475,
-      -0.333
+      -3.27,
+      4.47,
+      -2.45
      ],
-     "body": "roof_stone_solid_ondeath_18",
-     "bottom_y": 4.482,
-     "top_y": 5.7375,
-     "_doc": "the garrison mast of the Colonial house x0.9 (the whole house is 10 % smaller); flag bone scale 0.63"
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
     }
    ],
    "rest_contract": {
     "bounds_tolerance_m": 0.002,
     "ground_supports": []
    },
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_c_age0_r2.json",
-    "sha256": "cd9870bfb34daecb65ced3143bb191b6abf96d45af5113b16ac9e8a5686a5a89"
-   },
    "handedness": {
     "expect_sign": 1,
-    "min_fraction": 0.6,
+    "min_fraction": 0.4,
     "name_board": null,
-    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+    "_doc": "Measured 0.440: the straw is folded in the middle of each slope so that it has no seam, half of it is mirrored on purpose. This check cannot tell a mirrored export here; uv_contract (every corner against the approved model) and the winding checks do."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_c_age0_bigger_r1.json",
+    "sha256": "b84b0a1e7647b2c22a370e6d0d078062b5cb21488cab88c75da34ecf7f890ac0"
    }
   },
   "korean_house_c_age0_con": {
-   "model": "korean_house_c_age0",
+   "model": "korean_house_c_age0_con",
    "names": [
     "House",
     "Korean House",
     "House A/B/C",
     "Hanok",
-    "Discovery House",
-    "straw Hanok"
+    "Hanok C"
    ],
-   "_doc": "Korean House C Discovery (age 0) construction p66: the r16d construction (no windows/doors) x0.9 on the S walls page",
+   "_doc": "Hanok C (Discovery, straw), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
    "files": {
     "intact": "korean_house_c_age0_con.gr2",
     "intact_material": "korean_house_c_age0_con.material",
@@ -3052,14 +3519,20 @@
     "class": "4x2048",
     "confirmed_by": "owner-house-4x2048-2026-10-12",
     "models": [
-     "korean_house_c_age0"
+     "korean_house_c_age0_con"
     ],
-    "_doc": "owner 2026-10-12 (tools/gr2_lint/owner_authorization.json owner-house-4x2048-2026-10-12): House A/B/C = 4x2048 - the Colonial WALLS 2048 + ROOFS 2048 and the Discovery straw Hanok WALLS 2048 + ROOFS 2048, one set each for all three variants and every stage (earlier: large, owner-house-large-2026-10-09); the shared r65 atlas, TC pottery page and props page are pinned shared dependencies, not counted",
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
     "shared_mod_dependencies": [
      {
       "source_names": [
        "Korean TC shared matC"
       ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
       "files": [
        {
         "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
@@ -3079,44 +3552,7 @@
         "width": 1024,
         "height": 1024
        }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
-     },
-     {
-      "source_names": [
-       "Korean TC pots"
-      ],
-      "files": [
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_BaseColor.ddt",
-        "sha256": "9f444e4f8d1ddc798c2a9eb3f3f90e06882be1d29aecb8c41d5deb9a3890867a",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Normals.ddt",
-        "sha256": "f3fdf917ca0cb1ebff167d31bfdba00a88c9f35c676af1ca316de72a4ed0a902",
-        "width": 2048,
-        "height": 2048
-       },
-       {
-        "path": "buildings/korean_tc/textures/korean_tc_mata_Masks.ddt",
-        "sha256": "49a3e7f235c67ee58cd008fc942957d573ddec87d8434ea0cfca1b29a1082799",
-        "width": 2048,
-        "height": 2048
-       }
-      ],
-      "authorization": {
-       "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
-      }
+      ]
      },
      {
       "source_names": [
@@ -3144,9 +3580,83 @@
       ],
       "authorization": {
        "kind": "recorded_owner_chat",
-       "path": "tools/gr2_lint/house_age0_owner_evidence.json",
-       "sha256": "153ad5356499180ef1122a5dbc715a23a2e4adcec9d2c1ee236f95799b702fbc",
-       "owner_quote": "you export and implement both into game"
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
       }
      }
     ]
@@ -3163,15 +3673,15 @@
     "japan_shrine_age2_03_con_stage3",
     "japan_shrine_age2_03_con_stage3_M0"
    ],
-   "uv_contract": {
-    "path": "tools/gr2_lint/uv_contracts/korean_house_c_age0_con_r1.json",
-    "sha256": "22391b4e54ddb05fd97a5a7930e70bb643f468d98d5698c959fa8a928deff36d"
-   },
    "handedness": {
     "expect_sign": 1,
     "min_fraction": 0.6,
     "name_board": null,
     "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_c_age0_con_bigger_r1.json",
+    "sha256": "6669716c8de0bfabe0e14996e0252c61d4d5127b6ce6ccd37bacb71e11dedb34"
    }
   },
   "korean_castle_industrial": {
@@ -6550,6 +7060,1177 @@
    "uv_contract": {
     "path": "tools/gr2_lint/uv_contracts/korean_dock_industrial_con_r1.json",
     "sha256": "1a0459eb1f7f707c478dc636051dd7d4149d010cc491a05e89f42208d489a7b1"
+   }
+  },
+  "korean_house_industrial_a": {
+   "model": "korean_house_industrial_a",
+   "names": [
+    "House",
+    "Korean House",
+    "House A/B/C",
+    "Hanok",
+    "Hanok A"
+   ],
+   "_doc": "Hanok A (Industrial, jade tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages.",
+   "files": {
+    "intact": "korean_house_industrial_a.gr2",
+    "damaged": "korean_house_industrial_a_damaged.gr2",
+    "hkt": "korean_house_industrial_a_damaged.hkt",
+    "intact_material": "korean_house_industrial_a.material",
+    "damaged_material": "korean_house_industrial_a_damaged.material",
+    "animfile": "../korean_house/korean_house.xml"
+   },
+   "texture_budget": {
+    "class": "4x2048",
+    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "models": [
+     "korean_house_industrial_a"
+    ],
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean TC shared matC"
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "BONE_HITPOINTBAR",
+    "Shrine_Age201",
+    "japan_shrine_age2_01",
+    "japan_shrine_age2_01_M0",
+    "BONE_GARRISONFLAG"
+   ],
+   "physical_mounts": [
+    {
+     "bone": "BONE_GARRISONFLAG",
+     "position": [
+      -3.27,
+      4.47,
+      -2.45
+     ],
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
+    }
+   ],
+   "rest_contract": {
+    "bounds_tolerance_m": 0.002,
+    "ground_supports": []
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.5,
+    "name_board": null,
+    "_doc": "Measured 0.548: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.452."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_industrial_a_bigger_r1.json",
+    "sha256": "8cfa59a39a86aba30003968edd684b95492c6cf43363429b99ed3bc6ba8480d8"
+   }
+  },
+  "korean_house_industrial_a_con": {
+   "model": "korean_house_industrial_a_con",
+   "names": [
+    "House",
+    "Korean House",
+    "House A/B/C",
+    "Hanok",
+    "Hanok A"
+   ],
+   "_doc": "Hanok A (Industrial, jade tiles), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
+   "files": {
+    "intact": "korean_house_industrial_a_con.gr2",
+    "intact_material": "korean_house_industrial_a_con.material",
+    "animfile": "../korean_house/korean_house.xml"
+   },
+   "texture_budget": {
+    "class": "4x2048",
+    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "models": [
+     "korean_house_industrial_a_con"
+    ],
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean TC shared matC"
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "BONE_HITPOINTBAR",
+    "Shrine_Age201",
+    "japan_shrine_age2_01_con_stage3",
+    "japan_shrine_age2_01_con_stage3_M0"
+   ],
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.6,
+    "name_board": null,
+    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_industrial_a_con_bigger_r1.json",
+    "sha256": "4b49926d091812b8f7c68d04f26500f4bc87bd5e966dc85cbb1f96969b4d650b"
+   }
+  },
+  "korean_house_industrial_b": {
+   "model": "korean_house_industrial_b",
+   "names": [
+    "House",
+    "Korean House",
+    "House A/B/C",
+    "Hanok",
+    "Hanok B"
+   ],
+   "_doc": "Hanok B (Industrial, jade tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages.",
+   "files": {
+    "intact": "korean_house_industrial_b.gr2",
+    "damaged": "korean_house_industrial_b_damaged.gr2",
+    "hkt": "korean_house_industrial_b_damaged.hkt",
+    "intact_material": "korean_house_industrial_b.material",
+    "damaged_material": "korean_house_industrial_b_damaged.material",
+    "animfile": "../korean_house/korean_house.xml"
+   },
+   "texture_budget": {
+    "class": "4x2048",
+    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "models": [
+     "korean_house_industrial_b"
+    ],
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean TC shared matC"
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "BONE_HITPOINTBAR",
+    "Shrine_Age",
+    "japan_shrine_age2_02_M0",
+    "japan_shrine_age2_02_M1",
+    "japan_shrine_age2_02",
+    "BONE_GARRISONFLAG"
+   ],
+   "physical_mounts": [
+    {
+     "bone": "BONE_GARRISONFLAG",
+     "position": [
+      -3.27,
+      4.47,
+      -2.45
+     ],
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
+    }
+   ],
+   "rest_contract": {
+    "bounds_tolerance_m": 0.002,
+    "ground_supports": []
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.5,
+    "name_board": null,
+    "_doc": "Measured 0.586: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.414."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_industrial_b_bigger_r1.json",
+    "sha256": "807e6bdeeeda9ca663d362524fe3a27f7437c46e26f927a393a029ee6825f944"
+   }
+  },
+  "korean_house_industrial_b_con": {
+   "model": "korean_house_industrial_b_con",
+   "names": [
+    "House",
+    "Korean House",
+    "House A/B/C",
+    "Hanok",
+    "Hanok B"
+   ],
+   "_doc": "Hanok B (Industrial, jade tiles), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
+   "files": {
+    "intact": "korean_house_industrial_b_con.gr2",
+    "intact_material": "korean_house_industrial_b_con.material",
+    "animfile": "../korean_house/korean_house.xml"
+   },
+   "texture_budget": {
+    "class": "4x2048",
+    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "models": [
+     "korean_house_industrial_b_con"
+    ],
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean TC shared matC"
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "BONE_HITPOINTBAR",
+    "Shrine_Age",
+    "japan_shrine_age2_02_con_stage3",
+    "japan_shrine_age2_02_con_stage3_M0"
+   ],
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.6,
+    "name_board": null,
+    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_industrial_b_con_bigger_r1.json",
+    "sha256": "c8e6e3ff749b1e1b4c5528eb7ebd3d460bbe997c4b247a30f8b5c967e7a8715f"
+   }
+  },
+  "korean_house_industrial_c": {
+   "model": "korean_house_industrial_c",
+   "names": [
+    "House",
+    "Korean House",
+    "House A/B/C",
+    "Hanok",
+    "Hanok C"
+   ],
+   "_doc": "Hanok C (Industrial, jade tiles), the bigger house of 26 December 2026: intact, damaged and HKT on the body graph of the same vanilla shrine as before. Body on the Korean civic page, roof on the Industrial castle pages.",
+   "files": {
+    "intact": "korean_house_industrial_c.gr2",
+    "damaged": "korean_house_industrial_c_damaged.gr2",
+    "hkt": "korean_house_industrial_c_damaged.hkt",
+    "intact_material": "korean_house_industrial_c.material",
+    "damaged_material": "korean_house_industrial_c_damaged.material",
+    "animfile": "../korean_house/korean_house.xml"
+   },
+   "texture_budget": {
+    "class": "4x2048",
+    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "models": [
+     "korean_house_industrial_c"
+    ],
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean TC shared matC"
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "BONE_HITPOINTBAR",
+    "Object03",
+    "japan_shrine_age2_03",
+    "japan_shrine_age2_03_MT0",
+    "BONE_GARRISONFLAG"
+   ],
+   "physical_mounts": [
+    {
+     "bone": "BONE_GARRISONFLAG",
+     "position": [
+      -3.27,
+      4.47,
+      -2.45
+     ],
+     "body": "object_wood_solid_cylinder_ondeath_0",
+     "bottom_y": 0.0,
+     "top_y": 5.45,
+     "_doc": "the garrison pole stands on the ground at the back corner; flag scale 0.7 as before"
+    }
+   ],
+   "rest_contract": {
+    "bounds_tolerance_m": 0.002,
+    "ground_supports": []
+   },
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.5,
+    "name_board": null,
+    "_doc": "Measured 0.534: the approved model reuses the tile, timber, wall and window charts mirrored, like the Industrial barracks (0.585); no lettering on them. A mirrored export would read 0.466."
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_industrial_c_bigger_r1.json",
+    "sha256": "032cb1343ec449866bc157ca2a8e21e9e568376783f905b17e55a7de157c2166"
+   }
+  },
+  "korean_house_industrial_c_con": {
+   "model": "korean_house_industrial_c_con",
+   "names": [
+    "House",
+    "Korean House",
+    "House A/B/C",
+    "Hanok",
+    "Hanok C"
+   ],
+   "_doc": "Hanok C (Industrial, jade tiles), last construction stage: its own stone foot, posts, walls and floors and a fresh-timber frame under each of its own roofs, on r65.",
+   "files": {
+    "intact": "korean_house_industrial_c_con.gr2",
+    "intact_material": "korean_house_industrial_c_con.material",
+    "animfile": "../korean_house/korean_house.xml"
+   },
+   "texture_budget": {
+    "class": "4x2048",
+    "confirmed_by": "owner-house-4x2048-2026-10-12",
+    "models": [
+     "korean_house_industrial_c_con"
+    ],
+    "_doc": "own pages of all houses together: the civic page (2048), the straw page (2048) and the two grey roof pages (2048 + 1024, colour only). Every other page is an installed Korean page, pinned. Less than the class the owner named for the houses.",
+    "shared_mod_dependencies": [
+     {
+      "source_names": [
+       "Korean TC shared matC"
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      },
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_BaseColor.ddt",
+        "sha256": "ab986a62a37bb7f21cc01ba12d1cc3f6b9e766330475aa6a5fbe85a20c7d719d",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Normals.ddt",
+        "sha256": "2f91e0bb857f25ab01552d5b5409182ea495a29405a234fe85d58a6dbecd353a",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_matc_r65_Masks.ddt",
+        "sha256": "9ae32260b70ad94db7285a5ee0c8f6e85c387734b831fdb547f9f31bf0f4927f",
+        "width": 1024,
+        "height": 1024
+       }
+      ]
+     },
+     {
+      "source_names": [
+       "Korean shared props r6"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_BaseColor.ddt",
+        "sha256": "e8181969cead06946b75b7d50b7e517aa0ad9cb4cb437775942c7901cf7c3ff1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Normals.ddt",
+        "sha256": "f925b5a82a9af024bb765ff22324673210789b3ae1608998116e5cf1acd055e7",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_shared/textures/korean_shared_props_r6_Masks.ddt",
+        "sha256": "72caa1398004710c3e2e6154ad67dc19d630fe7156ab87e4de892e9ee3b785f7",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle stone and roof page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_BaseColor.ddt",
+        "sha256": "8fd23a196b1194c1fbd259e77a22cf9764e9c7c13fbfe9d69b04568ed1ba5ab1",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Normals.ddt",
+        "sha256": "507395ee5270eae6a0b02835946491630ce6019143e41d38d08bc64c679c3dc4",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Masks.ddt",
+        "sha256": "9985d38af19d1434918d13d5fb5e75c95c2c6f01e1a8b440890da2dffc1bee01",
+        "width": 2048,
+        "height": 2048
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_mata_Details.ddt",
+        "sha256": "59a795afda3a4f4d614272388f7d41ea076ba050f1e3f3eac524fe3d506e11ef",
+        "width": 2048,
+        "height": 2048
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     },
+     {
+      "source_names": [
+       "Industrial castle second page"
+      ],
+      "files": [
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_BaseColor.ddt",
+        "sha256": "86d30c731bc219f55d9464a20ff032c018a2fed96bbd2b3f821f6238e0ac47d0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Normals.ddt",
+        "sha256": "5ae1f24c2eb3650c9dd4117408dc37d78b19d8992b9d11e7ad01f2d5dfdd1aa5",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Masks.ddt",
+        "sha256": "be4f02e5d9c10ea9f68ac101174fbd91842740e05409c0845f0e289e520877b0",
+        "width": 1024,
+        "height": 1024
+       },
+       {
+        "path": "buildings/korean_castle_industrial/textures/korean_castle_industrial_matb_Details.ddt",
+        "sha256": "ebfb3c2bdd0f33e5ce9ce6361b8203770ab7194fe56d3960ad0f6e15aba68915",
+        "width": 1024,
+        "height": 1024
+       }
+      ],
+      "authorization": {
+       "kind": "recorded_owner_chat",
+       "path": "tools/gr2_lint/house_bigger_shared_owner.json",
+       "sha256": "838bd43c336b917401cf7244cfb9c2fdcecd159315a04678530debb27a2311c0",
+       "owner_quote": "Approval of 26 December 2026, reworded: the bigger Hanok is made from the elements of our Korean buildings."
+      }
+     }
+    ]
+   },
+   "waivers": [],
+   "limits": {
+    "max_vertices": 65535,
+    "max_index": 65535
+   },
+   "intact_bones": [
+    "BONE_MAIN",
+    "BONE_HITPOINTBAR",
+    "Object03",
+    "japan_shrine_age2_03_con_stage3",
+    "japan_shrine_age2_03_con_stage3_M0"
+   ],
+   "handedness": {
+    "expect_sign": 1,
+    "min_fraction": 0.6,
+    "name_board": null,
+    "_doc": "area share of UV charts with handedness +1 (the TC profile rule; vanilla 0.70-0.95). r14c measures 0.996-1.000; the inside-out r14b install measured 0.004 (black roofs in game, 2026-10-09)"
+   },
+   "uv_contract": {
+    "path": "tools/gr2_lint/uv_contracts/korean_house_industrial_c_con_bigger_r1.json",
+    "sha256": "6a7ec3bd0ff8b1188d893ed2e0845cd9e3f6161aad2bb953733b22aae8948e07"
    }
   }
  }

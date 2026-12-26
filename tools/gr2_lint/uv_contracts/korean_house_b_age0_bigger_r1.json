@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean hanok b1, approved model of 26 December 2026",
+ "expected": {
+  "intact": {
+   "mata": {
+    "corners": 4140,
+    "position_f32_sha256": "564e62f463ab49b1854ed9c76f53ce40030030b8b0fcbc957ecf6aefb1286a27",
+    "raw_uv_f16_sha256": "218537e3d91ee361a82585084114589189913b2864ab2b8817953c10ac4c1c5b"
+   },
+   "matf": {
+    "corners": 3060,
+    "position_f32_sha256": "25af884dd80dcdeab6f927bcebd1fe33249cdc5bb966ccd39c4f1ed9fefea5ff",
+    "raw_uv_f16_sha256": "7502c7d37b3dd53878353c595944e93dc77ef701f92567e0b4960ca71235c219"
+   },
+   "matc": {
+    "corners": 4536,
+    "position_f32_sha256": "eadeeb52ba1b44bed25f5defef28b9d99c2c8711081026f94e26ef9afd327152",
+    "raw_uv_f16_sha256": "d8a9f77bda5ba937dae2e2c154265206da15f014c16756992237c9a8b9ffcf58"
+   }
+  },
+  "damaged": {
+   "mata": {
+    "corners": 7620,
+    "position_f32_sha256": "34ccc658a682bf61417e241522d2bc2c75e6f3b370e7226eb91044253d2619a9",
+    "raw_uv_f16_sha256": "390503255c2843cfa1fb5f34b905de469df7f846507c04382b3565bf9917f678"
+   },
+   "matz": {
+    "corners": 24510,
+    "position_f32_sha256": "9a8093ab40497805bfe93d8613cf74dae243eb466c8b0d1fa93cff6f4f5fe232",
+    "raw_uv_f16_sha256": "8295d5b2ea998eb4e6ffcdc0cc39e2050a8c5dc9457138191e5df8192c205a52"
+   },
+   "matc": {
+    "corners": 7473,
+    "position_f32_sha256": "1c80c9f652f4adaf83a8b75f0a5aaa3fe27bf47894db56abba4d92359e966e2d",
+    "raw_uv_f16_sha256": "d834d057c154471a3aa96f25ce498f66f54f7ce23634a9f88b18216e3078e969"
+   },
+   "matf": {
+    "corners": 3060,
+    "position_f32_sha256": "25af884dd80dcdeab6f927bcebd1fe33249cdc5bb966ccd39c4f1ed9fefea5ff",
+    "raw_uv_f16_sha256": "7502c7d37b3dd53878353c595944e93dc77ef701f92567e0b4960ca71235c219"
+   }
+  }
+ }
+}
