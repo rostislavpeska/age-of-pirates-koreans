@@ -148,6 +148,7 @@ def test_home_city_viewers_resolve():
 
 
 def test_dock_bench_places_like_a_dock():
-    d = BENCHES["zzTESTKoreanDock"]
-    assert d.findtext("placementfile") == "dock.xml" and d.findtext("physicsinfo") == "dock"
-    assert {"TieToWaterSurface", "SnapPlacement"} <= {f.text for f in d.iter("flag")}
+    for bench in ("zzTESTKoreanDock", "zzTESTKoreanDockIndustrial"):
+        d = BENCHES[bench]
+        assert d.findtext("placementfile") == "dock.xml" and d.findtext("physicsinfo") == "dock"
+        assert {"TieToWaterSurface", "SnapPlacement"} <= {f.text for f in d.iter("flag")}

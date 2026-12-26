@@ -29,6 +29,12 @@ unbound. Checked on the exported files, not yet in the game.
 with the taller building. Checked on the exported files, not yet in the game. Open points:
 `docs/model-briefs/korean_monastery_industrial.md`.
 
+**Industrial Dock, 26 December 2026:** evolves with the Industrial Age and has its own bench (22040), with intact, damaged
+(Havok) and construction models. New houses on the unchanged platform of the Colonial Dock; both read the same platform page, so
+the building adds no texture file. Flags at the Colonial places, hit point bar 2.27 m higher with the roof. No ground decal: it
+stands in water. Checked on the exported files, not yet in the game. Open points:
+`docs/model-briefs/korean_dock_industrial.md`.
+
 **Castle checkpoint, 12 October 2026:** the historical castle paragraph below
 describes the first installation. It is superseded by Colonial r15 textures and
 Industrial r16 runtime: the first upgrade is Colonial, the second Industrial.

@@ -131,6 +131,11 @@ UPGRADES = {
     'art/buildings/asian_civs/monastery/monastery.xml': [
         ('industrialize', 'art/buildings/korean_monastery_industrial/korean_monastery_industrial.xml', False),
     ],
+    # Owner 2026-12-26: the Industrial Dock, the same way. The vanilla Asian dock changes with the age techs. It stands on the
+    # Colonial Dock's platform and reads the same platform page.
+    'art/buildings/asian_civs/dock/dock.xml': [
+        ('industrialize', 'art/buildings/korean_dock_industrial/korean_dock_industrial.xml', False),
+    ],
 }
 
 

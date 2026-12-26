@@ -45,10 +45,24 @@ def test_korean_players_get_the_korean_dock_from_age_1():
     kids = [c.tag for c in tech]
     assert kids[-1] == "zpkoreanvisuals", kids                      # last child: wins while zpKoreanVisuals is active
     inner = tech.find("zpkoreanvisuals").find("logic")
-    assert [c.tag for c in inner] == ["none"]                       # Korean from the Discovery Age, no vanilla branch
-    refs = [r.get("ref") for r in inner.iter("submodelref")]
-    assert refs == ["korean_dock_construction_stage_01", "korean_dock_construction_stage_02",
-                    "korean_dock_construction_stage_03", "korean_dock_built"]
-    assert set(refs) <= names
+    assert [c.tag for c in inner] == ["none", "industrialize"]      # Korean from the Discovery Age, Industrial look later
+    for tier, prefix in (("none", "korean_dock"), ("industrialize", "korean_dock_industrial")):
+        refs = [r.get("ref") for r in inner.find(tier).iter("submodelref")]
+        assert refs == [f"{prefix}_construction_stage_0{i}" for i in (1, 2, 3)] + [f"{prefix}_built"]
+        assert set(refs) <= names
     vanilla_none = tech.find("none")                                # Japanese players keep the vanilla age-1 dock
     assert [r.get("ref") for r in vanilla_none.iter("submodelref")][-1] == "japanese_dock_age1"
+
+
+def test_both_docks_read_one_platform_page():
+    """The Industrial Dock stands on the Colonial Dock's platform and adds no texture file of its own."""
+    new = ART / "buildings" / "korean_dock_industrial"
+    for m in ("", "_con", "_damaged"):
+        data = (new / f"korean_dock_industrial{m}.material").read_bytes()
+        assert b"\n" not in data.replace(b"\r\n", b""), "CRLF only"
+        text = data.decode("utf-8")
+        assert text.count("buildings\\korean_dock\\textures\\korean_dock_matb_") == 3
+        for path in re.findall(r'override="([^"]+)"', text):
+            if path.startswith("buildings\\korean_"):
+                assert (ART / (path.replace("\\", "/") + ".ddt")).is_file(), (m, path)
+    assert not list(new.rglob("*.ddt"))

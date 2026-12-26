@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "convention": "raw_gr2=(author_u,1-author_v)",
+ "author_checkpoint": "korean dock industrial, model r2 of 26 December 2026",
+ "expected": {
+  "intact": {
+   "matb": {
+    "corners": 5826,
+    "position_f32_sha256": "d9d6d87c222bab76ec6bb84a6800c0205d707c6a23b04aac4662b2da5d6eab56",
+    "raw_uv_f16_sha256": "f4a14e550dd6db0164204a1084dd14bf786d1c993bc4a51fdcdab5b23e5dab30"
+   },
+   "matg": {
+    "corners": 36579,
+    "position_f32_sha256": "c970f9290244daaf71ca772c4902fc1768b02421dac485066ab7b1ca7cd24161",
+    "raw_uv_f16_sha256": "4e7795b92efed743fcc43a7c4ed870ef7247713745e815be7d15298e9d3b25c1"
+   },
+   "mata": {
+    "corners": 3870,
+    "position_f32_sha256": "6fa6bdda81fe4196352f0733a5d87cf01d549b2e522e339b0b86b3e4264b1ed4",
+    "raw_uv_f16_sha256": "dbd73ba4bd7294cbff607a6d6e5bd5092b613036aa64037a885f0ed0b8b41b36"
+   }
+  },
+  "damaged": {}
+ }
+}

@@ -28,7 +28,7 @@ Both upgrade branches are generated into AoP's hosted castle animfile by
 `python tools/korean_visuals.py --write-aop`; keep the two repositories updated together.
 
 Buildings that evolve (26 December 2026): Town Center, Consulate, Market,
-Barracks, Stable and Monastery take their Industrial look with the Industrial Age, the castle with its own upgrades. How it works:
+Barracks, Stable, Monastery and Dock take their Industrial look with the Industrial Age, the castle with its own upgrades. How it works:
 
 1. A building stays one unit with one animfile; the look switches inside that file.
 2. The original Asian market and consulate switch by age techs (`colonialize`, `industrialize`), the castle by
